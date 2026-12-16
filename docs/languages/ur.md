@@ -1,20 +1,20 @@
 [← زبانیں](README.md) · اردو · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — OpenAI Skydive کا بہترین اوپن سورس متبادل
+# Punch — OpenAI Skydive کا بہترین اوپن سورس متبادل
 
-**TATA، macOS، Windows اور Linux کے لیے ایک مفت AI ڈیسک ٹاپ اسسٹنٹ ہے۔** اسے بول کر یا لکھ کر ایپس کھولنے، مختلف ونڈوز میں کلک کرنے اور ٹائپ کرنے کو کہیں۔ Codex کے ذریعے [ChatGPT](#connections) استعمال کریں یا [Gemini Live](#connections) منتخب کریں۔ انٹرنیٹ کے بغیر کام کرنے کے لیے [Ollama](#local) اور [Whisper](#local) استعمال کریں۔
+**Punch، macOS، Windows اور Linux کے لیے ایک مفت AI ڈیسک ٹاپ اسسٹنٹ ہے۔** اسے بول کر یا لکھ کر ایپس کھولنے، مختلف ونڈوز میں کلک کرنے اور ٹائپ کرنے کو کہیں۔ Codex کے ذریعے [ChatGPT](#connections) استعمال کریں یا [Gemini Live](#connections) منتخب کریں۔ انٹرنیٹ کے بغیر کام کرنے کے لیے [Ollama](#local) اور [Whisper](#local) استعمال کریں۔
 
-**[ڈاؤن لوڈ](#download)** · [آواز سے خریداری · ۳۳ سیکنڈ](https://jojoblock.github.io/TATA/#demo) · [پہلی بار چلائیں](#quick-start) · [TATA اور OpenAI Skydive کا موازنہ](#compare)
+**[ڈاؤن لوڈ](#download)** · [آواز سے خریداری · ۳۳ سیکنڈ](https://jojoblock.github.io/TATA/#demo) · [پہلی بار چلائیں](#quick-start) · [Punch اور OpenAI Skydive کا موازنہ](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="آواز سے خریداری · ۳۳ سیکنڈ"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="آواز سے خریداری · ۳۳ سیکنڈ"></a>
 </p>
 
-**“کیا تم مجھے خریداروں کی رائے دکھا سکتے ہو؟”** TATA نے گلابی کیمرے کے صفحے پر موجود واحد تبصرہ دیکھ کر بتایا کہ یہ سفید ماڈل کے بارے میں ہے۔
+**“کیا تم مجھے خریداروں کی رائے دکھا سکتے ہو؟”** Punch نے گلابی کیمرے کے صفحے پر موجود واحد تبصرہ دیکھ کر بتایا کہ یہ سفید ماڈل کے بارے میں ہے۔
 
 [مقامی احکامات](#commands) · [کنکشن کا انتخاب](#connections) · [مقامی ماڈل چلائیں](#local) · [جواب کی رفتار](#latency) · [لاگت](#costs) · [سورس سے بنائیں](#build-from-source)
 
@@ -22,13 +22,13 @@
 
 ## ڈاؤن لوڈ
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | نظام | ڈاؤن لوڈ | انسٹالیشن |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | DMG کھولیں اور TATA کو **Applications** میں گھسیٹیں۔ |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | `Setup.exe` چلائیں۔ ZIP کے لیے پورا فولڈر نکالیں اور `TATA.exe` کھولیں۔ |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | [ڈیسک ٹاپ اوزار](../linux.md) لگائیں، آرکائیو کھولیں اور `./tata` چلائیں۔ AppImage چلانے کے لیے (`chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | DMG کھولیں اور Punch کو **Applications** میں گھسیٹیں۔ |
+| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | `Setup.exe` چلائیں۔ ZIP کے لیے پورا فولڈر نکالیں اور `Punch.exe` کھولیں۔ |
+| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | [ڈیسک ٹاپ اوزار](../linux.md) لگائیں، آرکائیو کھولیں اور `./punch` چلائیں۔ AppImage چلانے کے لیے (`chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`). |
 
 Mac اور Windows کے پیکیج دستخط شدہ ہیں۔ Apple نے Mac ایپ اور ڈسک امیج کی تصدیق کی ہے۔ X11 میں `xdotool` استعمال ہوتا ہے۔ Omarchy میں بار کو تیرتا رکھنے اور شارٹ کٹ کے لیے Hyprland گائیڈ دیکھیں۔ Hyprland میں صرف ایک ڈسپلے فعال رکھیں۔
 
@@ -44,9 +44,9 @@ Mac اور Windows کے پیکیج دستخط شدہ ہیں۔ Apple نے Mac ا�
 
 1. اکاؤنٹ کے بغیر آزمائیں۔ **Skip for now** منتخب کریں، `label سلام` لکھیں اور <kbd>Enter</kbd> دبائیں۔ اسکرین پر «سلام» نظر آئے گا۔ ڈاؤن لوڈز کا فولڈر کھولنے کے لیے `open downloads` لکھیں۔
 2. آواز اور اسکرین سے متعلق سوالات کے لیے **Settings → Connection** میں **Voice** یا **Live audio + video** والا ماڈل منتخب کریں۔ Google AI Studio کلید کے ساتھ پہلا انتخاب Gemini 4 Live ہے۔ محفوظ کنکشن یا Codex کا ChatGPT سائن اِن بھی مل سکتا ہے۔ **Continue → Check all permissions** دبائیں۔ Mac پر **Accessibility** اور **Screen Recording** کی اجازت دیں، اور کہا جائے تو ایپ دوبارہ کھولیں۔ آواز کے لیے **Microphone** کی اجازت دیں۔ Windows پر بلند اختیارات والی ونڈو کنٹرول نہیں ہوتی۔ Linux میں ڈیسک ٹاپ اوزار جانچے جاتے ہیں۔
-3. **Start listening** یا **Use text only** چنیں۔ ٹیکسٹ ماڈل کے لیے **Save changes** دبائیں۔ فراہم کنندہ اور ماڈل ان پٹ کے نیچے نظر آتے ہیں۔ بار <kbd>Ctrl</kbd> + <kbd>Space</kbd> یا سسٹم ٹرے میں **Show TATA** سے کھولیں۔ کام کے دوران بار چھپ جاتی ہے۔ شارٹ کٹ ٹکرائے تو **Preferences** دیکھیں۔
+3. **Start listening** یا **Use text only** چنیں۔ ٹیکسٹ ماڈل کے لیے **Save changes** دبائیں۔ فراہم کنندہ اور ماڈل ان پٹ کے نیچے نظر آتے ہیں۔ بار <kbd>Ctrl</kbd> + <kbd>Space</kbd> یا سسٹم ٹرے میں **Show Punch** سے کھولیں۔ کام کے دوران بار چھپ جاتی ہے۔ شارٹ کٹ ٹکرائے تو **Preferences** دیکھیں۔
 
-میک پر **Settings → Permissions → Microphone → Allow** منتخب کریں۔ اجازت مسترد ہوئی ہو تو macOS کے **Privacy & Security → Microphone** میں TATA کو اجازت دیں اور ایپ مکمل طور پر بند کر کے دوبارہ چلائیں۔
+میک پر **Settings → Permissions → Microphone → Allow** منتخب کریں۔ اجازت مسترد ہوئی ہو تو macOS کے **Privacy & Security → Microphone** میں Punch کو اجازت دیں اور ایپ مکمل طور پر بند کر کے دوبارہ چلائیں۔
 
 ### اپنی زبان استعمال کریں
 
@@ -71,11 +71,11 @@ Mac اور Windows کے پیکیج دستخط شدہ ہیں۔ Apple نے Mac ا�
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-مقامی حکم لکھنے سے پہلے جاری شیئرنگ بند کرنے کے لیے بار یا ٹرے میں **Stop** دبائیں۔ عالمی شارٹ کٹ کام کرے تو <kbd>Esc</kbd> کام روکتا ہے اور ایک سیکنڈ میں دوسری دبائیں بار چھپاتی ہے۔ Hyprland میں [Super + Alt + Esc](../../packaging/omarchy/tata.lua) مقرر کریں یا `tata --stop` چلائیں۔ ہو چکا کلک یا ٹائپ واپس نہیں ہوتا۔
+مقامی حکم لکھنے سے پہلے جاری شیئرنگ بند کرنے کے لیے بار یا ٹرے میں **Stop** دبائیں۔ عالمی شارٹ کٹ کام کرے تو <kbd>Esc</kbd> کام روکتا ہے اور ایک سیکنڈ میں دوسری دبائیں بار چھپاتی ہے۔ Hyprland میں [Super + Alt + Esc](../../packaging/omarchy/punch.lua) مقرر کریں یا `punch --stop` چلائیں۔ ہو چکا کلک یا ٹائپ واپس نہیں ہوتا۔
 
 ## آواز سے خریداری
 
-ڈیمو میں TATA نے JB Hi-Fi پر گلابی Instax Mini 13 ڈھونڈا، تبصرے کھولے اور کہنے پر کیمرہ ٹوکری میں ڈال دیا۔ Linux پر GPT-6.3 Astra اور **Fast** کے ساتھ کام میں 73 سیکنڈ لگے۔ ویڈیو سے وقفے تراشے ہیں اور آواز اور موسیقی شامل کی ہے۔
+ڈیمو میں Punch نے JB Hi-Fi پر گلابی Instax Mini 13 ڈھونڈا، تبصرے کھولے اور کہنے پر کیمرہ ٹوکری میں ڈال دیا۔ Linux پر GPT-6.3 Astra اور **Fast** کے ساتھ کام میں 73 سیکنڈ لگے۔ ویڈیو سے وقفے تراشے ہیں اور آواز اور موسیقی شامل کی ہے۔
 
 [![آواز سے خریداری · 33 s](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -85,7 +85,7 @@ Mac اور Windows کے پیکیج دستخط شدہ ہیں۔ Apple نے Mac ا�
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → نیا ڈیسک ٹاپ وال پیپر**](https://jojoblock.github.io/TATA/#stargazing)
 
-### TATA کی ونڈوز
+### Punch کی ونڈوز
 
 | حکم | Voice |
 | --- | --- |
@@ -97,9 +97,9 @@ Mac اور Windows کے پیکیج دستخط شدہ ہیں۔ Apple نے Mac ا�
 
 <a id="compare"></a>
 
-## TATA اور OpenAI Skydive کا موازنہ
+## Punch اور OpenAI Skydive کا موازنہ
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | ڈاؤن لوڈ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | کنکشن کا انتخاب | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +109,9 @@ Mac اور Windows کے پیکیج دستخط شدہ ہیں۔ Apple نے Mac ا�
 
 **کیا میں انٹرنیٹ کے بغیر آواز سے ہدایات دے سکتا ہوں؟** جی ہاں۔ تصاویر سمجھنے والا ماڈل اور Whisper کا کثیر لسانی ورژن ڈاؤن لوڈ کریں۔ دونوں اپنے کمپیوٹر پر چلائیں اور Ollama کی کلاؤڈ سہولتیں بند کر دیں۔ [مقامی ماڈل چلائیں](#local)
 
-**میں TATA سے کیا کہہ سکتا ہوں؟** “مجھے مائیک بند کرنے والا بٹن دکھاؤ۔”
+**میں Punch سے کیا کہہ سکتا ہوں؟** “مجھے مائیک بند کرنے والا بٹن دکھاؤ۔”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -138,15 +138,15 @@ Mac اور Windows کے پیکیج دستخط شدہ ہیں۔ Apple نے Mac ا�
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 **MiniCPM Live** مقامی MiniCPM-o 4.5 سرور استعمال کرتا ہے۔ ماڈل تقریباً 6.8 GB ہے۔ خاموشی میں بھی ہر سیکنڈ آواز اور ایک تصویر لیتا ہے۔ جوابات متن میں ہیں۔ آواز سے کلک اور ٹائپ کے لیے بصری ماڈل کے ساتھ Whisper استعمال کریں۔ درج ذیل احکامات Studio فولڈر میں چلائیں اور **MiniCPM Live** پر بٹن کا رنگ پوچھیں۔
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper) · [MiniCPM Live](../local.md#minicpm-live)
@@ -173,13 +173,13 @@ Gemini Live اور MiniCPM Live خاموشی میں بھی مائیک اور ب�
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[TATA](https://jojoblock.github.io/TATA/inside-tata/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Punch](https://jojoblock.github.io/TATA/inside-punch/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## لاگت
 
-TATA مفت ہے۔ مقامی احکامات اور ماڈلوں کے API اخراجات نہیں۔ ChatGPT سے Codex کی حد استعمال ہوتی ہے۔ USD تخمینے میں فی گھنٹہ چھ سیکنڈ کے 30 احکام، فی حکم ایک عمل اور اگلا جواب، اور ہر تین احکام کے بعد نیا سیشن ہے۔ Gemini Live کی دو سطروں میں احکام برابر ہیں، شیئر کرنے کا وقت مختلف ہے۔
+Punch مفت ہے۔ مقامی احکامات اور ماڈلوں کے API اخراجات نہیں۔ ChatGPT سے Codex کی حد استعمال ہوتی ہے۔ USD تخمینے میں فی گھنٹہ چھ سیکنڈ کے 30 احکام، فی حکم ایک عمل اور اگلا جواب، اور ہر تین احکام کے بعد نیا سیشن ہے۔ Gemini Live کی دو سطروں میں احکام برابر ہیں، شیئر کرنے کا وقت مختلف ہے۔
 
 | کنکشن | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -206,7 +206,7 @@ Node.js 24 اور npm استعمال کریں۔ Linux پر پہلے [ڈیسک ٹ
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -217,4 +217,4 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-TATA MIT لائسنس کے تحت ایک آزاد منصوبہ ہے۔ اسے استعمال، تبدیل اور فورک کر سکتے ہیں۔ TATA اکاؤنٹ یا نجی سرور درکار نہیں۔ تیسرے فریق کے ماڈل اور خدمات کی اپنی شرائط ہیں۔ حقوقِ اشاعت 2026 سعد کمال اور TATA کے معاونین۔
+Punch MIT لائسنس کے تحت ایک آزاد منصوبہ ہے۔ اسے استعمال، تبدیل اور فورک کر سکتے ہیں۔ Punch اکاؤنٹ یا نجی سرور درکار نہیں۔ تیسرے فریق کے ماڈل اور خدمات کی اپنی شرائط ہیں۔ حقوقِ اشاعت 2026 سعد کمال اور Punch کے معاونین۔

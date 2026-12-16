@@ -1,20 +1,20 @@
 [← Diller](README.md) · Türkçe · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — OpenAI Skydive’a en iyi açık kaynaklı alternatif
+# Punch — OpenAI Skydive’a en iyi açık kaynaklı alternatif
 
-**TATA, macOS, Windows ve Linux için ücretsiz bir yapay zekâ asistanıdır.** Hangi uygulamaları açacağını, nereye tıklayacağını ve farklı pencerelere ne yazacağını sesle veya metinle belirtin. [ChatGPT](#connections)’yi Codex üzerinden kullanın ya da [Gemini Live](#connections)’ı seçin. [Ollama](#local) ve [Whisper](#local) ile çevrimdışı çalışabilirsiniz.
+**Punch, macOS, Windows ve Linux için ücretsiz bir yapay zekâ asistanıdır.** Hangi uygulamaları açacağını, nereye tıklayacağını ve farklı pencerelere ne yazacağını sesle veya metinle belirtin. [ChatGPT](#connections)’yi Codex üzerinden kullanın ya da [Gemini Live](#connections)’ı seçin. [Ollama](#local) ve [Whisper](#local) ile çevrimdışı çalışabilirsiniz.
 
-**[İndirme](#download)** · [Sesle alışveriş · 33 s](https://jojoblock.github.io/TATA/#demo) · [İlk kurulum](#quick-start) · [TATA ve OpenAI Skydive karşılaştırması](#compare)
+**[İndirme](#download)** · [Sesle alışveriş · 33 s](https://jojoblock.github.io/TATA/#demo) · [İlk kurulum](#quick-start) · [Punch ve OpenAI Skydive karşılaştırması](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Sesle alışveriş · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Sesle alışveriş · 33 s"></a>
 </p>
 
-**“Yorumları gösterebilir misin?”** TATA, pembe fotoğraf makinesinin sayfasındaki tek yorumun beyaz modelle ilgili olduğunu fark ediyor.
+**“Yorumları gösterebilir misin?”** Punch, pembe fotoğraf makinesinin sayfasındaki tek yorumun beyaz modelle ilgili olduğunu fark ediyor.
 
 [Yerel komutlar](#commands) · [Bağlantı ve model seçimi](#connections) · [Yerel modelleri çalıştırma](#local) · [Yanıt süresi](#latency) · [Ücretler](#costs) · [Kaynak koddan derleme](#build-from-source)
 
@@ -22,13 +22,13 @@
 
 ## İndirme
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | İşletim sistemi | İndirme | Kurulum |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | DMG dosyasını açıp TATA’ı **Applications** klasörüne sürükleyin. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | `Setup.exe` dosyasını çalıştırın. ZIP kullanırsanız klasörün tamamını çıkarıp `TATA.exe` dosyasını açın. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | [Gerekli masaüstü araçlarını](../linux.md) kurun. Arşivi açıp `./tata` komutunu çalıştırın. AppImage’ı çalıştırmak için (`chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | DMG dosyasını açıp Punch’ı **Applications** klasörüne sürükleyin. |
+| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | `Setup.exe` dosyasını çalıştırın. ZIP kullanırsanız klasörün tamamını çıkarıp `Punch.exe` dosyasını açın. |
+| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | [Gerekli masaüstü araçlarını](../linux.md) kurun. Arşivi açıp `./punch` komutunu çalıştırın. AppImage’ı çalıştırmak için (`chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`). |
 
 Mac ve Windows paketleri imzalıdır. Mac uygulaması ve disk görüntüsü Apple tarafından noter onayından geçirilmiştir. X11’de `xdotool` kullanılır. Omarchy’de paneli yüzer yapmak ve kısayol atamak için Hyprland kılavuzunu izleyin. Hyprland kullanırken yalnızca bir ekranı etkin bırakın.
 
@@ -43,10 +43,10 @@ Mac ve Windows paketleri imzalıdır. Mac uygulaması ve disk görüntüsü Appl
 ## İlk kurulum
 
 1. Hesap açmadan denemek için **Skip for now** düğmesine tıklayın, `label Merhaba` yazın ve <kbd>Enter</kbd> tuşuna basın. Ekranda bir selamlama belirecek. İndirilenler klasörünü açmak için `open downloads` yazın.
-2. Sesli komut veya ekranla ilgili sorular için **Settings → Connection** bölümünü açın. **Voice** veya **Live audio + video** yazan bir model seçin. Google AI Studio anahtarıyla önerilen model Gemini 4 Live’dır. TATA daha önce yapılandırılmış bir sağlayıcıyı veya Codex oturumunu da algılayabilir. **Continue → Check all permissions** ile izinleri denetleyin. Mac’te **Accessibility** ve **Screen Recording** izinlerini verin, istendiğinde uygulamayı yeniden açın. Ses için **Microphone** izni gerekir. Windows’ta yükseltilmiş yetkiyle açılan pencereler denetlenemez. Linux’ta gerekli araçlar denetlenir.
-3. **Start listening** veya **Use text only** seçin. Metin modeli için **Save changes** düğmesini kullanın. Sağlayıcı ile model girişin altında görünür. Çubuğu <kbd>Ctrl</kbd> + <kbd>Space</kbd> ya da sistem tepsisindeki **Show TATA** ile açın. İşlem sırasında çubuk gizlenir. Kısayol çakışırsa **Preferences** bölümüne bakın.
+2. Sesli komut veya ekranla ilgili sorular için **Settings → Connection** bölümünü açın. **Voice** veya **Live audio + video** yazan bir model seçin. Google AI Studio anahtarıyla önerilen model Gemini 4 Live’dır. Punch daha önce yapılandırılmış bir sağlayıcıyı veya Codex oturumunu da algılayabilir. **Continue → Check all permissions** ile izinleri denetleyin. Mac’te **Accessibility** ve **Screen Recording** izinlerini verin, istendiğinde uygulamayı yeniden açın. Ses için **Microphone** izni gerekir. Windows’ta yükseltilmiş yetkiyle açılan pencereler denetlenemez. Linux’ta gerekli araçlar denetlenir.
+3. **Start listening** veya **Use text only** seçin. Metin modeli için **Save changes** düğmesini kullanın. Sağlayıcı ile model girişin altında görünür. Çubuğu <kbd>Ctrl</kbd> + <kbd>Space</kbd> ya da sistem tepsisindeki **Show Punch** ile açın. İşlem sırasında çubuk gizlenir. Kısayol çakışırsa **Preferences** bölümüne bakın.
 
-Mac’te **Settings → Permissions → Microphone → Allow** seçeneğini kullanın. İzin reddedildiyse macOS’ta **Privacy & Security → Microphone** bölümünden TATA’a izin verin, uygulamadan tamamen çıkıp yeniden açın.
+Mac’te **Settings → Permissions → Microphone → Allow** seçeneğini kullanın. İzin reddedildiyse macOS’ta **Privacy & Security → Microphone** bölümünden Punch’a izin verin, uygulamadan tamamen çıkıp yeniden açın.
 
 ### Kendi dilinizde kullanın
 
@@ -71,11 +71,11 @@ Mac’te **Settings → Permissions → Microphone → Allow** seçeneğini kull
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Yerel komutları yazmadan önce etkin akışı kapatmak için çubuktan veya sistem tepsisinden **Stop** seçin. Genel kısayollar çalışıyorsa <kbd>Esc</kbd> görevi durdurur, bir saniye içinde ikinci kez basmak çubuğu gizler. Hyprland’da [Super + Alt + Esc](../../packaging/omarchy/tata.lua) kısayolunu tanımlayın veya `tata --stop` çalıştırın. Gönderilmiş tuş vuruşları ve tıklamalar geri alınmaz.
+Yerel komutları yazmadan önce etkin akışı kapatmak için çubuktan veya sistem tepsisinden **Stop** seçin. Genel kısayollar çalışıyorsa <kbd>Esc</kbd> görevi durdurur, bir saniye içinde ikinci kez basmak çubuğu gizler. Hyprland’da [Super + Alt + Esc](../../packaging/omarchy/punch.lua) kısayolunu tanımlayın veya `punch --stop` çalıştırın. Gönderilmiş tuş vuruşları ve tıklamalar geri alınmaz.
 
 ## Sesle alışveriş
 
-Videoda TATA, JB Hi‑Fi’de pembe bir Instax Mini 13 buluyor, incelemeleri açıyor ve istek üzerine kamerayı sepete ekliyor. Linux’ta GPT-6.3 Astra ve **Fast** modu ile gerçek işlem 73 saniye sürdü. Videodan beklemeler çıkarıldı, seslendirme ve müzik eklendi.
+Videoda Punch, JB Hi‑Fi’de pembe bir Instax Mini 13 buluyor, incelemeleri açıyor ve istek üzerine kamerayı sepete ekliyor. Linux’ta GPT-6.3 Astra ve **Fast** modu ile gerçek işlem 73 saniye sürdü. Videodan beklemeler çıkarıldı, seslendirme ve müzik eklendi.
 
 [![Sesle alışveriş · 33 s](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -85,7 +85,7 @@ Videoda TATA, JB Hi‑Fi’de pembe bir Instax Mini 13 buluyor, incelemeleri aç
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → yeni bir masaüstü duvar kâğıdı**](https://jojoblock.github.io/TATA/#stargazing)
 
-### TATA ekranları
+### Punch ekranları
 
 | Komut | Voice |
 | --- | --- |
@@ -97,9 +97,9 @@ Videoda TATA, JB Hi‑Fi’de pembe bir Instax Mini 13 buluyor, incelemeleri aç
 
 <a id="compare"></a>
 
-## TATA ve OpenAI Skydive karşılaştırması
+## Punch ve OpenAI Skydive karşılaştırması
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | İndirme | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Bağlantı ve model seçimi | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +109,9 @@ Videoda TATA, JB Hi‑Fi’de pembe bir Instax Mini 13 buluyor, incelemeleri aç
 
 **İnternet olmadan sesli komut verebilir miyim?** Evet. Görselleri anlayan bir model ve Whisper’ın çok dilli sürümünü indirin. İkisini de bilgisayarınızda çalıştırın ve Ollama’nın bulut özelliklerini kapatın. [Yerel modelleri çalıştırma](#local)
 
-**TATA’den ne isteyebilirim?** “Mikrofonu sessize alma düğmesini göster.”
+**Punch’den ne isteyebilirim?** “Mikrofonu sessize alma düğmesini göster.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -121,13 +121,13 @@ Videoda TATA, JB Hi‑Fi’de pembe bir Instax Mini 13 buluyor, incelemeleri aç
 | --- | --- |
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | **Sign in** seçeneğini kullanın veya `codex login` çalıştırın. Konuşmaya ara verdiğinizde kısa ses kaydı ve ekran görüntüsü gönderilir. Desteklenen modellerde **Fast** ya da **Ultrafast**, komut sonundaki duraklamayı 360 ms’den 260 ms’ye indirir ve daha fazla Codex kotası kullanabilir. Bir istek başarısız olduğunda API faturalandırmasına otomatik geçilmez. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Mikrofonu ve ana ekranı sürekli aktarır. Google anahtarı ile `gemini-4-live`, gerçek zamanlı erişimli (alfa) OpenRouter anahtarı ile `google/gemini-3.8-live` kullanılır. Yalnızca metin modunda görüntüler ihtiyaç duyulduğunda gönderilir. |
-| OpenAI API · Realtime | Realtime erişimi olan ayrı bir OpenAI API anahtarı gerekir. Varsayılan `gpt-realtime-2.1` modelidir. Kısa komutlar için mini modeli de seçebilirsiniz. Mikrofon sesi aktarılır. Konuşmaya başlayınca, ayrıca konuşma sırasında ekran değişmişse ekran görüntüsü gönderilir. Kaydedilen model `TATA_MODEL` değerine göre önceliklidir. |
+| OpenAI API · Realtime | Realtime erişimi olan ayrı bir OpenAI API anahtarı gerekir. Varsayılan `gpt-realtime-2.1` modelidir. Kısa komutlar için mini modeli de seçebilirsiniz. Mikrofon sesi aktarılır. Konuşmaya başlayınca, ayrıca konuşma sırasında ekran değişmişse ekran görüntüsü gönderilir. Kaydedilen model `Punch_MODEL` değerine göre önceliklidir. |
 | [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Gateway anahtarını girin ve `google/gemini-4-neon-fast` ya da görüntü ve araç çağrılarını destekleyen bir model seçin. Özel bir `provider/model` kimliği de girebilirsiniz. Fast katmanının fiyatı daha yüksektir. Konuşmayı yerel Whisper metne çevirir, metin ve gerektiğinde ekran görüntüsü Vercel ile model sağlayıcısına iletilir. |
 | [OpenRouter API](https://openrouter.ai/settings/keys) | Varsayılan model mevcutsa `google/gemini-4-neon` olur. Görüntü ve araç çağrısı destekleyen bir model seçin. **Voice** desteği olan modellere ses klibi de gönderilir. İsteklere OpenRouter ve seçili model sağlayıcısı erişir. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
-Anahtarları **Settings → Connection** altında girin veya uygulamayı başlatmadan önce ilgili ortam değişkenini tanımlayın. İki OpenRouter bağlantısı aynı anahtarı kullanır. Sağlayıcı değişince otomatik dinleme kapanır. Yerelde [Ollama](https://ollama.com/download) kurup bulut özelliklerini kapatın. `ollama pull qwen3-vl:2b-instruct` çalıştırın, **Ollama** bağlantısını ve `127.0.0.1:11434` üzerindeki modeli seçip kaydedin. Mac veya Windows’ta [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) ile Qwen4 gibi bir görüntü modeli yükleyin, ağ paylaşımını kapalı tutup `127.0.0.1:8080` adresindeki yerel API’yi açık bırakın. TATA’da **Refresh** ile listeyi güncelleyin.
+Anahtarları **Settings → Connection** altında girin veya uygulamayı başlatmadan önce ilgili ortam değişkenini tanımlayın. İki OpenRouter bağlantısı aynı anahtarı kullanır. Sağlayıcı değişince otomatik dinleme kapanır. Yerelde [Ollama](https://ollama.com/download) kurup bulut özelliklerini kapatın. `ollama pull qwen3-vl:2b-instruct` çalıştırın, **Ollama** bağlantısını ve `127.0.0.1:11434` üzerindeki modeli seçip kaydedin. Mac veya Windows’ta [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) ile Qwen4 gibi bir görüntü modeli yükleyin, ağ paylaşımını kapalı tutup `127.0.0.1:8080` adresindeki yerel API’yi açık bırakın. Punch’da **Refresh** ile listeyi güncelleyin.
 
 <a id="local"></a>
 
@@ -138,15 +138,15 @@ Modelleri indirdikten sonra yerel seçenekler çevrimdışı çalışabilir. Oll
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 **MiniCPM Live** yaklaşık 6.8 GB’lık MiniCPM-o 4.5 modelini yerelde çalıştırır. Sessizlikte de her saniye bir ekran görüntüsü ve ses alır. Yalnızca metinle yanıt verir. Sesle tıklama ve yazma için bir görüntü modeliyle Whisper kullanın. Aşağıdaki komutları Studio deposunda çalıştırın. **MiniCPM Live** seçeneğini seçip “Düğme şimdi ne renk?” diye deneyin.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper) · [MiniCPM Live](../local.md#minicpm-live)
@@ -173,13 +173,13 @@ Benzetilmiş masaüstü testinde konuşma sırasında arka plan maviden kırmız
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[TATA](https://jojoblock.github.io/TATA/inside-tata/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Punch](https://jojoblock.github.io/TATA/inside-punch/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Ücretler
 
-TATA ücretsizdir. Yerel komut ve modeller API ücreti çıkarmaz. ChatGPT seçeneği Codex kotanızı kullanır. USD cinsinden tahmin, saatte altışar saniyelik 30 komut, komut başına bir eylem ve devam yanıtı ve üç komutta bir yeni oturum varsayar. İki Gemini Live satırında da komut sayısı aynı. Paylaşımın açık kaldığı süre farklıdır. Faturanız modele, paylaşıma ve oturum geçmişine bağlıdır.
+Punch ücretsizdir. Yerel komut ve modeller API ücreti çıkarmaz. ChatGPT seçeneği Codex kotanızı kullanır. USD cinsinden tahmin, saatte altışar saniyelik 30 komut, komut başına bir eylem ve devam yanıtı ve üç komutta bir yeni oturum varsayar. İki Gemini Live satırında da komut sayısı aynı. Paylaşımın açık kaldığı süre farklıdır. Faturanız modele, paylaşıma ve oturum geçmişine bağlıdır.
 
 | Bağlantı | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -194,7 +194,7 @@ TATA ücretsizdir. Yerel komut ve modeller API ücreti çıkarmaz. ChatGPT seçe
 
 ## Sorun giderme
 
-Model listesi boşsa sunucuyu başlatıp **Refresh** düğmesine basın. **Text only** görürseniz Whisper’ı ve **Microphone** iznini kontrol edin. Mac’te izinlerden sonra TATA’ı yeniden açın. Windows’ta yönetici olarak çalıştırılmayan bir pencereyle deneyin. Linux’ta masaüstü sürücüsünün araçlarını ve sistem tepsisi desteğini kontrol edin. Tıklama yanlış yere gidiyorsa durdurun. MiniCPM yüklenmezse diğer büyük modelleri bellekten çıkarın. Linux’ta API anahtarını kaydetmek için Secret Service veya KWallet’ın kilidini açın.
+Model listesi boşsa sunucuyu başlatıp **Refresh** düğmesine basın. **Text only** görürseniz Whisper’ı ve **Microphone** iznini kontrol edin. Mac’te izinlerden sonra Punch’ı yeniden açın. Windows’ta yönetici olarak çalıştırılmayan bir pencereyle deneyin. Linux’ta masaüstü sürücüsünün araçlarını ve sistem tepsisi desteğini kontrol edin. Tıklama yanlış yere gidiyorsa durdurun. MiniCPM yüklenmezse diğer büyük modelleri bellekten çıkarın. Linux’ta API anahtarını kaydetmek için Secret Service veya KWallet’ın kilidini açın.
 
 <a id="build-from-source"></a>
 
@@ -206,7 +206,7 @@ Node.js 24 ve npm kullanın. Linux’ta önce [masaüstü araçlarını](../linu
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -217,4 +217,4 @@ Biçim denetimi ve çevrimdışı testler için `npm run check`, yalıtılmış 
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-TATA, MIT lisanslı bağımsız bir projedir. Uygulamayı kullanabilir, değiştirebilir ve çatallayabilirsiniz. TATA hesabı veya özel sunucu gerekmez. Üçüncü taraf hizmet ve modellerin kendi koşulları vardır. Telif hakkı 2026 Saad Kamal ve TATA katkıda bulunanları.
+Punch, MIT lisanslı bağımsız bir projedir. Uygulamayı kullanabilir, değiştirebilir ve çatallayabilirsiniz. Punch hesabı veya özel sunucu gerekmez. Üçüncü taraf hizmet ve modellerin kendi koşulları vardır. Telif hakkı 2026 Saad Kamal ve Punch katkıda bulunanları.
