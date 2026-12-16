@@ -1,20 +1,20 @@
 [← Lipuo](README.md) · Sesotho · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Lenaneo le molemo ka ho fetisisa la khoutu e bulehileng le ka nkelang OpenAI Skydive sebaka
+# Punch — Lenaneo le molemo ka ho fetisisa la khoutu e bulehileng le ka nkelang OpenAI Skydive sebaka
 
-**TATA ke mothusi oa AI oa mahala bakeng sa macOS, Windows le Linux.** Mo kope ka lentsoe kapa ka mongolo ho bula mananeo, ho tobetsa likonopo le ho thaepa lifensetereng tse fapaneng. Sebelisa [ChatGPT](#connections) ka Codex kapa khetha [Gemini Live](#connections). Ha u se na inthanete, sebelisa [Ollama](#local) le [Whisper](#local).
+**Punch ke mothusi oa AI oa mahala bakeng sa macOS, Windows le Linux.** Mo kope ka lentsoe kapa ka mongolo ho bula mananeo, ho tobetsa likonopo le ho thaepa lifensetereng tse fapaneng. Sebelisa [ChatGPT](#connections) ka Codex kapa khetha [Gemini Live](#connections). Ha u se na inthanete, sebelisa [Ollama](#local) le [Whisper](#local).
 
-**[Khoasolla](#download)** · [Reka ka lentsoe · 33 s](https://jojoblock.github.io/TATA/#demo) · [Qala ho sebelisa](#quick-start) · [Papiso ea TATA le OpenAI Skydive](#compare)
+**[Khoasolla](#download)** · [Reka ka lentsoe · 33 s](https://jojoblock.github.io/TATA/#demo) · [Qala ho sebelisa](#quick-start) · [Papiso ea Punch le OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Reka ka lentsoe · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Reka ka lentsoe · 33 s"></a>
 </p>
 
-**“Na u ka mpontša maikutlo a bareki?”** TATA e hlokomela hore maikutlo a moreki a le mong leqepheng la k’hamera e pinki a bua ka k’hamera e tšoeu.
+**“Na u ka mpontša maikutlo a bareki?”** Punch e hlokomela hore maikutlo a moreki a le mong leqepheng la k’hamera e pinki a bua ka k’hamera e tšoeu.
 
 [Litaelo tsa lehae](#commands) · [Khetha khokahanyo](#connections) · [Mehlala e sebetsang k’homphieutheng](#local) · [Lebelo la karabo](#latency) · [Litšenyehelo](#costs) · [Haha ka khoutu](#build-from-source)
 
@@ -22,15 +22,15 @@
 
 ## Khoasolla
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sistimi | Khoasolla | Ho kenya |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | Bula DMG ’me u hulele TATA ho **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | Qala `Setup.exe`. Ha u sebelisa ZIP, ntša foldara kaofela ’me u bule `TATA.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | Kenya [lisebelisoa tsa desktophong](../linux.md), ntša lifaele ’me u qale `./tata`. Ho qala AppImage (`chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | Bula DMG ’me u hulele Punch ho **Applications**. |
+| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | Qala `Setup.exe`. Ha u sebelisa ZIP, ntša foldara kaofela ’me u bule `Punch.exe`. |
+| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | Kenya [lisebelisoa tsa desktophong](../linux.md), ntša lifaele ’me u qale `./punch`. Ho qala AppImage (`chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`). |
 
-Liphutheloana tsa Mac le Windows li tekennoe. Apple e netefalitse lenaneo la Mac le setšoantšo sa diski. X11 e sebelisa `xdotool`. Ho Omarchy latela tataiso ea Hyprland bakeng sa bara e phaphametseng le likhaoletso. Hyprland e hloka skrine se le seng se sebetsang.
+Liphutheloana tsa Mac le Windows li tekennoe. Apple e netefalitse lenaneo la Mac le setšoantšo sa diski. X11 e sebelisa `xdotool`. Ho Omarchy latela punchiso ea Hyprland bakeng sa bara e phaphametseng le likhaoletso. Hyprland e hloka skrine se le seng se sebetsang.
 
 [GNOME / Wayland · Haha ka khoutu](../linux.md#gnome-on-wayland)
 
@@ -43,10 +43,10 @@ Hlahloba lintlafatso ho **Settings → Preferences → Check for Updates** kapa 
 ## Qala ho sebelisa
 
 1. Ntle le ak’haonte, khetha **Skip for now**, ngola `label Lumela` ebe u tobetsa <kbd>Enter</kbd>. “Lumela” e tla hlaha. Ngola `open downloads` ho bula foldara ea Downloads.
-2. Bakeng sa lentsoe kapa lipotso tsa skrine, bula **Settings → Connection**. Khetha **Voice** kapa **Live audio + video**. Ka senotlolo sa Google AI Studio khetho ea pele ke Gemini 4 Live. TATA e ka fumana le ho kena ha ChatGPT ka Codex. Khetha **Continue → Check all permissions**. Ho Mac lumella **Accessibility** le **Screen Recording** ’me u bule hape ha ho hlokahala. Lumella **Microphone** bakeng sa lentsoe. Windows ha e laole lifensetere tse nang le tumello ea motsamaisi. Linux e hlahloba lisebelisoa.
-3. Khetha **Start listening** kapa **Use text only**. Bakeng sa mongolo khetha **Save changes**. Mofani le mohlala li hlaha ka tlaase ho sebaka sa ho kenya mongolo. Bula bara ka <kbd>Ctrl</kbd> + <kbd>Space</kbd> kapa **Show TATA** tereing. Bara e ipata ha e sebetsa. Sheba **Preferences** bakeng sa tsela e khaoletsang.
+2. Bakeng sa lentsoe kapa lipotso tsa skrine, bula **Settings → Connection**. Khetha **Voice** kapa **Live audio + video**. Ka senotlolo sa Google AI Studio khetho ea pele ke Gemini 4 Live. Punch e ka fumana le ho kena ha ChatGPT ka Codex. Khetha **Continue → Check all permissions**. Ho Mac lumella **Accessibility** le **Screen Recording** ’me u bule hape ha ho hlokahala. Lumella **Microphone** bakeng sa lentsoe. Windows ha e laole lifensetere tse nang le tumello ea motsamaisi. Linux e hlahloba lisebelisoa.
+3. Khetha **Start listening** kapa **Use text only**. Bakeng sa mongolo khetha **Save changes**. Mofani le mohlala li hlaha ka tlaase ho sebaka sa ho kenya mongolo. Bula bara ka <kbd>Ctrl</kbd> + <kbd>Space</kbd> kapa **Show Punch** tereing. Bara e ipata ha e sebetsa. Sheba **Preferences** bakeng sa tsela e khaoletsang.
 
-Ho Mac khetha **Settings → Permissions → Microphone → Allow**. Ha tumello e hanetsoe, lumella TATA ho **Privacy & Security → Microphone** ho macOS, koala lenaneo ka ho feletseng ’me u le qale hape.
+Ho Mac khetha **Settings → Permissions → Microphone → Allow**. Ha tumello e hanetsoe, lumella Punch ho **Privacy & Security → Microphone** ho macOS, koala lenaneo ka ho feletseng ’me u le qale hape.
 
 ### Sebelisa puo ea hao
 
@@ -71,11 +71,11 @@ Bula **Settings → Connection → Language**. Sebelisa **Automatic** ho fetola 
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Tobetsa **Stop** bareng kapa tereing ho emisa ho arolelana pele u thaepa. <kbd>Esc</kbd> e emisa mosebetsi haeba tsela e khaoletsang e sebetsa. Tobetsa hape ka motsotsoana ho pata bara. Ho Hyprland seta [Super + Alt + Esc](../../packaging/omarchy/tata.lua) kapa sebelisa `tata --stop`. Liketso tse seng li entsoe li sala joalo.
+Tobetsa **Stop** bareng kapa tereing ho emisa ho arolelana pele u thaepa. <kbd>Esc</kbd> e emisa mosebetsi haeba tsela e khaoletsang e sebetsa. Tobetsa hape ka motsotsoana ho pata bara. Ho Hyprland seta [Super + Alt + Esc](../../packaging/omarchy/punch.lua) kapa sebelisa `punch --stop`. Liketso tse seng li entsoe li sala joalo.
 
 ## Reka ka lentsoe
 
-Pontšong TATA e fumane Instax Mini 13 e pinki ho JB Hi-Fi, ea bula maikutlo a bareki, ea kenya kh’amera ka kariking ha e kōptjoa. Teko ho Linux ka GPT-6.3 Astra le **Fast** e nkile metsotsoana e 73. Ho ema ho khutsufalitsoe, ho kentsoe lentsoe le ’mino.
+Pontšong Punch e fumane Instax Mini 13 e pinki ho JB Hi-Fi, ea bula maikutlo a bareki, ea kenya kh’amera ka kariking ha e kōptjoa. Teko ho Linux ka GPT-6.3 Astra le **Fast** e nkile metsotsoana e 73. Ho ema ho khutsufalitsoe, ho kentsoe lentsoe le ’mino.
 
 [![Reka ka lentsoe · 33 s](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -85,7 +85,7 @@ Pontšong TATA e fumane Instax Mini 13 e pinki ho JB Hi-Fi, ea bula maikutlo a b
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → setšoantšo se secha sa bokamorao**](https://jojoblock.github.io/TATA/#stargazing)
 
-### Lifensetere tsa TATA
+### Lifensetere tsa Punch
 
 | Taelo | Voice |
 | --- | --- |
@@ -97,9 +97,9 @@ Pontšong TATA e fumane Instax Mini 13 e pinki ho JB Hi-Fi, ea bula maikutlo a b
 
 <a id="compare"></a>
 
-## Papiso ea TATA le OpenAI Skydive
+## Papiso ea Punch le OpenAI Skydive
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Khoasolla | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Khetha khokahanyo | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +109,9 @@ Pontšong TATA e fumane Instax Mini 13 e pinki ho JB Hi-Fi, ea bula maikutlo a b
 
 **Na nka fana ka litaelo ka lentsoe ntle le inthanete?** E. Khoasolla mohlala o utloisisang litšoantšo le Whisper ea lipuo tse ngata. Li sebelise ka bobeli k’homphieutheng ea hao ebe u tima litšebeletso tsa cloud tsa Ollama. [Mehlala e sebetsang k’homphieutheng](#local)
 
-**Nka kopa TATA ho etsa eng?** “Mpontše konopo ea ho tima maekerofounu.”
+**Nka kopa Punch ho etsa eng?** “Mpontše konopo ea ho tima maekerofounu.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -138,15 +138,15 @@ Ka mor’a ho khoasolla mehlala, tse sebetsang k’homphieutheng li ka sebetsa n
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 **MiniCPM Live** e sebelisa seva ea lehae ea MiniCPM-o 4.5 (hoo e ka bang 6.8 GB). E nka molumo le setšoantšo motsotsoana o mong le o mong leha u khutsitse. E araba ka mongolo. Ho tobetsa kapa ho thaepa ka lentsoe, sebelisa mohlala oa litšoantšo le Whisper. Sebelisa litaelo tse latelang ka har’a foldara ea Studio.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper) · [MiniCPM Live](../local.md#minicpm-live)
@@ -173,13 +173,13 @@ Ho M3 Max ea 48 GB, Whisper e loketseng e kopile ho theosa leqephe ka mor’a 36
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[TATA](https://jojoblock.github.io/TATA/inside-tata/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Punch](https://jojoblock.github.io/TATA/inside-punch/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Litšenyehelo
 
-TATA ke mahala. Litaelo le mehlala ea lehae ha li lefelle API. ChatGPT e sebelisa kabelo ea Codex. Khakanyo ka USD e sebelisa litaelo tse 30 tsa metsotsoana e tšeletseng ka hora, ketso le tlhahlobo ka taelo le seboka se secha ka litaelo tse tharo. Mela ea Gemini Live e fapana ka nako ea ho arolelana.
+Punch ke mahala. Litaelo le mehlala ea lehae ha li lefelle API. ChatGPT e sebelisa kabelo ea Codex. Khakanyo ka USD e sebelisa litaelo tse 30 tsa metsotsoana e tšeletseng ka hora, ketso le tlhahlobo ka taelo le seboka se secha ka litaelo tse tharo. Mela ea Gemini Live e fapana ka nako ea ho arolelana.
 
 | Khokahanyo | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -206,7 +206,7 @@ Sebelisa Node.js 24 le npm. Ho Linux kenya [lisebelisoa tsa desktophong](../linu
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -217,4 +217,4 @@ Sebelisa `npm run check` bakeng sa liteko ntle le inthanete, `npm run smoke` bak
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-TATA ke projeke e ikemetseng tlas’a laesense ea MIT. U ka e sebelisa, oa e fetola kapa oa etsa kopi ea hao. Ha e hloke ak’haonte ea TATA kapa seva ea poraefete. Litšebeletso le mehlala e meng li na le lipehelo tsa tsona. Tokelo ea khatiso 2026 Saad Kamal le batlatsetsi ba TATA.
+Punch ke projeke e ikemetseng tlas’a laesense ea MIT. U ka e sebelisa, oa e fetola kapa oa etsa kopi ea hao. Ha e hloke ak’haonte ea Punch kapa seva ea poraefete. Litšebeletso le mehlala e meng li na le lipehelo tsa tsona. Tokelo ea khatiso 2026 Saad Kamal le batlatsetsi ba Punch.
