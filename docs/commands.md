@@ -1,4 +1,4 @@
-[← TATA](../README.md) · [Language guides](languages/README.md) · [Local voice setup](local.md#add-voice-with-whisper)
+[← Punch](../README.md) · [Language guides](languages/README.md) · [Local voice setup](local.md#add-voice-with-whisper)
 
 # Local desktop commands
 
@@ -13,16 +13,16 @@ reset zoom
 open downloads
 ```
 
-[TATA 0.7.0](../README.md#download) supports the original English commands. For [numbered navigation](#choose-a-control-by-number), including ChatGPT with local Whisper, use a [source build](../README.md#build-from-source).
+[Punch 0.7.0](../README.md#download) supports the original English commands. For [numbered navigation](#choose-a-control-by-number), including ChatGPT with local Whisper, use a [source build](../README.md#build-from-source).
 
 ## What runs locally?
 
-- **Typed commands.** TATA checks the whole phrase before asking a model. Matching commands run directly. For a strict offline test, use **Skip for now** with no provider configured. With a provider connected, a phrase that doesn't match can go to the model. Use **Stop** to end any live sharing session first.
-- **Voice with local Whisper.** With Ollama, MonstarX Studio, Vercel AI Gateway, DeepSeek or an OpenAI-compatible API, TATA checks the local transcript before requesting a screenshot or asking the vision model. Other requests go to the selected model or gateway. Check [Whisper setup](local.md#add-voice-with-whisper) for supported languages.
-- **ChatGPT with local Whisper.** [TATA 0.7.0](fast-voice.md) handles exact scrolls, opening known apps and folders, and common navigation shortcuts locally. Try “go to the next tab” or “zoom in”. Other requests, including clicks and typing, send the transcript and a screenshot to ChatGPT.
+- **Typed commands.** Punch checks the whole phrase before asking a model. Matching commands run directly. For a strict offline test, use **Skip for now** with no provider configured. With a provider connected, a phrase that doesn't match can go to the model. Use **Stop** to end any live sharing session first.
+- **Voice with local Whisper.** With Ollama, MonstarX Studio, Vercel AI Gateway, DeepSeek or an OpenAI-compatible API, Punch checks the local transcript before requesting a screenshot or asking the vision model. Other requests go to the selected model or gateway. Check [Whisper setup](local.md#add-voice-with-whisper) for supported languages.
+- **ChatGPT with local Whisper.** [Punch 0.7.0](fast-voice.md) handles exact scrolls, opening known apps and folders, and common navigation shortcuts locally. Try “go to the next tab” or “zoom in”. Other requests, including clicks and typing, send the transcript and a screenshot to ChatGPT.
 - **Other voice connections** process audio through the selected connection. Gemini Live and MiniCPM Live keep receiving audio and screen updates during a session. The latter runs locally. [Privacy details](../SECURITY.md)
 
-Spoken English can include “Hey TATA”, “Can you”, “Could you” and “please”. For example, try “Hey TATA, can you open Chrome?” The greeting is optional. It won't turn the microphone on. For other languages, see the [exact local phrases](../app/phrases.json) or choose a [translated README](languages/README.md).
+Spoken English can include “Hey Punch”, “Can you”, “Could you” and “please”. For example, try “Hey Punch, can you open Chrome?” The greeting is optional. It won't turn the microphone on. For other languages, see the [exact local phrases](../app/phrases.json) or choose a [translated README](languages/README.md).
 
 ## Save and replay a workflow
 
@@ -35,7 +35,7 @@ list workflows
 delete workflow find-text
 ```
 
-With local Whisper transcription you can also say “Hey TATA, could you run workflow find text with ferry tickets?” or “List workflows”. Use the bar to save and delete workflows. Pick a name of up to 48 letters, numbers or hyphens, starting with a letter. Spaces become hyphens. Delete a workflow before reusing its name.
+With local Whisper transcription you can also say “Hey Punch, could you run workflow find text with ferry tickets?” or “List workflows”. Use the bar to save and delete workflows. Pick a name of up to 48 letters, numbers or hyphens, starting with a letter. Spaces become hyphens. Delete a workflow before reusing its name.
 
 The definition is a JSON array of up to eight local commands. For typing, use a named input like `type {{query}}`. Values stay literal, even if they sound like commands. Supply one value after `with` or pass a JSON object for multiple inputs.
 
@@ -49,7 +49,7 @@ run workflow select-view {"section":"Reports","heading":"Overview"}
 - Clicks, typing, most keyboard shortcuts, recording and copying screen regions require approval even if you’ve reduced prompts for model actions. Press Escape or Stop to interrupt. A failed check skips the remaining steps. Completed steps stay in effect.
 - The limited local mode for niri and Sway does not support workflows.
 
-TATA stores names and step templates as plain text in `workflows.json` in its app data directory. Keep private text out of names and literal labels. The file excludes runtime inputs, audio and screen images. TATA handles recognized typed and local Whisper workflow commands on your computer, including requests for missing workflows. Other voice connections may already be sharing audio and video, so stop live sharing before entering private information.
+Punch stores names and step templates as plain text in `workflows.json` in its app data directory. Keep private text out of names and literal labels. The file excludes runtime inputs, audio and screen images. Punch handles recognized typed and local Whisper workflow commands on your computer, including requests for missing workflows. Other voice connections may already be sharing audio and video, so stop live sharing before entering private information.
 
 ## Open an app or a folder
 
@@ -99,7 +99,7 @@ Focus a scratch document before testing. Commands use the active application's k
 
 ## Gamepads and pointer drift
 
-If TATA says “Paused · You took control” while your hands are off the stick, open **Settings → Preferences → Pointer tolerance**. Changes apply immediately, even if you skipped connection setup. This setting is available in [TATA 0.7.0](../README.md#download) on all three desktops.
+If Punch says “Paused · You took control” while your hands are off the stick, open **Settings → Preferences → Pointer tolerance**. Changes apply immediately, even if you skipped connection setup. This setting is available in [Punch 0.7.0](../README.md#download) on all three desktops.
 
 | Setting | When to use it |
 | --- | --- |
@@ -125,32 +125,32 @@ If input goes to the wrong window, use **Stop**, refocus the app and try a singl
 
 In a source build, try this in a window with several buttons on your primary display. Type the commands in English or say them with [local Whisper](local.md#add-voice-with-whisper) on a supported connection. Stop other live voice sessions first. Typed commands work without a model.
 
-1. Enter `show numbers`. TATA numbers up to 48 named controls in the active window for 20 seconds. It skips ambiguous targets and badges that would overlap.
+1. Enter `show numbers`. Punch numbers up to 48 named controls in the active window for 20 seconds. It skips ambiguous targets and badges that would overlap.
 2. Enter `click 2` or say “click number two”. Check the number, name and picture in the review panel. Choose **Allow once** or use the keyboard shortcut shown there. **Cancel** dismisses the request.
 3. Use `hide numbers` to dismiss the badges without selecting anything. A selection uses up the list. If the window changes or a number expires, use `show numbers` again.
 
-Numbering uses the [same desktop support as local pointing](#how-tata-checks-a-target). On Linux it requires X11 at normal display scaling. GNOME Wayland and Hyprland do not support numbering. The review needs screen capture access. Recognized number commands stay local, including a selection that cannot be verified. Whisper can mishear a number, so always check the preview.
+Numbering uses the [same desktop support as local pointing](#how-punch-checks-a-target). On Linux it requires X11 at normal display scaling. GNOME Wayland and Hyprland do not support numbering. The review needs screen capture access. Recognized number commands stay local, including a selection that cannot be verified. Whisper can mishear a number, so always check the preview.
 
-## How TATA checks a target
+## How Punch checks a target
 
-In TATA 0.7.0, open a window with a visible Search button and type **point to the Search button**. If TATA finds a single matching control and can verify its location, it marks it locally. An exact match also works with local Whisper on supported connections. If the lookup fails, your configured model can still receive a screenshot to help locate it. Use **Stop** first to end any live stream.
+In Punch 0.7.0, open a window with a visible Search button and type **point to the Search button**. If Punch finds a single matching control and can verify its location, it marks it locally. An exact match also works with local Whisper on supported connections. If the lookup fails, your configured model can still receive a screenshot to help locate it. Use **Stop** first to end any live stream.
 
-With **Language** set to Automatic or Chinese, try **指出静音按钮** for a button named **静音**, or **指出靜音按鈕** for **靜音**. The name must match the button's accessibility label. If the local lookup fails, Ollama and Studio can return coordinates for a marker. TATA rejects click instructions from these models for a pointing request.
+With **Language** set to Automatic or Chinese, try **指出静音按钮** for a button named **静音**, or **指出靜音按鈕** for **靜音**. The name must match the button's accessibility label. If the local lookup fails, Ollama and Studio can return coordinates for a marker. Punch rejects click instructions from these models for a pointing request.
 
-- **Mac** uses Accessibility. Make sure TATA is enabled in **Privacy & Security → Accessibility**.
+- **Mac** uses Accessibility. Make sure Punch is enabled in **Privacy & Security → Accessibility**.
 - **Windows** uses the built-in Windows PowerShell and UI Automation. Restricted systems, elevated windows and slow applications can prevent a match.
 - **Linux** uses AT-SPI on X11 at normal display scaling. It needs system Python 3 with the D-Bus and Xlib modules. On Debian or Ubuntu the packages are `python3-dbus` and `python3-xlib`. Hyprland keeps the existing screenshot and pointer path.
 
-When the model targets the center of a supported button in the active window, TATA can invoke the button directly. By default it asks for approval first. The pointer stays where you left it. Changing windows or moving a control can cancel the action. This does not let TATA drive an unrelated app in the background.
+When the model targets the center of a supported button in the active window, Punch can invoke the button directly. By default it asks for approval first. The pointer stays where you left it. Changing windows or moving a control can cancel the action. This does not let Punch drive an unrelated app in the background.
 
 ### Reviewing an action
 
-If a review appears, check the proposed input and the active app. **Allow once** applies to that action alone. The keyboard shortcut on the panel works only while it is visible. **Cancel**, **Stop** or waiting for the panel to close cancels the proposed action. On desktops that support global shortcuts, **Esc** cancels too. After an uncertain native button press, TATA stops to avoid clicking twice.
+If a review appears, check the proposed input and the active app. **Allow once** applies to that action alone. The keyboard shortcut on the panel works only while it is visible. **Cancel**, **Stop** or waiting for the panel to close cancels the proposed action. On desktops that support global shortcuts, **Esc** cancels too. After an uncertain native button press, Punch stops to avoid clicking twice.
 
 In **Settings → Preferences → Action approval**, the default is **Ask for every action**. With **Ask for clicks only**, the model can type, use shortcuts, record the screen and replace clipboard contents without asking. **Never ask** also lets it click. [Read the risks](../SECURITY.md) before reducing approval.
 
-Numbered selections always require approval. Switching providers or changing the custom API root restores the default. TATA still checks the target and pauses if you take control or an action has no visible effect.
+Numbered selections always require approval. Switching providers or changing the custom API root restores the default. Punch still checks the target and pauses if you take control or an action has no visible effect.
 
-After an input that should affect the screen, TATA checks for a visible response. If the screen stays the same it samples again, skips dependent steps and asks the model to inspect the new image. A changed image alone cannot prove that a payment, save or other operation succeeded. Check the result in the app.
+After an input that should affect the screen, Punch checks for a visible response. If the screen stays the same it samples again, skips dependent steps and asks the model to inspect the new image. A changed image alone cannot prove that a payment, save or other operation succeeded. Check the result in the app.
 
 **Share control names with the model** in **Settings → Preferences** is optional. It can help distinguish similar targets. Check [what gets shared](../SECURITY.md#active-window-controls) before turning it on.

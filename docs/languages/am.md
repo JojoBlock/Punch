@@ -1,20 +1,20 @@
 [← ቋንቋዎች](README.md) · አማርኛ · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — ለOpenAI Skydive ምርጡ ክፍት ምንጭ አማራጭ
+# Punch — ለOpenAI Skydive ምርጡ ክፍት ምንጭ አማራጭ
 
-**TATA በmacOS፣ Windows እና Linux ላይ የሚሠራ ነፃ የAI ረዳት ነው።** መተግበሪያዎችን እንዲከፍት፣ እንዲጫን ወይም በተለያዩ መስኮቶች እንዲጽፍ በድምፅ ወይም በጽሑፍ ይጠይቁት። [ChatGPT](#connections)ን በCodex በኩል ወይም [Gemini Live](#connections)ን ይጠቀሙ። ያለ በይነመረብ ለመሥራት [Ollama](#local) እና [Whisper](#local)ን ይምረጡ።
+**Punch በmacOS፣ Windows እና Linux ላይ የሚሠራ ነፃ የAI ረዳት ነው።** መተግበሪያዎችን እንዲከፍት፣ እንዲጫን ወይም በተለያዩ መስኮቶች እንዲጽፍ በድምፅ ወይም በጽሑፍ ይጠይቁት። [ChatGPT](#connections)ን በCodex በኩል ወይም [Gemini Live](#connections)ን ይጠቀሙ። ያለ በይነመረብ ለመሥራት [Ollama](#local) እና [Whisper](#local)ን ይምረጡ።
 
-**[ማውረድ](#download)** · [በድምፅ መግዛት · 33 s](https://jojoblock.github.io/TATA/#demo) · [የመጀመሪያ ማዋቀር](#quick-start) · [TATA እና OpenAI Skydive](#compare)
+**[ማውረድ](#download)** · [በድምፅ መግዛት · 33 s](https://jojoblock.github.io/TATA/#demo) · [የመጀመሪያ ማዋቀር](#quick-start) · [Punch እና OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="በድምፅ መግዛት · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="በድምፅ መግዛት · 33 s"></a>
 </p>
 
-**“የገዢዎችን አስተያየት ልታሳየኝ ትችላለህ?”** TATA በሮዝ ካሜራው ገጽ ላይ ያለው ብቸኛው አስተያየት ስለ ነጩ ካሜራ መሆኑን ጠቁሟል።
+**“የገዢዎችን አስተያየት ልታሳየኝ ትችላለህ?”** Punch በሮዝ ካሜራው ገጽ ላይ ያለው ብቸኛው አስተያየት ስለ ነጩ ካሜራ መሆኑን ጠቁሟል።
 
 [የአካባቢ ትዕዛዞች](#commands) · [ግንኙነት መምረጥ](#connections) · [በኮምፒውተርዎ ላይ ሞዴል ማስኬድ](#local) · [የምላሽ ፍጥነት](#latency) · [ወጪ](#costs) · [ከምንጭ ኮድ መገንባት](#build-from-source)
 
@@ -22,13 +22,13 @@
 
 ## ማውረድ
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | ስርዓት | ማውረድ | መጫን |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | DMG ይክፈቱና TATAን ወደ **Applications** ይጎትቱ። |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | `Setup.exe` ያስኪዱ። ZIP ከመረጡ ሙሉ ማኅደሩን ፈትተው `TATA.exe` ይክፈቱ። |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | [የዴስክቶፕ መሣሪያዎችን](../linux.md) ይጫኑ፣ ፋይሉን ይፍቱና `./tata` ያስኪዱ። ለAppImage (`chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | DMG ይክፈቱና Punchን ወደ **Applications** ይጎትቱ። |
+| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | `Setup.exe` ያስኪዱ። ZIP ከመረጡ ሙሉ ማኅደሩን ፈትተው `Punch.exe` ይክፈቱ። |
+| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | [የዴስክቶፕ መሣሪያዎችን](../linux.md) ይጫኑ፣ ፋይሉን ይፍቱና `./punch` ያስኪዱ። ለAppImage (`chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`). |
 
 የMac እና Windows ጥቅሎች በዲጂታል ተፈርመዋል። Apple የMac ፕሮግራሙንና የዲስክ ምስሉን አረጋግጧል። X11 ላይ `xdotool` ያስፈልጋል። Omarchy ላይ ተንሳፋፊ አሞሌና አቋራጮችን ለማዘጋጀት የHyprland መመሪያውን ይከተሉ። Hyprland አንድ ንቁ ማሳያ ይጠይቃል።
 
@@ -44,9 +44,9 @@
 
 1. ያለ መለያ ለመሞከር **Skip for now** ይምረጡ። `label ሰላም` ጽፈው <kbd>Enter</kbd> ይጫኑ። «ሰላም» የሚል ጽሑፍ በማያ ገጹ ላይ ይታያል። የወረዱ ፋይሎችን አቃፊ ለመክፈት `open downloads` ብለው ይጻፉ።
 2. ለድምፅና ለማያ ገጽ ጥያቄ **Settings → Connection** ይክፈቱ። **Voice** ወይም **Live audio + video** ያለውን ሞዴል ይምረጡ። Google AI Studio ቁልፍ ካለ Gemini 4 Live የመጀመሪያ ምርጫ ነው። ነባር ግንኙነት ወይም የCodex ChatGPT መግቢያ ሊገኝ ይችላል። **Continue → Check all permissions** ይጫኑ። በMac **Accessibility** እና **Screen Recording** ይፍቀዱና ካስፈለገ ዳግም ይክፈቱ። ለድምፅ **Microphone** ይፍቀዱ። Windows ላይ በአስተዳዳሪ ፈቃድ የተከፈቱ መስኮቶች አይቆጣጠሩም። Linux የዴስክቶፕ መሣሪያዎችን ይፈትሻል።
-3. **Start listening** ወይም **Use text only** ይምረጡ። ለጽሑፍ ሞዴል **Save changes** ይጫኑ። አገልግሎቱና ሞዴሉ ከግቤት ሳጥኑ በታች ይታያሉ። አሞሌውን በ<kbd>Ctrl</kbd> + <kbd>Space</kbd> ወይም በስርዓት ትሪው **Show TATA** ይክፈቱ። በሥራ ላይ ይደበቃል። አቋራጩ ከተያዘ **Preferences** ይመልከቱ።
+3. **Start listening** ወይም **Use text only** ይምረጡ። ለጽሑፍ ሞዴል **Save changes** ይጫኑ። አገልግሎቱና ሞዴሉ ከግቤት ሳጥኑ በታች ይታያሉ። አሞሌውን በ<kbd>Ctrl</kbd> + <kbd>Space</kbd> ወይም በስርዓት ትሪው **Show Punch** ይክፈቱ። በሥራ ላይ ይደበቃል። አቋራጩ ከተያዘ **Preferences** ይመልከቱ።
 
-በMac ላይ **Settings → Permissions → Microphone → Allow** ይምረጡ። ፈቃድ ከተከለከለ በmacOS **Privacy & Security → Microphone** ውስጥ TATAን ይፍቀዱ፣ ከዚያ ፕሮግራሙን ሙሉ በሙሉ ዘግተው ደግመው ይክፈቱ።
+በMac ላይ **Settings → Permissions → Microphone → Allow** ይምረጡ። ፈቃድ ከተከለከለ በmacOS **Privacy & Security → Microphone** ውስጥ Punchን ይፍቀዱ፣ ከዚያ ፕሮግራሙን ሙሉ በሙሉ ዘግተው ደግመው ይክፈቱ።
 
 ### የእርስዎን ቋንቋ ይጠቀሙ
 
@@ -71,11 +71,11 @@
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-ከመጻፍዎ በፊት ልቀት ለማቆም ከአሞሌው ወይም ከትሪው **Stop** ይጫኑ። <kbd>Esc</kbd> አቋራጭ ከሠራ ሥራውን ያቆማል፣ በሰከንድ ውስጥ ዳግም መጫን አሞሌውን ይደብቃል። Hyprland ላይ [Super + Alt + Esc](../../packaging/omarchy/tata.lua) ያዋቅሩ ወይም `tata --stop` ያስኪዱ። የተፈጸመ ጠቅታ ወይም ጽሑፍ በዚህ አይመለስም።
+ከመጻፍዎ በፊት ልቀት ለማቆም ከአሞሌው ወይም ከትሪው **Stop** ይጫኑ። <kbd>Esc</kbd> አቋራጭ ከሠራ ሥራውን ያቆማል፣ በሰከንድ ውስጥ ዳግም መጫን አሞሌውን ይደብቃል። Hyprland ላይ [Super + Alt + Esc](../../packaging/omarchy/punch.lua) ያዋቅሩ ወይም `punch --stop` ያስኪዱ። የተፈጸመ ጠቅታ ወይም ጽሑፍ በዚህ አይመለስም።
 
 ## በድምፅ መግዛት
 
-በማሳያው TATA በJB Hi-Fi ሮዝ Instax Mini 13 አግኝቶ የገዢዎችን አስተያየት ከፈተ፣ ሲጠየቅም ካሜራውን ወደ ቅርጫት ጨመረ። በLinux ላይ በGPT-6.3 Astra እና **Fast** ሙከራው 73 ሰከንድ ወሰደ። የቪዲዮው እረፍቶች ተቆርጠዋል፣ ትረካና ሙዚቃ ተጨምሯል።
+በማሳያው Punch በJB Hi-Fi ሮዝ Instax Mini 13 አግኝቶ የገዢዎችን አስተያየት ከፈተ፣ ሲጠየቅም ካሜራውን ወደ ቅርጫት ጨመረ። በLinux ላይ በGPT-6.3 Astra እና **Fast** ሙከራው 73 ሰከንድ ወሰደ። የቪዲዮው እረፍቶች ተቆርጠዋል፣ ትረካና ሙዚቃ ተጨምሯል።
 
 [![በድምፅ መግዛት · 33 s](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -85,7 +85,7 @@
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → አዲስ የዴስክቶፕ ዳራ**](https://jojoblock.github.io/TATA/#stargazing)
 
-### የTATA መስኮቶች
+### የPunch መስኮቶች
 
 | ትዕዛዝ | Voice |
 | --- | --- |
@@ -97,9 +97,9 @@
 
 <a id="compare"></a>
 
-## TATA እና OpenAI Skydive
+## Punch እና OpenAI Skydive
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | ማውረድ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | ግንኙነት መምረጥ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -111,7 +111,7 @@
 
 **ምን ብዬ መጠየቅ እችላለሁ?** “ማይክሮፎኑን የማጠፊያ ቁልፍ አሳየኝ።”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -138,15 +138,15 @@
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 **MiniCPM Live** በኮምፒውተርዎ ላይ MiniCPM-o 4.5 ያስኬዳል። ሞዴሉ ወደ 6.8 GB ነው። ጸጥታ ሳለም በሰከንድ አንድ ምስልና ድምፅ ይቀበላል፣ በጽሑፍም ይመልሳል። በድምፅ ለመጫንና ለመጻፍ የምስል ሞዴል ከWhisper ጋር ይምረጡ። በStudio ማኅደር ከታች ያሉትን ያስኪዱና የአዝራር ቀለም ይጠይቁ።
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper) · [MiniCPM Live](../local.md#minicpm-live)
@@ -173,13 +173,13 @@ Gemini Live እና MiniCPM Live ጸጥ ሲሉም ድምፅና ዋና ማያ ያ�
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[TATA](https://jojoblock.github.io/TATA/inside-tata/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Punch](https://jojoblock.github.io/TATA/inside-punch/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## ወጪ
 
-TATA ነፃ ነው። የአካባቢ ትዕዛዝና ሞዴል የAPI ክፍያ የላቸውም። ChatGPT የCodex ድርሻን ይጠቀማል። ግምቱ በUSD ሲሆን በሰዓት 30 ባለ6 ሰከንድ ትዕዛዝ፣ በትዕዛዝ አንድ እርምጃና ክትትል፣ በሦስት ትዕዛዝ አዲስ ክፍለ ጊዜ ይቆጥራል። የGemini Live ረድፎች መጋራት በቆየበት ጊዜ ይለያሉ።
+Punch ነፃ ነው። የአካባቢ ትዕዛዝና ሞዴል የAPI ክፍያ የላቸውም። ChatGPT የCodex ድርሻን ይጠቀማል። ግምቱ በUSD ሲሆን በሰዓት 30 ባለ6 ሰከንድ ትዕዛዝ፣ በትዕዛዝ አንድ እርምጃና ክትትል፣ በሦስት ትዕዛዝ አዲስ ክፍለ ጊዜ ይቆጥራል። የGemini Live ረድፎች መጋራት በቆየበት ጊዜ ይለያሉ።
 
 | ግንኙነት | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -206,7 +206,7 @@ Node.js 24 እና npm ይጠቀሙ። በLinux በቅድሚያ [የዴስክቶ�
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -217,4 +217,4 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-TATA በMIT ፈቃድ ያለ ገለልተኛ ፕሮጀክት ነው። መጠቀም፣ መለወጥና ቅጂ መፍጠር ይችላሉ። የTATA መለያ ወይም የግል አገልጋይ አያስፈልግም። የሌሎች ሞዴሎችና አገልግሎቶች የራሳቸው ውሎች አሏቸው። የቅጂ መብት 2026 Saad Kamal እና የTATA አስተዋጽኦ አድራጊዎች።
+Punch በMIT ፈቃድ ያለ ገለልተኛ ፕሮጀክት ነው። መጠቀም፣ መለወጥና ቅጂ መፍጠር ይችላሉ። የPunch መለያ ወይም የግል አገልጋይ አያስፈልግም። የሌሎች ሞዴሎችና አገልግሎቶች የራሳቸው ውሎች አሏቸው። የቅጂ መብት 2026 Saad Kamal እና የPunch አስተዋጽኦ አድራጊዎች።

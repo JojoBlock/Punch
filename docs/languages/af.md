@@ -1,34 +1,34 @@
 [← Tale](README.md) · Afrikaans · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Die beste oopbron-alternatief vir OpenAI Skydive
+# Punch — Die beste oopbron-alternatief vir OpenAI Skydive
 
-**TATA is ’n gratis KI-assistent vir macOS, Windows en Linux.** Vra dit met jou stem of in teks om programme oop te maak, te klik en in verskillende vensters te tik. Kies [ChatGPT](#connections) via Codex of [Gemini Live](#connections), of werk vanlyn met [Ollama](#local) en [Whisper](#local).
+**Punch is ’n gratis KI-assistent vir macOS, Windows en Linux.** Vra dit met jou stem of in teks om programme oop te maak, te klik en in verskillende vensters te tik. Kies [ChatGPT](#connections) via Codex of [Gemini Live](#connections), of werk vanlyn met [Ollama](#local) en [Whisper](#local).
 
-**[Aflaaie](#download)** · [Koop met jou stem · 33 s](https://jojoblock.github.io/TATA/#demo) · [Begin met TATA](#quick-start) · [TATA en OpenAI Skydive](#compare)
+**[Aflaaie](#download)** · [Koop met jou stem · 33 s](https://jojoblock.github.io/TATA/#demo) · [Begin met Punch](#quick-start) · [Punch en OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Koop met jou stem · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Koop met jou stem · 33 s"></a>
 </p>
 
-**“Kan jy die resensies wys?”** TATA wys dat die enigste resensie van die pienk kamera oor die wit weergawe gaan.
+**“Kan jy die resensies wys?”** Punch wys dat die enigste resensie van die pienk kamera oor die wit weergawe gaan.
 
-[Tik plaaslike opdragte](#commands) · [Kies ’n verbinding](#connections) · [Gebruik plaaslike modelle](#local) · [Hoe vinnig reageer TATA?](#latency) · [Koste](#costs) · [Bou uit bronkode](#build-from-source)
+[Tik plaaslike opdragte](#commands) · [Kies ’n verbinding](#connections) · [Gebruik plaaslike modelle](#local) · [Hoe vinnig reageer Punch?](#latency) · [Koste](#costs) · [Bou uit bronkode](#build-from-source)
 
 <a id="download"></a>
 
 ## Aflaaie
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Bedryfstelsel | Aflaaie | Installasie |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | Maak die DMG oop en sleep TATA na **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | Voer `Setup.exe` uit. Pak die hele gids uit as jy die ZIP kies en open dan `TATA.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | Installeer die [lessenaargereedskap](../linux.md), pak die argief uit en voer `./tata` uit. Vir die AppImage (`chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | Maak die DMG oop en sleep Punch na **Applications**. |
+| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | Voer `Setup.exe` uit. Pak die hele gids uit as jy die ZIP kies en open dan `Punch.exe`. |
+| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | Installeer die [lessenaargereedskap](../linux.md), pak die argief uit en voer `./punch` uit. Vir die AppImage (`chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`). |
 
 Die Mac- en Windows-aflaaie is onderteken. Apple het die Mac-app en die skyfbeeld genotariseer. Vir X11 is `xdotool` nodig. Volg die Hyprland-gids om die balk op Omarchy te laat sweef en kortpaaie te stel. Gebruik net een aktiewe skerm met Hyprland.
 
@@ -40,13 +40,13 @@ Soek opdaterings met **Settings → Preferences → Check for Updates** of die s
 
 <a id="quick-start"></a>
 
-## Begin met TATA
+## Begin met Punch
 
 1. Probeer sonder ’n rekening. Kies **Skip for now**, tik `label Hallo` en druk <kbd>Enter</kbd>. “Hallo” verskyn. Tik `open downloads` om jou Downloads-gids oop te maak.
-2. Open **Settings → Connection** vir stem of vrae oor jou skerm. Kies ’n model met **Voice** of **Live audio + video**. Met ’n Google AI Studio-sleutel is Gemini 4 Live die verstek. TATA kan ook ’n bestaande verbinding of Codex-aanmelding vind. Kies **Continue → Check all permissions**. Gun **Accessibility** en **Screen Recording** op ’n Mac en heropen TATA as dit vra. Laat **Microphone** toe vir stem. Windows kan net vensters met dieselfde of laer regte beheer. Linux kyk of die nodige lessenaargereedskap beskikbaar is.
-3. Kies **Start listening**, **Use text only** of **Save changes** vir ’n teksmodel. Onder die invoerveld staan die aktiewe verskaffer en model. Open dit met <kbd>Ctrl</kbd> + <kbd>Space</kbd> of **Show TATA** in die stelselarea. Die balk verdwyn terwyl dit werk. Kyk in **Preferences** as die kortpad bots.
+2. Open **Settings → Connection** vir stem of vrae oor jou skerm. Kies ’n model met **Voice** of **Live audio + video**. Met ’n Google AI Studio-sleutel is Gemini 4 Live die verstek. Punch kan ook ’n bestaande verbinding of Codex-aanmelding vind. Kies **Continue → Check all permissions**. Gun **Accessibility** en **Screen Recording** op ’n Mac en heropen Punch as dit vra. Laat **Microphone** toe vir stem. Windows kan net vensters met dieselfde of laer regte beheer. Linux kyk of die nodige lessenaargereedskap beskikbaar is.
+3. Kies **Start listening**, **Use text only** of **Save changes** vir ’n teksmodel. Onder die invoerveld staan die aktiewe verskaffer en model. Open dit met <kbd>Ctrl</kbd> + <kbd>Space</kbd> of **Show Punch** in die stelselarea. Die balk verdwyn terwyl dit werk. Kyk in **Preferences** as die kortpad bots.
 
-Op Mac, kies **Settings → Permissions → Microphone → Allow**. As toestemming geweier is, laat TATA toe onder **Privacy & Security → Microphone** in macOS, sluit dit heeltemal af en open dit weer.
+Op Mac, kies **Settings → Permissions → Microphone → Allow**. As toestemming geweier is, laat Punch toe onder **Privacy & Security → Microphone** in macOS, sluit dit heeltemal af en open dit weer.
 
 ### Gebruik jou taal
 
@@ -71,11 +71,11 @@ Open **Settings → Connection → Language**. Kies **Automatic** om tale af te 
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Kies **Stop** in die balk of stelselarea voordat jy plaaslike opdragte gebruik en enige stroom wil afsluit. **Esc** stop ’n taak as stelselwye kortpaaie werk. ’n Tweede druk binne ’n sekonde versteek die balk. Op Hyprland, stel [Super + Alt + Esc](../../packaging/omarchy/tata.lua) in of voer `tata --stop` uit. Reeds uitgevoerde klikke en tikwerk bly van krag.
+Kies **Stop** in die balk of stelselarea voordat jy plaaslike opdragte gebruik en enige stroom wil afsluit. **Esc** stop ’n taak as stelselwye kortpaaie werk. ’n Tweede druk binne ’n sekonde versteek die balk. Op Hyprland, stel [Super + Alt + Esc](../../packaging/omarchy/punch.lua) in of voer `punch --stop` uit. Reeds uitgevoerde klikke en tikwerk bly van krag.
 
 ## Koop met jou stem
 
-In die video kry TATA ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak dit die resensies oop en voeg dit die kamera by die mandjie. Die demonstrasie op Linux met GPT-6.3 Astra in **Fast**-modus het 73 sekondes geduur. Pouses is uitgeknip en stemvertelling en musiek is bygevoeg.
+In die video kry Punch ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak dit die resensies oop en voeg dit die kamera by die mandjie. Die demonstrasie op Linux met GPT-6.3 Astra in **Fast**-modus het 73 sekondes geduur. Pouses is uitgeknip en stemvertelling en musiek is bygevoeg.
 
 [![Koop met jou stem · 33 s](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -85,7 +85,7 @@ In die video kry TATA ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak dit
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → nuwe werkskermagtergrond**](https://jojoblock.github.io/TATA/#stargazing)
 
-### Vensters in TATA
+### Vensters in Punch
 
 | Opdrag | Voice |
 | --- | --- |
@@ -97,9 +97,9 @@ In die video kry TATA ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak dit
 
 <a id="compare"></a>
 
-## TATA en OpenAI Skydive
+## Punch en OpenAI Skydive
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Aflaaie | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Kies ’n verbinding | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -111,7 +111,7 @@ In die video kry TATA ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak dit
 
 **Wat kan ek vra?** “Wys my waar die dempknoppie is.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -121,13 +121,13 @@ In die video kry TATA ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak dit
 | --- | --- |
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | Kies **Sign in** of voer `codex login` uit. Na ’n pouse stuur dit die stemgreep en skermskoot. Op ondersteunde modelle verkort **Fast** en **Ultrafast** die eindpouse van 360 tot 260 ms en kan dit meer van jou Codex-kwota gebruik. By ’n fout skakel dit nooit vanself oor na API-fakturering nie. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Stroom die mikrofoon en primêre skerm terwyl jy luister. Kies `gemini-4-live` met jou Google-sleutel of `google/gemini-3.8-live` met ’n OpenRouter-sleutel en toegang tot realtime (alfa). In teksmodus word beelde op aanvraag gestuur. |
-| OpenAI API · Realtime | Gebruik ’n afsonderlike OpenAI API-sleutel met Realtime-toegang. Die verstek is `gpt-realtime-2.1`. Die mini-model is ’n alternatiewe keuse. Dit stroom klank en stuur ’n skermskoot wanneer jy begin praat en weer wanneer die skerm verander het. ’n Gestoorde model kry voorkeur bo `TATA_MODEL`. |
+| OpenAI API · Realtime | Gebruik ’n afsonderlike OpenAI API-sleutel met Realtime-toegang. Die verstek is `gpt-realtime-2.1`. Die mini-model is ’n alternatiewe keuse. Dit stroom klank en stuur ’n skermskoot wanneer jy begin praat en weer wanneer die skerm verander het. ’n Gestoorde model kry voorkeur bo `Punch_MODEL`. |
 | [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Plak die gateway-sleutel en kies `google/gemini-4-neon-fast`, ’n beeldmodel met gereedskapondersteuning of jou eie `provider/model`-ID. Die Fast-tarief is hoër. Vir stem gebruik dit plaaslike Whisper. Vercel en die modelverskaffer ontvang teks en beelde op aanvraag. |
 | [OpenRouter API](https://openrouter.ai/settings/keys) | Kies ’n model wat beelde en gereedskap ondersteun. Die verstek is `google/gemini-4-neon` wanneer beskikbaar. Modelle met **Voice** kan ’n klankgreep ontvang. OpenRouter en die modelverskaffer ontvang die versoekdata. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
-Plak sleutels in **Settings → Connection** of stel die toepaslike omgewingsveranderlike voor jy die app begin. Albei OpenRouter-verbindings gebruik dieselfde sleutel. ’n Verandering van verskaffer skakel outomatiese luister af. Vir Ollama installeer [Ollama](https://ollama.com/download), deaktiveer sy wolkfunksies en voer `ollama pull qwen3-vl:2b-instruct` uit. Kies **Ollama** by `127.0.0.1:11434` en stoor die beeldmodel. Vir [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) op Mac of Windows, laai ’n beeldmodel soos Qwen4, skakel netwerkdeling af, hou die plaaslike API by `127.0.0.1:8080` en klik **Refresh** in TATA.
+Plak sleutels in **Settings → Connection** of stel die toepaslike omgewingsveranderlike voor jy die app begin. Albei OpenRouter-verbindings gebruik dieselfde sleutel. ’n Verandering van verskaffer skakel outomatiese luister af. Vir Ollama installeer [Ollama](https://ollama.com/download), deaktiveer sy wolkfunksies en voer `ollama pull qwen3-vl:2b-instruct` uit. Kies **Ollama** by `127.0.0.1:11434` en stoor die beeldmodel. Vir [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) op Mac of Windows, laai ’n beeldmodel soos Qwen4, skakel netwerkdeling af, hou die plaaslike API by `127.0.0.1:8080` en klik **Refresh** in Punch.
 
 <a id="local"></a>
 
@@ -138,15 +138,15 @@ Na die modelaflaaie kan die plaaslike roetes vanlyn werk. Vir stem met Ollama, S
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 **MiniCPM Live** gebruik die plaaslike MiniCPM-o 4.5-bediener. Die model lê omtrent 6.8 GB op skyf. Dit ontvang elke sekonde ’n skermbeeld en klank, ook in stiltes, en antwoord met teks. Vir klikke of tik op grond van jou stem, kies ’n beeldmodel en Whisper. Begin die bediener met dié opdragte in die Studio-gids, kies **MiniCPM Live** en toets met “Watter kleur is die knoppie nou?”.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper) · [MiniCPM Live](../local.md#minicpm-live)
@@ -159,7 +159,7 @@ Gemini Live en MiniCPM Live deel die mikrofoon en primêre skerm selfs wanneer j
 
 <a id="latency"></a>
 
-## Hoe vinnig reageer TATA?
+## Hoe vinnig reageer Punch?
 
 Gemini Live het in ’n gesimuleerde lessenaartoets blou na rooi tydens spraak sien verander. Al agt antwoorde was rooi. Die mediaantye vir verbinding en van die einde van spraak tot die eerste aksieversoek was onderskeidelik 0.83 en 1.31 s vir Gemini 4 Live via Google en 3.47 en 1.16 s vir Gemini 3.8 Live via OpenRouter. Die toets tel die klik self nie in nie. Gemini stuur hoogstens [een videoraam per sekonde](https://aistudio.google.com/docs/live-api/capabilities#sending-video). [Skydive](https://learn.chatgpt.com/docs/features/skydive) kyk en luister tydens handelinge. Sy maatstaf tel die tyd om veranderinge te sien en te klik. Die maatstawwe kan nie regstreeks vergelyk word nie.
 
@@ -173,13 +173,13 @@ Op ’n M3 Max met 48 GB geheue het “Scroll down” 369 ms geneem van die laas
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[TATA](https://jojoblock.github.io/TATA/inside-tata/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Punch](https://jojoblock.github.io/TATA/inside-punch/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Koste
 
-TATA is gratis en plaaslike modelle en ingeboude opdragte kos geen API-geld nie. ChatGPT gebruik jou Codex-kwota. Die skatting is in USD vir 30 stemopdragte van ses sekondes per uur, een aksie plus opvolg per opdrag en ’n nuwe sessie elke drie opdragte. Die twee Gemini Live-rye bevat dieselfde aantal opdragte. Die delingstyd tussen opdragte verskil. Werklike koste hang van gebruik, model en sessiegeskiedenis af.
+Punch is gratis en plaaslike modelle en ingeboude opdragte kos geen API-geld nie. ChatGPT gebruik jou Codex-kwota. Die skatting is in USD vir 30 stemopdragte van ses sekondes per uur, een aksie plus opvolg per opdrag en ’n nuwe sessie elke drie opdragte. Die twee Gemini Live-rye bevat dieselfde aantal opdragte. Die delingstyd tussen opdragte verskil. Werklike koste hang van gebruik, model en sessiegeskiedenis af.
 
 | Verbinding | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -206,7 +206,7 @@ Installeer Node.js 24 en npm. Berei eers die [Linux-lessenaar](../linux.md) voor
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -217,4 +217,4 @@ Voer `npm run check` uit vir formatering en vanlyn toetse, `npm run smoke` vir �
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-TATA is ’n onafhanklike projek onder die MIT-lisensie. Jy kan dit gebruik, verander en vurk. Jy het geen TATA-rekening of private bediener nodig nie. Derdeparty-modelle en -dienste het hul eie bepalings. Kopiereg 2026 Saad Kamal en TATA-bydraers.
+Punch is ’n onafhanklike projek onder die MIT-lisensie. Jy kan dit gebruik, verander en vurk. Jy het geen Punch-rekening of private bediener nodig nie. Derdeparty-modelle en -dienste het hul eie bepalings. Kopiereg 2026 Saad Kamal en Punch-bydraers.
