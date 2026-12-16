@@ -27,6 +27,7 @@ contextBridge.exposeInMainWorld("sky", {
         "save",
         "settings",
         "checkUpdates",
+        "installUpdate",
         "automaticUpdates",
         "startAtLogin",
         "pointerMode",

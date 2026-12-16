@@ -1,9 +1,9 @@
 const { translate } = require("./i18n");
-const repository = "JojoBlock/TATA";
+const repository = "JojoBlock/Punch";
 const github = "https://github.com/" + repository + "/releases";
 const catalog =
   "https://api.github.com/repos/" + repository + "/releases?per_page=30";
-const day = 24 * 60 * 60 * 1000;
+const day = 6 * 60 * 60 * 1000; // check every 6 hours
 const versionPattern = /^(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})$/;
 function newer(a, b) {
   const before = b.split(".").map(Number);
@@ -97,6 +97,7 @@ class Updates {
     platform = process.platform,
     arch = process.arch,
     progress = () => {},
+    onReady = () => {},
     engine = () => require("electron-updater").autoUpdater,
   }) {
     Object.assign(this, {
@@ -112,6 +113,7 @@ class Updates {
       arch,
       engine,
       progress,
+      onReady,
     });
     this.current = app.getVersion();
   }
@@ -175,19 +177,37 @@ class Updates {
         version: update.version,
       });
       if (!manual) {
-        if (
-          !this.enabled ||
-          this.notified === update.version ||
-          !this.Notification.isSupported()
-        )
+        if (!this.enabled) return;
+        if (this.ready) {
+          this.onReady?.(this.ready.version);
           return;
-        const notice = new this.Notification({
-          title: available,
-          body: this.tr("Review the update or install it later from the tray."),
-        });
-        notice.on("click", () => this.check());
-        notice.show();
-        this.notified = update.version;
+        }
+        const canInstall =
+          this.app.isPackaged &&
+          update.automatic &&
+          (this.platform !== "linux" || !!process.env.APPIMAGE);
+        if (!canInstall) {
+          if (
+            this.notified === update.version ||
+            !this.Notification.isSupported()
+          )
+            return;
+          const notice = new this.Notification({
+            title: available,
+            body: this.tr("Review the update or install it later from the tray."),
+          });
+          notice.on("click", () => this.check());
+          notice.show();
+          this.notified = update.version;
+          return;
+        }
+        try {
+          await this.download(update);
+          this.ready = update;
+          this.onReady?.(update.version);
+        } catch {
+          // Silent retry on next scheduled check (slow/unstable internet).
+        }
         return;
       }
       if (!this.ready) {
@@ -245,6 +265,12 @@ class Updates {
       this.checking = false;
       if (manual) this.progress("");
     }
+  }
+  installReady() {
+    if (!this.ready || this.busy()) return false;
+    this.beforeRestart();
+    this.updater?.quitAndInstall();
+    return true;
   }
   async failure() {
     if (

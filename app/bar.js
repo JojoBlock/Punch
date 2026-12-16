@@ -285,6 +285,14 @@ sky.on("ui", async (name, data) => {
     return;
   }
   switch (name) {
+    case "updateReady": {
+      const btn = $("updateReadyBtn");
+      if (btn && data) {
+        btn.textContent = tr("v{version} ready · Restart", { version: data });
+        btn.hidden = false;
+      }
+      break;
+    }
     case "startVoice":
       if (!voice) beginVoice();
       break;
@@ -300,7 +308,9 @@ sky.on("ui", async (name, data) => {
       displayModel(prefs.provider, data);
       break;
     case "focus":
-      input.focus();
+      if ($("updateReadyBtn"))
+  $("updateReadyBtn").onclick = () => sky.invoke("installUpdate");
+input.focus();
       break;
     case "review":
       $("approval").hidden = !data;

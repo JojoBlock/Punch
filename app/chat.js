@@ -48,6 +48,16 @@ sky.on("chat-chunk", (text) => {
   streamBubble.textContent += text;
   scroll();
 });
+sky.on("ui", (name, version) => {
+  if (name !== "updateReady" || !version) return;
+  const btn = $("updateReadyBtn");
+  if (btn) {
+    btn.textContent = "v" + version + " ready · Restart";
+    btn.hidden = false;
+  }
+});
+if ($("updateReadyBtn"))
+  $("updateReadyBtn").onclick = () => sky.invoke("installUpdate");
 sky.on("chat-model", (label) => {
   $("model").textContent = label || "Chat";
 });

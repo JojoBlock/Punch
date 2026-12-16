@@ -115,7 +115,7 @@ test("download and restart are separate user choices", async () => {
   assert.equal(engine.autoDownload, false);
   assert.ok(
     events.includes(
-      "https://github.com/JojoBlock/TATA/releases/download/v0.10.1/",
+      "https://github.com/JojoBlock/Punch/releases/download/v0.10.1/",
     ),
   );
   assert.ok(!events.includes("install"));
@@ -167,7 +167,7 @@ test("a source build only opens the official release page", async () => {
   await client.check();
   assert.equal(
     target,
-    "https://github.com/JojoBlock/TATA/releases/tag/v0.10.1",
+    "https://github.com/JojoBlock/Punch/releases/tag/v0.10.1",
   );
   assert.deepEqual(events, ["View release"]);
 });

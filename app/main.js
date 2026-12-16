@@ -317,8 +317,15 @@ const updates = new Updates({
     tray?.setToolTip(text || (voice ? listeningTip() : "Punch"));
     ui("updateProgress", text);
   },
+  onReady: (version) => {
+    ui("updateReady", version);
+    if (chatWindow && !chatWindow.isDestroyed())
+      chatWindow.webContents.send("ui", "updateReady", version);
+    updateTrayMenu();
+  },
 });
 setupHandler("checkUpdates", () => updates.check());
+setupHandler("installUpdate", () => updates.installReady());
 // Like update checks, pointer tolerance is available without a provider.
 setupHandler("pointerMode", (_, mode) => {
   if (mode !== pointerMode(mode)) throw Error("Unknown pointer tolerance.");
@@ -350,7 +357,7 @@ function settings() {
   return {
     version: app.getVersion(),
     packaged: app.isPackaged,
-    automaticUpdates: !!config.automaticUpdates,
+    automaticUpdates: config.automaticUpdates !== false,
     provider: provider(),
     locale,
     fallbackProvider: availableKey(config, providerEnv) || "gemini",
@@ -548,6 +555,17 @@ function updateTrayMenu() {
   if (!tray) return;
   tray.setContextMenu(
     Menu.buildFromTemplate([
+      ...(updates?.ready
+        ? [
+            {
+              label: tr("Restart to update (v{version})", {
+                version: updates.ready.version,
+              }),
+              click: () => updates.installReady(),
+            },
+            { type: "separator" },
+          ]
+        : []),
       { label: tr("Show Punch"), click: show },
       { label: "Punch Chat", click: () => openChat() },
       {
@@ -1673,7 +1691,7 @@ else
     // Ctrl+Shift+C opens Punch Chat from anywhere (best effort).
     if (!driver.gnome && !waylandOnly)
       globalShortcut.register("Control+Shift+C", () => openChat());
-    if (!waylandOnly) updates.schedule(config.automaticUpdates);
+    if (!waylandOnly) updates.schedule(config.automaticUpdates !== false);
     // macOS activates the app on its first launch. That must not reveal a
     // login start; a later Dock click still opens the bar.
     app.on("activate", () => {
