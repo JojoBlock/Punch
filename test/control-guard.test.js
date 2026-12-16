@@ -405,11 +405,15 @@ test("no progress stops a dependent batch and blocks even a slightly shifted rep
     /Waiting/,
   );
   await guard.observe("before");
+  // A repeated click gets 3 tries (dynamic sites swallow the first);
+  // only the third repeat pauses.
+  await guard.before({ ...click, x: 501 }, noop);
+  await guard.before({ ...click, x: 501 }, noop);
   await assert.rejects(
     guard.before({ ...click, x: 501 }, noop),
     /no visible effect/,
   );
-  assert.deepEqual(events, ["ask", "press"]);
+  assert.deepEqual(events, ["ask", "press", "ask", "press", "ask", "press"]);
   guard.reset();
   assert.equal(guard.unverified, false);
 });

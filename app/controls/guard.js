@@ -83,6 +83,7 @@ class Guard {
     // A numbered selection spans two commands and needs the original AX references.
     if (!keepAccess) this.access.close();
     this.observation = this.retry = this.cached = this.attempt = null;
+    this.repeatCount = 0;
     this.unverified = false;
   }
   get signal() {
@@ -156,8 +157,14 @@ class Guard {
     signal.throwIfAborted();
     if (mutates(step)) {
       this.attempt = signature(step, item);
-      if (this.attempt === this.retry)
-        throw Error("Paused · That action had no visible effect.");
+      // One repeated click is normal on dynamic sites like Canva
+      // (hover/loading swallows the first). Allow 3 tries before
+      // pausing instead of stopping at the first repeat.
+      if (this.attempt === this.retry) {
+        this.repeatCount = (this.repeatCount || 0) + 1;
+        if (this.repeatCount >= 3)
+          throw Error("Paused · That action had no visible effect.");
+      } else this.repeatCount = 0;
     }
     const review = needsReview(step, item);
     if (!click && !review) return {};
@@ -177,8 +184,10 @@ class Guard {
       await check(true);
     }
     // A target must still look as it did in the proposal after confirmation.
-    // This also protects unlabelled controls and apps with no accessibility API.
-    {
+    // Only enforce this when the step actually goes through review:
+    // an Always-allowed action on a dynamic site (Canva hover/loading
+    // shifts a pixel) must not false-pause with "The target changed".
+    if (review && (requireReview || this.asks(step, item))) {
       const now = await this.read();
       signal.throwIfAborted();
       if (!this.patchMatches(frame, now, step)) stale();
@@ -221,9 +230,13 @@ class Guard {
     const { signal } = this;
     if (target && !(await this.access.run("matches", target))) stale();
     signal.throwIfAborted();
-    const now = await this.read();
-    signal.throwIfAborted();
-    if (!this.patchMatches(frame, now, step)) stale();
+    // Same rule as before(): pixel-change checks only for actions
+    // that ask for review, never for Always-allowed ones.
+    if (needsReview(step) && this.asks(step, null)) {
+      const now = await this.read();
+      signal.throwIfAborted();
+      if (!this.patchMatches(frame, now, step)) stale();
+    }
   }
   async after(step, more) {
     if (!mutates(step)) return "";

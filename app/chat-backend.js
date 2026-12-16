@@ -7,17 +7,20 @@ const SYSTEM =
   "typed in chat (like open chrome) are run by Punch itself before " +
   "reaching you, so just help with everything else.";
 
-// Top Gemini chat models first (Gemini's order). A 403/404/429/503 on
-// one silently moves to the next, so a busy server (503) or a model
-// missing on this key never ends chat. The older flash models stay as
-// extra fallbacks after the priority list, then ListModels discovery.
+// Fast Gemini chat models first: hydrogen/flash answer quickly, while
+// carbon/neon are heavy thinking models that can hang a simple "hello"
+// for 30+ seconds on slow Wi-Fi, so they stay last. A 403/404/429/503
+// or a 12s timeout on one silently moves to the next, so a busy server
+// or a model missing on this key never ends chat. The older flash
+// models stay as extra fallbacks, then ListModels discovery.
 const GEMINI_CHAT_PRIORITY = [
-  "gemini-4-carbon",
-  "gemini-4-neon",
   "gemini-4-hydrogen",
   "gemini-3.8-flash",
   "gemini-3.5-flash-lite",
+  "gemini-4-neon",
+  "gemini-4-carbon",
 ];
+const GEMINI_CHAT_TIMEOUT_MS = 12000;
 const GEMINI_TEXT_FALLBACKS = [
   ...GEMINI_CHAT_PRIORITY,
   "gemini-2.5-flash",
@@ -179,11 +182,28 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
         encodeURIComponent(model) +
         ":streamGenerateContent?alt=sse&key=" +
         encodeURIComponent(routeInfo.key);
-      const response = await request(url, {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": routeInfo.key },
-        body,
-      });
+      let response;
+      try {
+        response = await request(url, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": routeInfo.key },
+          // Never hang forever on "…" over slow Wi-Fi: 12s, then the
+          // next (faster/available) model gets its turn.
+          signal: AbortSignal.timeout(GEMINI_CHAT_TIMEOUT_MS),
+          body,
+        });
+      } catch (error) {
+        // Timeout or network error on this model: try the next one,
+        // and if none answer, chat() falls back to local Ollama.
+        lastStatus = lastStatus || 503;
+        cachedWorkingGeminiModel = null;
+        if (i === models.length - 1) {
+          const found = await listGeminiTextModels(routeInfo.key, request).catch(() => []);
+          models = [...new Set([...models, ...found])];
+        }
+        if (i < models.length - 1) continue;
+        throw error;
+      }
       if (!response.ok) {
         lastStatus = response.status;
         if ([400, 403, 404, 429, 503].includes(lastStatus)) {
@@ -200,13 +220,24 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
         throw Error("Gemini chat failed (" + response.status + "). Check your API key in Settings.");
       }
       cachedWorkingGeminiModel = model;
-      await streamLines(response, (data) => {
-        try {
-          const json = JSON.parse(data);
-          for (const part of json.candidates?.[0]?.content?.parts || [])
-            emit(part.text);
-        } catch {}
-      });
+      try {
+        await streamLines(response, (data) => {
+          try {
+            const json = JSON.parse(data);
+            for (const part of json.candidates?.[0]?.content?.parts || [])
+              emit(part.text);
+          } catch {}
+        });
+      } catch (error) {
+        // Stream stalled past the timeout. Keep a partial reply rather
+        // than hanging; with nothing yet, let the next model try.
+        if (!full.trim()) {
+          cachedWorkingGeminiModel = null;
+          lastStatus = lastStatus || 503;
+          if (i < models.length - 1) continue;
+          throw error;
+        }
+      }
       break;
     }
     if (!full.trim() && lastStatus)
@@ -244,7 +275,7 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
 
 const isNetworkError = (error) =>
   error instanceof TypeError ||
-  /fetch failed|ECONNREFUSED|ENOTFOUND|ETIMEDOUT|network/i.test(
+  /fetch failed|ECONNREFUSED|ENOTFOUND|ETIMEDOUT|network|timed? ?out|abort/i.test(
     String(error?.message || error),
   );
 
@@ -285,6 +316,7 @@ module.exports = {
   SYSTEM,
   geminiTextModel,
   GEMINI_CHAT_PRIORITY,
+  GEMINI_CHAT_TIMEOUT_MS,
   GEMINI_TEXT_FALLBACKS,
   listGeminiTextModels,
 };

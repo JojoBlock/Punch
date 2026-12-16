@@ -2,9 +2,15 @@
 class Visibility {
   constructor(win) {
     this.win = win;
+    // Set while inline chat (or Settings) is open in the bar: capture
+    // must never hide/blink the bar out from under the user then.
+    this.hold = false;
+  }
+  get held() {
+    return this.hold || this.win.isFocused();
   }
   park(point) {
-    if (this.win.isDestroyed() || !this.win.isVisible() || this.win.isFocused())
+    if (this.win.isDestroyed() || !this.win.isVisible() || this.held)
       return false;
     if (point) {
       const b = this.win.getBounds();
@@ -21,11 +27,12 @@ class Visibility {
     return true;
   }
   // Temporarily reveal a bar we hid for capture. Hide it again before
-  // rechecking the target, unless the user has taken focus.
+  // rechecking the target, unless the user has taken focus or inline
+  // chat is open.
   review(visible) {
     if (!this.parked || this.win.isDestroyed()) return;
     if (visible) this.win.showInactive();
-    else if (!this.win.isFocused()) this.win.hide();
+    else if (!this.held) this.win.hide();
   }
   restore() {
     if (!this.parked) return;

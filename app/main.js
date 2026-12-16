@@ -508,7 +508,7 @@ async function show() {
 async function share() {
   if (!driver.gnome) return;
   const token = epoch;
-  if (!driver.ready() && bar.isVisible()) {
+  if (!driver.ready() && bar.isVisible() && !visibility.held) {
     visibility.parked = true;
     bar.hide();
   }
@@ -1338,6 +1338,24 @@ ipcMain.handle("chat", async (event, history) => {
       return saveTurn(
         "Yes? Tell Punch what to do, for example: open calculator.",
       );
+    // Simple greetings answer instantly on the laptop — no API call,
+    // no "…" hang on slow Wi-Fi.
+    if (/^(?:hi|hello|hey|namaste|hii+|hola)[!. ]*$/i.test(command)) {
+      const quick = "Hello Aarif! Batao kya kaam karna hai?";
+      event.sender.send("chat-chunk", quick);
+      return saveTurn(quick);
+    }
+    // "py: <code>" runs on the laptop's own Python, fully offline.
+    const { pythonCodeFrom, runPython } = require("./python-bridge");
+    const pyCode = pythonCodeFrom(command);
+    if (pyCode) {
+      const result = await runPython(pyCode);
+      const reply = result.ok
+        ? result.output
+        : "Python error:\n" + result.output;
+      event.sender.send("chat-chunk", reply);
+      return saveTurn(reply);
+    }
     // Routines, paste vault and Downloads helpers run offline, before
     // any local shortcut or cloud/API model is consulted.
     const routine = matchRoutineCommand(command);
@@ -1454,6 +1472,8 @@ ipcMain.on("resize", (event, height, settings) => {
   )
     return;
   showingSettings = settings;
+  // Inline chat / Settings open: capture must not blink the bar away.
+  if (visibility) visibility.hold = settings;
   position(height);
 });
 ipcMain.on("stop", () => stop());
@@ -1652,6 +1672,14 @@ ipcMain.on("command", async (event, input) => {
     return;
   }
   input = gated;
+  // "py: <code>" runs offline on the laptop's Python, no API/mic kill.
+  const { pythonCodeFrom, runPython } = require("./python-bridge");
+  const pyCode = pythonCodeFrom(input);
+  if (pyCode) {
+    const result = await runPython(pyCode);
+    status(result.ok ? result.output : "Python error: " + result.output);
+    return;
+  }
   if (waylandOnly) return waylandCommand(event, input);
   const command = numberCommand(input, numbers.active);
   if (command === undefined) numbers.clear();
