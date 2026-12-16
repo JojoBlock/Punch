@@ -127,8 +127,8 @@ class Server {
   async account() {
     await this.request("initialize", {
       clientInfo: {
-        name: "tata",
-        title: "TATA",
+        name: "punch",
+        title: "Punch",
         version: require("../package.json").version,
       },
       capabilities: { experimentalApi: true },
@@ -215,7 +215,7 @@ class Subscription {
   }
   async start() {
     if (!(await this.server.account()))
-      throw Error("Sign in with ChatGPT in TATA Settings.");
+      throw Error("Sign in with ChatGPT in Punch Settings.");
     const { data } = await this.server.request("model/list");
     const models = require("./providers").codexModels(data);
     const model = this.model

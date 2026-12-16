@@ -36,7 +36,7 @@ header small { color: #9a9a9a; font-size: 12px; }
   word-break: break-word; max-width: 85%;
 }
 .row.user .bubble { background: #2f2f2f; border-bottom-right-radius: 6px; }
-.row.tata .bubble { background: transparent; padding-left: 2px; }
+.row.punch .bubble { background: transparent; padding-left: 2px; }
 .name { font-size: 12px; color: #9a9a9a; margin-bottom: 2px; }
 .row.user .name { text-align: right; }
 .typing i {

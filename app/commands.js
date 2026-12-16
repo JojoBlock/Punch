@@ -46,16 +46,17 @@ const chordPattern =
 const chordOnly = new RegExp("^" + chordPattern + "$", "i");
 
 // Workflows also accept these prefixes but their values are case-sensitive.
-// TATA wake word: only respond when the user types or says "TATA" first.
-// Returns the command with the wake word stripped, "" for a bare "TATA",
-// or null when the wake word is missing.
+// No wake word needed: commands work directly. An optional "Punch"
+// (or old "TATA") prefix is accepted and stripped if present.
+// Returns "" for a bare "Punch", otherwise the command text.
 function wakeWord(input) {
-  const m = /^\s*(?:hey[,!]?\s+)?tata\b[,!:.]?\s*/i.exec(String(input ?? ""));
-  return m ? String(input).slice(m[0].length) : null;
+  const text = String(input ?? "");
+  const m = /^\s*(?:hey[,!]?\s+)?(?:punch|tata)\b[,!:.]?\s*/i.exec(text);
+  return m ? text.slice(m[0].length) : text;
 }
 function withoutCommandPrefix(input) {
   return input
-    .replace(/^(?:hey,?\s+)?tata,?\s+/i, "")
+    .replace(/^(?:hey,?\s+)?(?:punch|tata),?\s+/i, "")
     .replace(/^(?:can|could)\s+you\s+/i, "")
     .replace(/^please,?\s+/i, "");
 }

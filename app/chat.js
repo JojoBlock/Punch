@@ -14,7 +14,7 @@ function add(role, text) {
   row.className = "row " + role;
   const avatar = document.createElement("div");
   avatar.className = "avatar";
-  if (role === "tata") {
+  if (role === "punch") {
     const img = document.createElement("img");
     img.src = "../assets/icon.svg";
     img.alt = "";
@@ -23,7 +23,7 @@ function add(role, text) {
   const wrap = document.createElement("div");
   const name = document.createElement("div");
   name.className = "name";
-  name.textContent = role === "tata" ? "TATA" : "You";
+  name.textContent = role === "punch" ? "Punch" : "You";
   const bubble = document.createElement("div");
   bubble.className = "bubble";
   bubble.textContent = text;
@@ -34,7 +34,7 @@ function add(role, text) {
   return bubble;
 }
 function typing() {
-  const bubble = add("tata", "");
+  const bubble = add("punch", "");
   bubble.classList.add("typing");
   bubble.innerHTML = "<i></i><i></i><i></i>";
   return bubble;
@@ -97,6 +97,6 @@ input.oninput = () => {
 $("clear").onclick = () => {
   history.length = 0;
   messages.innerHTML = "";
-  add("tata", "New chat. Ask me anything, or start with TATA to give a command.");
+  add("punch", "New chat. Ask me anything, or start with Punch to give a command.");
 };
 input.focus();

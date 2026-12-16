@@ -1,11 +1,11 @@
-// TATA Chat backend: plain conversation using the already-configured
+// Punch Chat backend: plain conversation using the already-configured
 // provider key. No screen, microphone or desktop tools are involved here.
 const SYSTEM =
-  "You are TATA, a friendly AI assistant. Answer helpfully and clearly. " +
+  "You are Punch, a friendly AI assistant. Answer helpfully and clearly. " +
   "Reply in the same language the user writes in. " +
   "You cannot control the computer from chat; if the user wants an action " +
-  "on their computer, tell them to start the message with the wake word " +
-  "TATA, for example: TATA open calculator.";
+  "on their computer, tell them to type the command directly, " +
+  "for example: open calculator.";
 
 // Pick a text-chat route from whichever key the user already saved.
 // Returns null when no usable key exists.
@@ -53,7 +53,7 @@ async function streamLines(response, onData) {
 async function chat(history, routeInfo, onChunk, request = fetch) {
   if (!routeInfo)
     throw Error(
-      "No API key yet. Open TATA Settings, add your Gemini API key, save, then chat here.",
+      "No API key yet. Open Punch Settings, add your Gemini API key, save, then chat here.",
     );
   let full = "";
   const emit = (text) => {
@@ -108,7 +108,7 @@ async function chat(history, routeInfo, onChunk, request = fetch) {
       } catch {}
     });
   }
-  if (!full.trim()) throw Error("TATA got an empty reply. Please try again.");
+  if (!full.trim()) throw Error("Punch got an empty reply. Please try again.");
   return full;
 }
 

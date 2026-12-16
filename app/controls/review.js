@@ -162,8 +162,8 @@ function approve(
       pending = null;
       clearTimeout(timer);
       signal.removeEventListener("abort", cancel);
-      ipcMain.off("tata:review", respond);
-      ipcMain.off("tata:painted", painted);
+      ipcMain.off("punch:review", respond);
+      ipcMain.off("punch:painted", painted);
       if (registered) globalShortcut.unregister(shortcut);
       if (!panel.isDestroyed()) panel.destroy();
       if (ready) onVisible?.(false);
@@ -174,8 +174,8 @@ function approve(
     counter++;
     const timer = setTimeout(cancel, 24000);
     signal.addEventListener("abort", cancel, { once: true });
-    ipcMain.on("tata:review", respond);
-    ipcMain.on("tata:painted", painted);
+    ipcMain.on("punch:review", respond);
+    ipcMain.on("punch:painted", painted);
     panel.webContents.once("preload-error", cancel);
     panel.on("closed", cancel);
     panel.webContents.once("render-process-gone", cancel);

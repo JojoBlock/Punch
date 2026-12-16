@@ -39,14 +39,14 @@ ipcRenderer.once("proposal", async (_, data) => {
         await image.decode();
       }
     } catch {
-      ipcRenderer.send("tata:review", false);
+      ipcRenderer.send("punch:review", false);
       return;
     }
   }
-  ipcRenderer.send("tata:painted");
+  ipcRenderer.send("punch:painted");
   for (const id of ["allow", "cancel"]) {
     document.getElementById(id).onclick = (event) => {
-      if (event.isTrusted) ipcRenderer.send("tata:review", id === "allow");
+      if (event.isTrusted) ipcRenderer.send("punch:review", id === "allow");
     };
   }
 });

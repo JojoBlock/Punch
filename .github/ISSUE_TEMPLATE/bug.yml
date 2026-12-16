@@ -9,9 +9,9 @@ body:
   - type: input
     id: environment
     attributes:
-      label: Which version of TATA and which desktop are you using?
+      label: Which version of Punch and which desktop are you using?
       description: Include your OS, processor architecture, desktop session and display scale if you know them.
-      placeholder: TATA 0.6.0, Omarchy, x64, Hyprland, one display at 125%
+      placeholder: Punch 0.6.0, Omarchy, x64, Hyprland, one display at 125%
     validations:
       required: true
   - type: dropdown
