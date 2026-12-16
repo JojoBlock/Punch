@@ -1,20 +1,20 @@
 [← Afaanota](README.md) · Afaan Oromoo · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Filannoo madda banaa hundarra gaarii kan bakka OpenAI Skydive bu’u
+# Punch — Filannoo madda banaa hundarra gaarii kan bakka OpenAI Skydive bu’u
 
-**TATA gargaaraa AI bilisaa kan macOS, Windows fi Linux irratti hojjetudha.** Sagalee ykn barreeffamaan akka appii banu, qabduu cuqaasuu fi foddaalee adda addaa keessatti barreessu gaafadhu. [ChatGPT](#connections) karaa Codex fayyadamaa yookaan [Gemini Live](#connections) filadhaa. Intarneetii malee hojjechuuf [Ollama](#local) fi [Whisper](#local) fayyadamaa.
+**Punch gargaaraa AI bilisaa kan macOS, Windows fi Linux irratti hojjetudha.** Sagalee ykn barreeffamaan akka appii banu, qabduu cuqaasuu fi foddaalee adda addaa keessatti barreessu gaafadhu. [ChatGPT](#connections) karaa Codex fayyadamaa yookaan [Gemini Live](#connections) filadhaa. Intarneetii malee hojjechuuf [Ollama](#local) fi [Whisper](#local) fayyadamaa.
 
-**[Buufadhaa](#download)** · [Sagaleedhaan bituu · 33 s](https://jojoblock.github.io/TATA/#demo) · [Jalqaba itti fayyadamaa](#quick-start) · [Walbira qabuu TATA fi OpenAI Skydive](#compare)
+**[Buufadhaa](#download)** · [Sagaleedhaan bituu · 33 s](https://jojoblock.github.io/TATA/#demo) · [Jalqaba itti fayyadamaa](#quick-start) · [Walbira qabuu Punch fi OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Sagaleedhaan bituu · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Sagaleedhaan bituu · 33 s"></a>
 </p>
 
-**“Yaada bitattootaa na argisiisuu dandeessaa?”** TATA yaadni tokkichi fuula kaameraa bifa diimaa adiitti makamee irratti argamu waa’ee kaameraa adii akka ta’e agarsiisa.
+**“Yaada bitattootaa na argisiisuu dandeessaa?”** Punch yaadni tokkichi fuula kaameraa bifa diimaa adiitti makamee irratti argamu waa’ee kaameraa adii akka ta’e agarsiisa.
 
 [Ajajoota kompiitaraa](#commands) · [Walqunnamtii filadhaa](#connections) · [Moodeelota kompiitaraa](#local) · [Saffisa deebii](#latency) · [Baasii](#costs) · [Koodii madda irraa ijaaruu](#build-from-source)
 
@@ -22,13 +22,13 @@
 
 ## Buufadhaa
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sirna | Buufadhaa | Fe’uu |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | DMG banaatii TATA gara **Applications** harkisaa. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | `Setup.exe` kaasaa. ZIP yoo filattan, galmee guutuu baasuun `TATA.exe` banaa. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | [Meeshaalee deeskitooppii](../linux.md) fe’aa, faayila hiikaatii `./tata` kaasaa. AppImage kaasuuf (`chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | DMG banaatii Punch gara **Applications** harkisaa. |
+| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | `Setup.exe` kaasaa. ZIP yoo filattan, galmee guutuu baasuun `Punch.exe` banaa. |
+| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | [Meeshaalee deeskitooppii](../linux.md) fe’aa, faayila hiikaatii `./punch` kaasaa. AppImage kaasuuf (`chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`). |
 
 Paakeejjiin Mac fi Windows mallatteeffaman. Apple sagantaa Mac fi fakkii diskii mirkaneesse. X11 `xdotool` fayyadama. Omarchy irratti qajeelfama Hyprland hordofaa, barruu ol kaasuuf fi furtuu gabaabaa qindeessuuf. Hyprland iskiriinii hojii irra jiru tokko barbaada.
 
@@ -43,10 +43,10 @@ Haaromsa **Settings → Preferences → Check for Updates** ykn bakka mallattool
 ## Jalqaba itti fayyadamaa
 
 1. Herrega malee yaaluuf **Skip for now** filadhaa. `label Akkam` barreessaatii <kbd>Enter</kbd> tuqaa. “Akkam” iskiriinii irratti mul’ata. Galmee Downloads banuuf `open downloads` barreessaa.
-2. Sagaleedhaan ajajuuf ykn waa’ee iskiriinii gaafachuuf **Settings → Connection** banaatii moodeela **Voice** ykn **Live audio + video** filadhaa. Furtuu Google AI Studio waliin Gemini 4 Live filannoo jalqabaa dha. TATA seensa ChatGPT kan Codex beekuu danda’a. **Continue → Check all permissions** filadhaa. Mac irratti **Accessibility** fi **Screen Recording** hayyamaa, yoo gaafatamtan deebisaa banaa. Sagaleef **Microphone** hayyamaa. Windows foddaawwan hayyama bulchaa qaban hin to’atu. Linux meeshaalee deeskitooppii sakatta’a.
-3. **Start listening** ykn **Use text only** filadhaa. Moodeela barreeffamaaf **Save changes** tuqaa. Dhiyeessaa fi moodeelli bakka galmee jala mul’atu. <kbd>Ctrl</kbd> + <kbd>Space</kbd> ykn **Show TATA** fayyadamuun barruu banaa. Hojii irratti barruun ni dhokata. Yoo furtuun gabaabaan walitti bu’e **Preferences** ilaalaa.
+2. Sagaleedhaan ajajuuf ykn waa’ee iskiriinii gaafachuuf **Settings → Connection** banaatii moodeela **Voice** ykn **Live audio + video** filadhaa. Furtuu Google AI Studio waliin Gemini 4 Live filannoo jalqabaa dha. Punch seensa ChatGPT kan Codex beekuu danda’a. **Continue → Check all permissions** filadhaa. Mac irratti **Accessibility** fi **Screen Recording** hayyamaa, yoo gaafatamtan deebisaa banaa. Sagaleef **Microphone** hayyamaa. Windows foddaawwan hayyama bulchaa qaban hin to’atu. Linux meeshaalee deeskitooppii sakatta’a.
+3. **Start listening** ykn **Use text only** filadhaa. Moodeela barreeffamaaf **Save changes** tuqaa. Dhiyeessaa fi moodeelli bakka galmee jala mul’atu. <kbd>Ctrl</kbd> + <kbd>Space</kbd> ykn **Show Punch** fayyadamuun barruu banaa. Hojii irratti barruun ni dhokata. Yoo furtuun gabaabaan walitti bu’e **Preferences** ilaalaa.
 
-Mac irratti **Settings → Permissions → Microphone → Allow** filadhaa. Hayyamni yoo didame, macOS keessatti **Privacy & Security → Microphone** jalatti TATA hayyamaa. Sagantaa guutummaatti cufaa deebisaa banaa.
+Mac irratti **Settings → Permissions → Microphone → Allow** filadhaa. Hayyamni yoo didame, macOS keessatti **Privacy & Security → Microphone** jalatti Punch hayyamaa. Sagantaa guutummaatti cufaa deebisaa banaa.
 
 ### Afaan keessan fayyadamaa
 
@@ -71,11 +71,11 @@ Mac irratti **Settings → Permissions → Microphone → Allow** filadhaa. Hayy
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Qoodinsa dhaabuuf barruu ykn bakka mallattoolee sirnaa keessaa **Stop** tuqaa. Furtuun gabaabaan yoo hojjete, <kbd>Esc</kbd> hojii dhaaba. Sekondii tokko keessatti irra deebi’anii tuquun barruu dhoksa. Hyprland irratti [Super + Alt + Esc](../../packaging/omarchy/tata.lua) qindeessaa ykn `tata --stop` kaasaa. Gocha raawwatame duubatti hin deebisu.
+Qoodinsa dhaabuuf barruu ykn bakka mallattoolee sirnaa keessaa **Stop** tuqaa. Furtuun gabaabaan yoo hojjete, <kbd>Esc</kbd> hojii dhaaba. Sekondii tokko keessatti irra deebi’anii tuquun barruu dhoksa. Hyprland irratti [Super + Alt + Esc](../../packaging/omarchy/punch.lua) qindeessaa ykn `punch --stop` kaasaa. Gocha raawwatame duubatti hin deebisu.
 
 ## Sagaleedhaan bituu
 
-Agarsiisa keessatti TATA Instax Mini 13 halluu roosii JB Hi-Fi irraa argate, yaada bittootaa bane, gaafatamnaan gara saanduqa bittaatti dabale. Yaaliin Linux irratti GPT-6.3 Astra fi **Fast** waliin sekondii 73 fudhate. Yeroon eegumsaa gabaabbate, ibsi sagalee fi muuziqaan itti dabalaman.
+Agarsiisa keessatti Punch Instax Mini 13 halluu roosii JB Hi-Fi irraa argate, yaada bittootaa bane, gaafatamnaan gara saanduqa bittaatti dabale. Yaaliin Linux irratti GPT-6.3 Astra fi **Fast** waliin sekondii 73 fudhate. Yeroon eegumsaa gabaabbate, ibsi sagalee fi muuziqaan itti dabalaman.
 
 [![Sagaleedhaan bituu · 33 s](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -85,7 +85,7 @@ Agarsiisa keessatti TATA Instax Mini 13 halluu roosii JB Hi-Fi irraa argate, yaa
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → fakkii duubbee deeskitooppii haaraa**](https://jojoblock.github.io/TATA/#stargazing)
 
-### Foddaawwan TATA
+### Foddaawwan Punch
 
 | Ajaja | Voice |
 | --- | --- |
@@ -97,9 +97,9 @@ Agarsiisa keessatti TATA Instax Mini 13 halluu roosii JB Hi-Fi irraa argate, yaa
 
 <a id="compare"></a>
 
-## Walbira qabuu TATA fi OpenAI Skydive
+## Walbira qabuu Punch fi OpenAI Skydive
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Buufadhaa | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Walqunnamtii filadhaa | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +109,9 @@ Agarsiisa keessatti TATA Instax Mini 13 halluu roosii JB Hi-Fi irraa argate, yaa
 
 **Intarneetii malee sagaleedhaan ajajuu nan danda’aa?** Eeyyee. Moodeela suuraa hubatuufi Whisper afaanota hedduu deeggaru buufadhu. Lamaanuu kompiitara kee irratti hojjechiisiitii tajaajila duumessaa Ollama dhaamsi. [Moodeelota kompiitaraa](#local)
 
-**TATA maal gaafachuu nan danda’a?** “Qabduu maayikiroofonii dhaamsitu natti agarsiisi.”
+**Punch maal gaafachuu nan danda’a?** “Qabduu maayikiroofonii dhaamsitu natti agarsiisi.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -138,15 +138,15 @@ Moodeelota buufattanii booda interneetii malee ni hojjetu. Ollama, Studio ykn Ve
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 **MiniCPM Live** sarvarii MiniCPM-o 4.5 kompiitara keessan irratti fayyadama (gara 6.8 GB). Callistanii illee sekondii tokkoon tokkoon sagalee fi fakkii fudhata, barreeffamaan deebisa. Sagaleedhaan cuqaasuu fi barreessuuf moodeela fakkii fi Whisper fayyadamaa. Ajajoota itti aanan galmee Studio keessaa kaasaa.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper) · [MiniCPM Live](../local.md#minicpm-live)
@@ -173,13 +173,13 @@ M3 Max 48 GB irratti Whisper qophaa’e sagalee dhumaa irraa hanga ajaja siqsuut
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[TATA](https://jojoblock.github.io/TATA/inside-tata/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Punch](https://jojoblock.github.io/TATA/inside-punch/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Baasii
 
-TATA bilisa. Ajajootaa fi moodeelota kompiitaraa irratti kaffaltiin API hin jiru. ChatGPT qooda Codex fayyadama. Tilmaamni USD sa’atti ajaja 30 kan sekondii ja’aa, ajajatti gocha fi hordoffii tokko, ajaja sadiitti yeroo hojii haaraa lakkaa’a. Sararoonni Gemini Live yeroo itti qoodan irratti garaagarummaa qabu.
+Punch bilisa. Ajajootaa fi moodeelota kompiitaraa irratti kaffaltiin API hin jiru. ChatGPT qooda Codex fayyadama. Tilmaamni USD sa’atti ajaja 30 kan sekondii ja’aa, ajajatti gocha fi hordoffii tokko, ajaja sadiitti yeroo hojii haaraa lakkaa’a. Sararoonni Gemini Live yeroo itti qoodan irratti garaagarummaa qabu.
 
 | Walqunnamtii | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -206,7 +206,7 @@ Node.js 24 fi npm fayyadamaa. Linux irratti dura [meeshaalee deeskitooppii](../l
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -217,4 +217,4 @@ Qorannoo interneetii malee fi bifa koodiif `npm run check`, yaalii iskiriiniif `
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-TATA pirojektii mataa isaa hayyama MIT jalatti jiru. Fayyadamuu, jijjiiruu ykn koppii keessan tolchuu dandeessu. Herregni TATA ykn sarvariin dhuunfaa hin barbaachisu. Tajaajiltoonni fi moodeelonni biroon seera mataa isaanii qabu. Mirga garagalchuu 2026 Saad Kamal fi gumaachitoota TATA.
+Punch pirojektii mataa isaa hayyama MIT jalatti jiru. Fayyadamuu, jijjiiruu ykn koppii keessan tolchuu dandeessu. Herregni Punch ykn sarvariin dhuunfaa hin barbaachisu. Tajaajiltoonni fi moodeelonni biroon seera mataa isaanii qabu. Mirga garagalchuu 2026 Saad Kamal fi gumaachitoota Punch.
