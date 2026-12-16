@@ -6,6 +6,19 @@
 
 **Punch is a free AI desktop agent for macOS, Windows and Linux.** Tell it what to do by voice or text. It can open apps, point to buttons, click, scroll and type across windows. Use ChatGPT through Codex, stream your screen with Gemini Live, or run local models with Ollama and Whisper.
 
+## Download for Windows
+
+<p>
+  <a href="https://github.com/JojoBlock/Punch/releases/latest">
+    <img src="https://img.shields.io/badge/Download_Punch_for_Windows-.exe_Installer-245ed5?style=for-the-badge&logo=windows" alt="Download Punch for Windows (.exe)">
+  </a>
+</p>
+
+1. Download **Punch-...-win-x64-Setup.exe** from the [Latest Release](https://github.com/JojoBlock/Punch/releases/latest).
+2. Double-click to install (creates a **Punch** shortcut on your Desktop and Start Menu).
+3. On first launch, choose your AI provider (e.g. **Gemini Live**), paste your API key once, allow microphone/screen permissions once, and click **Save**.
+4. Next time, just open **Punch**—Chat opens automatically and your listening preference is remembered.
+
 ## No wake word needed
 
 Just type or say your command. You do **not** need to say Punch first:
