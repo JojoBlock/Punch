@@ -36,7 +36,7 @@ module.exports = async function checkControls(bar) {
       controller.signal,
       AbortSignal.timeout(10000),
     ]);
-    const painted = once(ipcMain, "tata:painted", { signal });
+    const painted = once(ipcMain, "punch:painted", { signal });
     const visibility = [];
     const approval = approve(
       { ...request, signal: controller.signal },
@@ -105,7 +105,7 @@ module.exports = async function checkControls(bar) {
         'document.getElementById("allow").click()',
       );
       ipcMain.emit(
-        "tata:review",
+        "punch:review",
         { sender: bar.webContents, senderFrame: bar.webContents.mainFrame },
         true,
       );
@@ -113,7 +113,7 @@ module.exports = async function checkControls(bar) {
       assert(reviewing());
       if (allow) {
         ipcMain.emit(
-          "tata:review",
+          "punch:review",
           {
             sender: panel.webContents,
             senderFrame: panel.webContents.mainFrame,

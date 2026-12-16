@@ -1,21 +1,21 @@
-// Render only the isolated TATA windows. Never capture the user's desktop.
+// Render only the isolated Punch windows. Never capture the user's desktop.
 const { app, BrowserWindow, nativeTheme } = require("electron");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { setTimeout: wait } = require("node:timers/promises");
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tata-gallery-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "punch-gallery-"));
 app.setPath("userData", dir);
 app.getPreferredSystemLanguages = () => ["en-US"];
 for (const name of [
   "OPENAI_API_KEY",
   "AI_GATEWAY_API_KEY",
-  "TATA_CUSTOM_API_KEY",
-  "TATA_CUSTOM_BASE_URL",
+  "Punch_CUSTOM_API_KEY",
+  "Punch_CUSTOM_BASE_URL",
   "OPENROUTER_API_KEY",
   "GEMINI_API_KEY",
   "HYPRLAND_INSTANCE_SIGNATURE",
-  "TATA_MODEL",
+  "Punch_MODEL",
 ])
   delete process.env[name];
 const output =

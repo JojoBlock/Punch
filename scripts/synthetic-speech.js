@@ -4,7 +4,7 @@ const path = require("node:path");
 const { tmpdir } = require("node:os");
 
 function speech(rate, prompt, voice) {
-  const dir = fs.mkdtempSync(path.join(tmpdir(), "tata-speech-"));
+  const dir = fs.mkdtempSync(path.join(tmpdir(), "punch-speech-"));
   try {
     const raw = path.join(dir, "voice.aiff"),
       wav = path.join(dir, "voice.wav");

@@ -9,7 +9,7 @@ const os = require("node:os");
 const path = require("node:path");
 
 function withFakeCodex(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tata-codex-proto-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "punch-codex-proto-"));
   const cli = path.join(
     dir,
     process.platform === "win32" ? "codex.exe" : "codex",

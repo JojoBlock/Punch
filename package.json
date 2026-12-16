@@ -1,10 +1,10 @@
 {
-  "name": "tata",
-  "productName": "TATA",
+  "name": "punch",
+  "productName": "Punch",
   "version": "0.7.0",
   "private": true,
-  "description": "TATA - control your desktop by voice or text. Say TATA first.",
-  "author": "Areef (TATA, based on Opensky by Saad Kamal and contributors)",
+  "description": "Punch - control your desktop by voice or text. Say Punch first.",
+  "author": "Areef (Punch, based on Opensky by Saad Kamal and contributors)",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
@@ -14,7 +14,7 @@
     "smoke": "node scripts/start.js scripts/smoke.js",
     "check": "prettier --check app scripts test package.json && node --test",
     "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",
-    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='TATA-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='Punch-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
     "test:chatgpt": "node scripts/start.js scripts/check-chatgpt.js",
     "test:gnome": "node scripts/start.js scripts/check-gnome.js",
     "test:gemini": "node scripts/check-gemini.js",
@@ -29,7 +29,7 @@
     "costs": "node scripts/costs.js"
   },
   "build": {
-    "appId": "app.tata.desktop",
+    "appId": "app.punch.desktop",
     "files": [
       "app/**",
       "assets/**",
@@ -52,7 +52,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "TATA listens while voice control is active."
+        "NSMicrophoneUsageDescription": "Punch listens while voice control is active."
       },
       "files": [
         "app/**",
@@ -86,7 +86,7 @@
         "tar.gz"
       ],
       "category": "Utility",
-      "executableName": "tata",
+      "executableName": "punch",
       "files": [
         "app/**",
         "assets/**",
@@ -95,11 +95,11 @@
         "!node_modules/@koromix/**"
       ],
       "extraResources": [
-        "packaging/omarchy/tata.lua",
+        "packaging/omarchy/punch.lua",
         "assets/icon.png"
       ]
     },
-    "artifactName": "TATA-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Punch-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -111,7 +111,7 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "TATA-${version}-win-${arch}-Setup.exe"
+      "artifactName": "Punch-${version}-win-${arch}-Setup.exe"
     }
   },
   "devDependencies": {

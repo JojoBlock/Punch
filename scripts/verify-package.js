@@ -22,7 +22,7 @@ module.exports = async ({
     join(root, "app.asar"),
     packager.projectDir,
     electronPlatformName === "linux"
-      ? ["assets/icon.png", "packaging/omarchy/tata.lua"]
+      ? ["assets/icon.png", "packaging/omarchy/punch.lua"]
       : [],
   );
   const extra = entries.find(

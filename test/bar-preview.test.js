@@ -34,7 +34,7 @@ function loadBar() {
       ...extra,
     };
   }
-  const prompt = element("prompt", { placeholder: "Ask TATA…" });
+  const prompt = element("prompt", { placeholder: "Ask Punch…" });
   elements.set("prompt", prompt);
   for (const id of [
     "answer",
@@ -185,5 +185,5 @@ test("a typed draft survives partial and final previews and submits as typed", a
   assert(elements.get("go").classList.contains("text"));
   await submit();
   assert.deepEqual(sent, [["command", "my draft"]]);
-  assert.equal(input.placeholder, "Ask TATA…");
+  assert.equal(input.placeholder, "Ask Punch…");
 });
