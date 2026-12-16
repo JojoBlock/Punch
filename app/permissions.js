@@ -85,7 +85,7 @@ async function requestMicrophone(system, openSettings) {
     return;
   if (status === "denied" && openSettings) await openSettings();
   throw Error(
-    "Turn on TATA in System Settings → Privacy & Security → Microphone. Then quit and reopen TATA.",
+    "Turn on Punch in System Settings → Privacy & Security → Microphone. Then quit and reopen Punch.",
   );
 }
 module.exports = { permissions, requestMicrophone };

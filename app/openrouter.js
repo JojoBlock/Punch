@@ -14,7 +14,7 @@ class OpenRouter extends ChatCompletions {
   static stream = true;
   static label = "OpenRouter";
   static endpoint = "https://openrouter.ai/api/v1/chat/completions";
-  static headers = { "X-Title": "TATA" };
+  static headers = { "X-Title": "Punch" };
   static rate = 24000;
   options() {
     return ["google/gemini-3.5-flash", "google/gemini-4-neon"].includes(

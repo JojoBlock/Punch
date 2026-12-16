@@ -5,7 +5,7 @@ const ports = { studio: 8080, whisper: 8178, minicpm: 9060, ollama: 11434 };
 function endpoint(name, env = process.env) {
   if (!Object.hasOwn(ports, name)) throw Error("Unknown local service.");
   const port =
-    env["TATA_" + name.toUpperCase() + "_PORT"] || String(ports[name]);
+    env["Punch_" + name.toUpperCase() + "_PORT"] || String(ports[name]);
   if (!/^[1-9]\d{0,4}$/.test(port) || Number(port) > 65535)
     throw Error("Invalid local port for " + name + ".");
   return "http://127.0.0.1:" + port;
@@ -82,7 +82,7 @@ async function ready(name, request = fetch, signal) {
   if (
     health?.status !== "ok" ||
     (name === "minicpm" &&
-      (health.engine !== "comni" || health.tata_local !== true))
+      (health.engine !== "comni" || health.punch_local !== true))
   ) {
     throw Error(
       "Start " +

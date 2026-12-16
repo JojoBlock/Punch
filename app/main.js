@@ -19,13 +19,13 @@ const {
 } = require("electron");
 // The request must survive failed session detection. Exit before registering
 // provider handlers or loading saved auto-listen preferences on any fallback.
-const waylandOnly = process.env.TATA_WAYLAND_LOCAL === "1";
+const waylandOnly = process.env.Punch_WAYLAND_LOCAL === "1";
 const linux = process.platform === "linux";
 const driver = linux ? require("./linux").linux() : require("./native");
 const { wayland } = driver;
 if (waylandOnly && !wayland) {
   console.error(
-    "TATA_WAYLAND_LOCAL requires a niri or Sway Wayland session.",
+    "Punch_WAYLAND_LOCAL requires a niri or Sway Wayland session.",
   );
   return app.exit(1);
 }
@@ -147,7 +147,7 @@ const shortcuts = new LocalCommands();
 const compositor = Boolean(driver.hypr || driver.gnome);
 if (compositor) app.commandLine.appendSwitch("ozone-platform", "x11");
 // Electron selects Wayland or X11 before running this file. Let the GNOME
-// relaunch pass the original environment to TATA itself, once.
+// relaunch pass the original environment to Punch itself, once.
 const relaunch =
   driver.gnome &&
   !process.argv.includes("--stop") &&
@@ -284,7 +284,7 @@ const updates = new Updates({
   busy: () => busy || voice,
   beforeRestart: () => stop(),
   progress: (text) => {
-    tray?.setToolTip(text || (voice ? listeningTip() : "TATA"));
+    tray?.setToolTip(text || (voice ? listeningTip() : "Punch"));
     ui("updateProgress", text);
   },
 });
@@ -524,22 +524,22 @@ function stop(message = "") {
   driver.close?.();
   voice = busy = false;
   visibility?.restore();
-  tray?.setToolTip("TATA");
+  tray?.setToolTip("Punch");
   globalShortcut.unregister("Escape");
   ui("reset");
   status(message);
 }
 function listeningTip() {
   return liveModels[provider()] || provider() === "minicpm"
-    ? tr("TATA · Sharing screen and microphone")
-    : tr("TATA · Listening");
+    ? tr("Punch · Sharing screen and microphone")
+    : tr("Punch · Listening");
 }
 function finish(message) {
   if (guard.unverified)
     message = tr("No visible change. Check the result before continuing.");
   guard.reset(numbers.active);
   visibility?.restore();
-  tray?.setToolTip(voice ? listeningTip() : "TATA");
+  tray?.setToolTip(voice ? listeningTip() : "Punch");
   disarm();
   busy = false;
   status(message);
@@ -776,7 +776,7 @@ async function execute(steps, localOnly, resolveStep) {
       if (token !== epoch) return;
       const file = path.join(
         app.getPath("videos"),
-        "TATA-" + Date.now() + ".webm",
+        "Punch-" + Date.now() + ".webm",
       );
       await fs.promises.writeFile(file, Buffer.from(data));
       result = localOnly
@@ -935,7 +935,7 @@ function connect() {
   let settled;
   function prepare() {
     if (!reviewing() && visibility.park()) {
-      tray.setToolTip(voice ? listeningTip() : tr("TATA · Working"));
+      tray.setToolTip(voice ? listeningTip() : tr("Punch · Working"));
       settled = delay(55);
     }
   }
@@ -1014,7 +1014,7 @@ function openChat() {
     height: 760,
     minWidth: 420,
     minHeight: 480,
-    title: "TATA Chat",
+    title: "Punch Chat",
     backgroundColor: "#171717",
     autoHideMenuBar: true,
     webPreferences: {
@@ -1035,14 +1035,17 @@ ipcMain.handle("chat", async (event, history) => {
     .slice(-30)
     .map((m) => ({ role: m.role, content: m.content.slice(0, 8000) }));
   const last = clean[clean.length - 1];
-  // Desktop actions from chat still need the TATA wake word.
-  if (last?.role === "user" && wakeWord(last.content)) {
+  // Desktop actions from chat need no wake word: a known local command
+  // (for example "open calculator") runs directly; anything else chats.
+  if (last?.role === "user") {
     const command = wakeWord(last.content).trim();
-    if (command) {
-      ipcMain.emit("command", { sender: bar?.webContents }, last.content);
-      return "Working on it: " + command + ". Watch the TATA bar for progress.";
+    if (!command)
+      return "Yes? Tell Punch what to do, for example: open calculator.";
+    const { local } = require("./commands");
+    if (local(command, config.language)) {
+      ipcMain.emit("command", { sender: bar?.webContents }, command);
+      return "Working on it: " + command + ". Watch the Punch bar for progress.";
     }
-    return "Yes? Tell TATA what to do, for example: TATA open calculator.";
   }
   const info = chatBackend.route(
     provider(),
@@ -1243,7 +1246,7 @@ async function waylandCommand(event, input) {
       else mark(step);
     } else {
       if (previous?.error) throw previous.error;
-      if (!previous) throw Error("Focus a window before opening TATA.");
+      if (!previous) throw Error("Focus a window before opening Punch.");
       await wayland.send(step, previous, guard.signal, () => {
         if (!bar.isFocused() || !previous)
           throw Error("Paused · The target changed. Ask again.");
@@ -1278,12 +1281,8 @@ async function waitInputRelease(token) {
 ipcMain.on("command", async (event, input) => {
   if (!input.trim()) return;
   const gated = wakeWord(input);
-  if (gated === null) {
-    status(tr("Say or type TATA first, then your command."));
-    return;
-  }
   if (!gated.trim()) {
-    status(tr("Yes? Tell TATA what to do."));
+    status(tr("Yes? Tell Punch what to do."));
     return;
   }
   input = gated;
@@ -1520,11 +1519,11 @@ else
         .createFromPath(path.join(__dirname, "../assets/tray.png"))
         .resize({ width: 18, height: 18 }),
     );
-    tray.setToolTip("TATA");
+    tray.setToolTip("Punch");
     tray.setContextMenu(
       Menu.buildFromTemplate([
-        { label: tr("Show TATA"), click: show },
-        { label: "TATA Chat", click: () => openChat() },
+        { label: tr("Show Punch"), click: show },
+        { label: "Punch Chat", click: () => openChat() },
         { label: tr("Stop"), click: () => stop() },
         {
           label: tr("Check for Updates…"),
@@ -1532,11 +1531,11 @@ else
           click: () => updates.check(),
         },
         { type: "separator" },
-        { label: tr("Quit TATA"), click: () => app.quit() },
+        { label: tr("Quit Punch"), click: () => app.quit() },
       ]),
     );
     tray.on("click", show);
-    // Ctrl+Shift+C opens TATA Chat from anywhere (best effort).
+    // Ctrl+Shift+C opens Punch Chat from anywhere (best effort).
     if (!driver.gnome && !waylandOnly)
       globalShortcut.register("Control+Shift+C", () => openChat());
     if (!waylandOnly) updates.schedule(config.automaticUpdates);

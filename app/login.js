@@ -3,7 +3,7 @@ const os = require("node:os");
 const path = require("node:path");
 const LOGIN_FLAG = "--login";
 const unavailable = "Start at login is available in the installed app.";
-const marker = "X-TATA-Managed=true";
+const marker = "X-Punch-Managed=true";
 
 // Quote one Exec argument for a desktop entry. The freedesktop spec reserves
 // backslash, quotes, backticks and dollar signs inside quotes, and every
@@ -22,7 +22,7 @@ function entryValue(value) {
   return value.replaceAll("\\", "\\\\");
 }
 
-// The autostart entry starts TATA the same way a launcher would. An
+// The autostart entry starts Punch the same way a launcher would. An
 // AppImage runs from its temporary mount, so prefer the file the user keeps.
 function command(execPath, defaultApp, argv, env) {
   const parts = [env.APPIMAGE || execPath];
@@ -62,7 +62,7 @@ class Login {
       env.XDG_CONFIG_HOME && path.isAbsolute(env.XDG_CONFIG_HOME)
         ? env.XDG_CONFIG_HOME
         : path.join(home, ".config");
-    this.file = path.join(config, "autostart", "tata.desktop");
+    this.file = path.join(config, "autostart", "punch.desktop");
   }
   available() {
     if (this.platform === "linux") return true;
@@ -84,7 +84,7 @@ class Login {
       ? { path: this.execPath, args: [LOGIN_FLAG] }
       : undefined;
   }
-  // Only a regular file with our marker belongs to TATA. Symlinks and other
+  // Only a regular file with our marker belongs to Punch. Symlinks and other
   // people's entries stay untouched, so a custom Exec or an unrelated file is
   // never deleted or overwritten.
   entry() {
@@ -139,7 +139,7 @@ class Login {
       const entry = this.entry();
       if (enabled && entry?.foreign)
         throw Error(
-          "An autostart entry TATA did not create is in the way. Move or remove " +
+          "An autostart entry Punch did not create is in the way. Move or remove " +
             this.file +
             " to use this setting.",
         );
@@ -150,13 +150,13 @@ class Login {
           [
             "[Desktop Entry]",
             "Type=Application",
-            "Name=TATA",
+            "Name=Punch",
             "Comment=Control your desktop by voice or text",
             "Exec=" +
               entryValue(
                 command(this.execPath, this.defaultApp, this.argv, this.env),
               ),
-            "Icon=tata",
+            "Icon=punch",
             "Terminal=false",
             "X-GNOME-Autostart-enabled=true",
             marker,
@@ -174,8 +174,8 @@ class Login {
     if (this.enabled() !== enabled)
       throw Error(
         enabled
-          ? "TATA could not enable start at login."
-          : "TATA could not disable start at login.",
+          ? "Punch could not enable start at login."
+          : "Punch could not disable start at login.",
       );
   }
 }

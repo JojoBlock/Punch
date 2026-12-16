@@ -24,7 +24,7 @@ const variables = {
   api: "OPENAI_API_KEY",
   vercel: "AI_GATEWAY_API_KEY",
   deepseek: "DEEPSEEK_API_KEY",
-  custom: "TATA_CUSTOM_API_KEY",
+  custom: "Punch_CUSTOM_API_KEY",
   openrouter: "OPENROUTER_API_KEY",
   routerlive: "OPENROUTER_API_KEY",
   gemini: "GEMINI_API_KEY",
@@ -34,7 +34,7 @@ const variables = {
 function takeProviderEnvironment(env) {
   const settings = Object.create(null);
   const names = new Set(Object.values(variables));
-  for (const name of [...names, "TATA_CUSTOM_BASE_URL", "TATA_MODEL"]) {
+  for (const name of [...names, "Punch_CUSTOM_BASE_URL", "Punch_MODEL"]) {
     if (env[name] !== undefined) settings[name] = env[name];
   }
   // Windows names are case-insensitive. A spread copy of process.env isn't.
@@ -72,15 +72,15 @@ function modelSettings(config, env = process.env) {
   return {
     ...defaults,
     ollama: config.model || defaults.ollama,
-    api: env.TATA_MODEL || defaults.api,
+    api: env.Punch_MODEL || defaults.api,
     ...config.models,
   };
 }
 // A custom key only applies to its configured root, including any tenant path.
 function customEnvRoot(env) {
-  if (!env.TATA_CUSTOM_API_KEY || !env.TATA_CUSTOM_BASE_URL) return "";
+  if (!env.Punch_CUSTOM_API_KEY || !env.Punch_CUSTOM_BASE_URL) return "";
   try {
-    return normalizeBaseUrl(env.TATA_CUSTOM_BASE_URL);
+    return normalizeBaseUrl(env.Punch_CUSTOM_BASE_URL);
   } catch {
     return "";
   }
@@ -205,7 +205,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
       )
         throw Error(
           id === "custom"
-            ? "Unlock the system key store or set both TATA_CUSTOM_BASE_URL and TATA_CUSTOM_API_KEY."
+            ? "Unlock the system key store or set both Punch_CUSTOM_BASE_URL and Punch_CUSTOM_API_KEY."
             : "Unlock the system key store or set " + variables[id] + ".",
         );
       const secret = id === "custom" ? next.customBaseUrl + "\n" + key : key;
