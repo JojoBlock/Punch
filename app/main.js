@@ -1536,6 +1536,9 @@ else
       ]),
     );
     tray.on("click", show);
+    // Ctrl+Shift+C opens TATA Chat from anywhere (best effort).
+    if (!driver.gnome && !waylandOnly)
+      globalShortcut.register("Control+Shift+C", () => openChat());
     if (!waylandOnly) updates.schedule(config.automaticUpdates);
     // macOS activates the app on its first launch. That must not reveal a
     // login start; a later Dock click still opens the bar.

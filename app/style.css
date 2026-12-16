@@ -125,6 +125,33 @@ summary:hover {
   display: grid;
   place-items: center;
 }
+/* Prominent labelled Chat button: always visible, never icon-only. */
+#command #chat {
+  width: auto;
+  height: 34px;
+  padding: 6px 14px 6px 11px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(145deg, #308cff, #2052e5);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow:
+    inset 0 1px 2px #ffffff36,
+    0 2px 4px #144abe24;
+}
+#command #chat svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#command #chat:hover {
+  filter: brightness(1.12);
+  color: #fff;
+}
 svg {
   width: 20px;
   height: 20px;
