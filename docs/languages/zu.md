@@ -1,20 +1,20 @@
 [← Izilimi](README.md) · isiZulu · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Uhlelo olungcono kakhulu olunekhodi evulekile olungathatha indawo ye-OpenAI Skydive
+# Punch — Uhlelo olungcono kakhulu olunekhodi evulekile olungathatha indawo ye-OpenAI Skydive
 
-**I-TATA ingumsizi we-AI wamahhala we-macOS, Windows ne-Linux.** Yicele ngezwi noma ngokubhala ukuthi ivule izinhlelo, ichofoze izinkinobho futhi ithayiphe emafasiteleni ahlukene. Sebenzisa i-[ChatGPT](#connections) nge-Codex noma ukhethe i-[Gemini Live](#connections). Uma ungenayo i-inthanethi, sebenzisa i-[Ollama](#local) ne-[Whisper](#local).
+**I-Punch ingumsizi we-AI wamahhala we-macOS, Windows ne-Linux.** Yicele ngezwi noma ngokubhala ukuthi ivule izinhlelo, ichofoze izinkinobho futhi ithayiphe emafasiteleni ahlukene. Sebenzisa i-[ChatGPT](#connections) nge-Codex noma ukhethe i-[Gemini Live](#connections). Uma ungenayo i-inthanethi, sebenzisa i-[Ollama](#local) ne-[Whisper](#local).
 
-**[Ukulanda](#download)** · [Ukuthenga ngezwi · 33 s](https://jojoblock.github.io/TATA/#demo) · [Ukuqalisa](#quick-start) · [Ukuqhathanisa i-TATA ne-OpenAI Skydive](#compare)
+**[Ukulanda](#download)** · [Ukuthenga ngezwi · 33 s](https://jojoblock.github.io/TATA/#demo) · [Ukuqalisa](#quick-start) · [Ukuqhathanisa i-Punch ne-OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Ukuthenga ngezwi · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Ukuthenga ngezwi · 33 s"></a>
 </p>
 
-**“Ungangibonisa imibono yabathengi?”** I-TATA ibona ukuthi ukuphela kombono osekhasini lekhamera ephinki ukhuluma ngemodeli emhlophe.
+**“Ungangibonisa imibono yabathengi?”** I-Punch ibona ukuthi ukuphela kombono osekhasini lekhamera ephinki ukhuluma ngemodeli emhlophe.
 
 [Imiyalo yasendaweni](#commands) · [Khetha uxhumano](#connections) · [Amamodeli asekhompyutheni](#local) · [Ijubane lokuphendula](#latency) · [Izindleko](#costs) · [Yakha ngekhodi yomthombo](#build-from-source)
 
@@ -22,13 +22,13 @@
 
 ## Ukulanda
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Uhlelo | Ukulanda | Ukufaka |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | Vula i-DMG bese uhudulela i-TATA ku-**Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | Qalisa i-`Setup.exe`. Nge-ZIP, khipha yonke ifolda bese uvula i-`TATA.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | Faka [amathuluzi edeskithophu](../linux.md), khipha amafayela bese usebenzisa `./tata`. Ukuqalisa i-AppImage (`chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | Vula i-DMG bese uhudulela i-Punch ku-**Applications**. |
+| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | Qalisa i-`Setup.exe`. Nge-ZIP, khipha yonke ifolda bese uvula i-`Punch.exe`. |
+| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | Faka [amathuluzi edeskithophu](../linux.md), khipha amafayela bese usebenzisa `./punch`. Ukuqalisa i-AppImage (`chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`). |
 
 Amaphakheji e-Mac ne-Windows asayiniwe. I-Apple iqinisekise uhlelo lwe-Mac nesithombe sediski. I-X11 isebenzisa `xdotool`. Ku-Omarchy, landela umhlahlandlela we-Hyprland ukuze ibha intante futhi usethe izinqamuleli. I-Hyprland idinga isikrini esisodwa esisebenzayo.
 
@@ -44,9 +44,9 @@ Hlola izibuyekezo ku-**Settings → Preferences → Check for Updates** noma kut
 
 1. Ukuze uzame ngaphandle kwe-akhawunti, khetha u-**Skip for now**. Thayipha `label Sawubona` bese ucindezela u-<kbd>Enter</kbd>. Kuzovela igama elithi “Sawubona” esikrinini. Thayipha `open downloads` ukuze uvule ifolda ye-Downloads.
 2. Ngezwi noma ngemibuzo ngesikrini, vula **Settings → Connection**. Khetha **Voice** noma **Live audio + video**. I-Gemini 4 Live iyimodeli yokuqala ngokhiye we-Google AI Studio. Uhlelo lungathola uxhumano olukhona noma ukungena kwe-ChatGPT nge-Codex. Khetha **Continue → Check all permissions**. Ku-Mac vumela **Accessibility** ne-**Screen Recording**, uvule futhi uma ucelwa. Vumela **Microphone** ngezwi. I-Windows ayilawuli amawindi anemvume yomphathi. Ku-Linux kuhlolwa amathuluzi edeskithophu.
-3. Khetha **Start listening** noma **Use text only**. Kumodeli yombhalo cindezela **Save changes**. Umhlinzeki nemodeli kubonakala ngezansi kokufakwayo. Vula ibha ngo-<kbd>Ctrl</kbd> + <kbd>Space</kbd> noma **Show TATA** kuthreyi. Ibha iyazifihla uma isebenza. Hlola **Preferences** uma isinqamuleli singasebenzi.
+3. Khetha **Start listening** noma **Use text only**. Kumodeli yombhalo cindezela **Save changes**. Umhlinzeki nemodeli kubonakala ngezansi kokufakwayo. Vula ibha ngo-<kbd>Ctrl</kbd> + <kbd>Space</kbd> noma **Show Punch** kuthreyi. Ibha iyazifihla uma isebenza. Hlola **Preferences** uma isinqamuleli singasebenzi.
 
-Ku-Mac khetha **Settings → Permissions → Microphone → Allow**. Uma imvume yenqatshiwe, vumela i-TATA ku-**Privacy & Security → Microphone** ku-macOS, uphume ngokuphelele ohlelweni bese uluvula futhi.
+Ku-Mac khetha **Settings → Permissions → Microphone → Allow**. Uma imvume yenqatshiwe, vumela i-Punch ku-**Privacy & Security → Microphone** ku-macOS, uphume ngokuphelele ohlelweni bese uluvula futhi.
 
 ### Sebenzisa ulimi lwakho
 
@@ -71,11 +71,11 @@ Vula **Settings → Connection → Language**. Shiya **Automatic** uma ushintsha
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Cindezela **Stop** kubha noma kuthreyi ukuze uqede ukusakaza ngaphambi kokuthayipha. <kbd>Esc</kbd> imisa umsebenzi uma isinqamuleli sisebenza. Ukuchofoza futhi phakathi komzuzwana kufihla ibha. Ku-Hyprland setha [Super + Alt + Esc](../../packaging/omarchy/tata.lua) noma sebenzisa `tata --stop`. Izinyathelo esezenzekile azibuyiselwa emuva.
+Cindezela **Stop** kubha noma kuthreyi ukuze uqede ukusakaza ngaphambi kokuthayipha. <kbd>Esc</kbd> imisa umsebenzi uma isinqamuleli sisebenza. Ukuchofoza futhi phakathi komzuzwana kufihla ibha. Ku-Hyprland setha [Super + Alt + Esc](../../packaging/omarchy/punch.lua) noma sebenzisa `punch --stop`. Izinyathelo esezenzekile azibuyiselwa emuva.
 
 ## Ukuthenga ngezwi
 
-Embukisweni i-TATA ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, yavula izibuyekezo, yayifaka kubhasikidi lapho icelwa. Umsebenzi we-Linux nge-GPT-6.3 Astra nange-**Fast** uthathe imizuzwana engu-73. Izikhawu zisikiwe, kwafakwa ukulandisa nomculo.
+Embukisweni i-Punch ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, yavula izibuyekezo, yayifaka kubhasikidi lapho icelwa. Umsebenzi we-Linux nge-GPT-6.3 Astra nange-**Fast** uthathe imizuzwana engu-73. Izikhawu zisikiwe, kwafakwa ukulandisa nomculo.
 
 [![Ukuthenga ngezwi · 33 s](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -85,7 +85,7 @@ Embukisweni i-TATA ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, yavula i
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → isithombe sangemuva esisha**](https://jojoblock.github.io/TATA/#stargazing)
 
-### Amawindi e-TATA
+### Amawindi e-Punch
 
 | Umyalo | Voice |
 | --- | --- |
@@ -97,9 +97,9 @@ Embukisweni i-TATA ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, yavula i
 
 <a id="compare"></a>
 
-## Ukuqhathanisa i-TATA ne-OpenAI Skydive
+## Ukuqhathanisa i-Punch ne-OpenAI Skydive
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Ukulanda | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Khetha uxhumano | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +109,9 @@ Embukisweni i-TATA ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, yavula i
 
 **Ngingayinika yini imiyalo ngezwi ngaphandle kwe-inthanethi?** Yebo. Landa imodeli eqonda izithombe ne-Whisper esekela izilimi eziningi. Kusebenzise kokubili kukhompyutha yakho bese uvala izici zamafu ze-Ollama. [Amamodeli asekhompyutheni](#local)
 
-**Yini engingacela i-TATA ukuthi iyenze?** “Ngibonise inkinobho yokuthulisa imakrofoni.”
+**Yini engingacela i-Punch ukuthi iyenze?** “Ngibonise inkinobho yokuthulisa imakrofoni.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -138,15 +138,15 @@ Ngemva kokulanda amamodeli, izindlela zasendaweni zisebenza ngaphandle kwe-intha
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 I-**MiniCPM Live** isebenzisa i-MiniCPM-o 4.5 yasendaweni ecishe ibe ngu-6.8 GB. Ithola izwi nesithombe njalo ngomzuzwana nalapho uthule, bese iphendula ngombhalo. Ukuze uchofoze noma uthayiphe ngezwi, sebenzisa imodeli yezithombe ne-Whisper. Qalisa imiyalo elandelayo kufolda ye-Studio bese ubuza ngombala wenkinobho nge-**MiniCPM Live**.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper) · [MiniCPM Live](../local.md#minicpm-live)
@@ -173,13 +173,13 @@ Ku-M3 Max eno-48 GB, i-Whisper elungele ukusebenza icele ukuskrola ngemva kuka-3
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[TATA](https://jojoblock.github.io/TATA/inside-tata/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Punch](https://jojoblock.github.io/TATA/inside-punch/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Izindleko
 
-I-TATA imahhala. Imiyalo namamodeli asendaweni awakhokhisi i-API. I-ChatGPT isebenzisa isabelo se-Codex. Isilinganiso se-USD sisebenzisa imiyalo engama-30 yemizuzwana eyisithupha ngehora, isinyathelo nokulandela ngomyalelo kanye neseshini entsha ngemiyalo emithathu. Imigqa emibili ye-Gemini Live yehluka ngesikhathi sokwabelana.
+I-Punch imahhala. Imiyalo namamodeli asendaweni awakhokhisi i-API. I-ChatGPT isebenzisa isabelo se-Codex. Isilinganiso se-USD sisebenzisa imiyalo engama-30 yemizuzwana eyisithupha ngehora, isinyathelo nokulandela ngomyalelo kanye neseshini entsha ngemiyalo emithathu. Imigqa emibili ye-Gemini Live yehluka ngesikhathi sokwabelana.
 
 | Uxhumano | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -206,7 +206,7 @@ Sebenzisa i-Node.js 24 ne-npm. Ku-Linux faka [amathuluzi edeskithophu](../linux.
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -217,4 +217,4 @@ Sebenzisa `npm run check` ukuhlola ukufometha nokusebenza ngaphandle kwe-inthane
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-I-TATA yiphrojekthi ezimele enelayisensi ye-MIT. Ungayisebenzisa, uyiguqule noma wenze ikhophi yakho. Ayidingi i-akhawunti ye-TATA noma iseva yangasese. Amamodeli namasevisi ezinkampani zangaphandle anemibandela yawo. Ilungelo lokushicilela 2026 Saad Kamal nabanikeli be-TATA.
+I-Punch yiphrojekthi ezimele enelayisensi ye-MIT. Ungayisebenzisa, uyiguqule noma wenze ikhophi yakho. Ayidingi i-akhawunti ye-Punch noma iseva yangasese. Amamodeli namasevisi ezinkampani zangaphandle anemibandela yawo. Ilungelo lokushicilela 2026 Saad Kamal nabanikeli be-Punch.
