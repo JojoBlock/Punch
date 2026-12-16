@@ -99,6 +99,10 @@ const { language, translate } = require("./i18n");
 const chatBackend = require("./chat-backend");
 const { createMemoryStore } = require("./memory");
 const { createHabitML } = require("./habit-ml");
+const {
+  createRoutineRunner,
+  matchRoutineCommand,
+} = require("./routines");
 let locale = "en";
 const tr = (text, values) => translate(locale, text, values);
 let visibility;
@@ -154,6 +158,7 @@ setupHandler("account", (_, login) => account(login));
 // Offline habit ML (Hinglish intents + learned aliases), created in
 // whenReady once userData is known. Resolver reads it lazily.
 let habitML;
+let routineRunner;
 const shortcuts = new LocalCommands(undefined, (text) =>
   habitML?.matchHinglish(text),
 );
@@ -1323,6 +1328,13 @@ ipcMain.handle("chat", async (event, history) => {
       return saveTurn(
         "Yes? Tell Punch what to do, for example: open calculator.",
       );
+    // Routines, paste vault and Downloads helpers run offline, before
+    // any local shortcut or cloud/API model is consulted.
+    const routine = matchRoutineCommand(command);
+    if (routine && routineRunner) {
+      habitML?.record(command);
+      return saveTurn(await routineRunner.execute(routine));
+    }
     const { local } = require("./commands");
     // Local/offline commands run even with no API key and no internet.
     if (
@@ -1631,14 +1643,18 @@ ipcMain.on("command", async (event, input) => {
   // require an API key or internet (only model requests do).
   if (step && step.action !== "numbers")
     habitML?.record(habitML.matchHinglish(input) || input);
-  const target = !step && pointTarget(input, config.language);
-  const saved = isWorkflow(input);
-  if (!saved && !step && !configured() && !target) {
+  const routine = matchRoutineCommand(input);
+  const target = !routine && !step && pointTarget(input, config.language);
+  const saved = !routine && isWorkflow(input);
+  if (!routine && !saved && !step && !configured() && !target) {
     ui("setup", input);
     return;
   }
-  if (live) live.interrupt();
-  else cancel();
+  // Offline routines never need the API and must not kill the mic.
+  if (!routine) {
+    if (live) live.interrupt();
+    else cancel();
+  }
   watchEscape();
   clearTimeout(idleTimer);
   const token = epoch;
@@ -1657,7 +1673,11 @@ ipcMain.on("command", async (event, input) => {
       if (token !== epoch) return;
     }
 
-    if (saved) {
+    if (routine) {
+      habitML?.record(input);
+      const result = await routineRunner.execute(routine);
+      if (token === epoch) finish(result || tr("Done"));
+    } else if (saved) {
       await delay(35);
       if (token !== epoch) return;
       const { signal } = guard;
@@ -1766,6 +1786,20 @@ else
     configPath = path.join(app.getPath("userData"), "preferences.json");
     memoryStore = createMemoryStore(app.getPath("userData"));
     habitML = createHabitML(app.getPath("userData"));
+    routineRunner = createRoutineRunner({
+      openExternal: (url) => shell.openExternal(url),
+      openPath: (file) => shell.openPath(file),
+      downloadsDir: app.getPath("downloads"),
+      documentsDir: app.getPath("documents"),
+      writeClipboard: (text) => clipboard.writeText(text),
+      // Paste into the previously focused app; when Punch chat/bar has
+      // focus, the text stays on the clipboard for a manual Ctrl+V.
+      pasteText: async () => {
+        if (punchWindowFocused()) return false;
+        await driver.press("primary+v");
+        return true;
+      },
+    });
     if (driver.gnome) {
       const file = path.join(app.getPath("userData"), "gnome-session");
       driver.portal.token = {
