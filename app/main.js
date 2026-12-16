@@ -106,6 +106,13 @@ const {
 } = require("./routines");
 const { playbookForWindow } = require("./playbooks");
 const { quickWebLookup, webLookupQuery } = require("./web-knowledge");
+const {
+  getActiveUiMap,
+  createSkillLearner,
+  deriveAppKey,
+  parseSkillTeaching,
+  universalUiContext,
+} = require("./universal-ui");
 // Punch knows its own name and talks like a friend, not a robot
 // repeating "ready for your next command". It also targets exact
 // labeled controls instead of blind-clicking small UI items.
@@ -125,6 +132,44 @@ function activeWindowTitle() {
   } catch {
     return "";
   }
+}
+// Universal UI Brain: live control map (name + exact coordinates) of
+// the front Windows app, cached briefly so voice connect never waits
+// on PowerShell; chat/typed commands refresh it before asking.
+let skillLearner;
+let uiMapCache = { at: 0, title: "", map: "" };
+let uiMapRefreshing = null;
+function refreshUiMap(timeoutMs = 1500) {
+  if (process.platform !== "win32") return Promise.resolve("");
+  if (Date.now() - uiMapCache.at < 4000) return Promise.resolve(uiMapCache.map);
+  uiMapRefreshing ??= getActiveUiMap(timeoutMs)
+    .then((map) => {
+      uiMapCache = { at: Date.now(), title: activeWindowTitle(), map };
+      return map;
+    })
+    .catch(() => "")
+    .finally(() => {
+      uiMapRefreshing = null;
+    });
+  return uiMapRefreshing;
+}
+function universalContext() {
+  const title = activeWindowTitle();
+  return universalUiContext({
+    windowTitle: title,
+    // Only reuse the cached map for the same window it was read from.
+    uiMap: uiMapCache.title === title ? uiMapCache.map : "",
+    learned: skillLearner?.getLearnedForWindow(title) || "",
+  });
+}
+// "seekho: <tip>" saves a per-app skill for the front window.
+function teachSkill(text) {
+  const tip = parseSkillTeaching(text);
+  if (!tip || !skillLearner) return "";
+  const appKey = deriveAppKey(activeWindowTitle()) || "general";
+  return skillLearner.learnAppSkill(appKey, tip)
+    ? `Seekh liya! ${appKey} ke liye yaad rakh liya: ${tip}`
+    : "";
 }
 let locale = "en";
 const tr = (text, values) => translate(locale, text, values);
@@ -1234,6 +1279,28 @@ async function execute(steps, localOnly, resolveStep) {
 function configured() {
   return Boolean(config.provider || availableKey(config, providerEnv));
 }
+// Identity + front-app playbook + learned skills + live UI map +
+// memory. Refreshed at connect and before typed model requests.
+function sessionPreferences() {
+  refreshUiMap().catch(() => {});
+  return [
+    PUNCH_IDENTITY,
+    // Only the front app's playbook goes in, keeping the prompt
+    // short and fast; refreshed each time a session connects.
+    playbookForWindow(activeWindowTitle()),
+    universalContext(),
+    "Never say an app is opened unless the open tool returned ok: true. If it failed, say it failed.",
+    languageInstructions(config.language),
+    memoryStore?.formatPromptContext({
+      config,
+      provider: provider(),
+      model: modelSettings(config, providerEnv)?.[provider()],
+      includeRecentChat: true,
+    }),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
 function connect() {
   if (waylandOnly) throw Error(tr(localOnlyMessage));
   if (!configured())
@@ -1287,22 +1354,7 @@ function connect() {
     audioEnabled: !!config.routerAudio,
     localVoice: mode === "chatgpt" && !!config.localVoice,
     language: languageCode(config.language),
-    preferences: [
-      PUNCH_IDENTITY,
-      // Only the front app's playbook goes in, keeping the prompt
-      // short and fast; refreshed each time a session connects.
-      playbookForWindow(activeWindowTitle()),
-      "Never say an app is opened unless the open tool returned ok: true. If it failed, say it failed.",
-      languageInstructions(config.language),
-      memoryStore?.formatPromptContext({
-        config,
-        provider: provider(),
-        model: modelSettings(config, providerEnv)?.[provider()],
-        includeRecentChat: true,
-      }),
-    ]
-      .filter(Boolean)
-      .join("\n\n"),
+    preferences: sessionPreferences(),
     cancel,
     shortcuts,
     workflow: (text) =>
@@ -1392,6 +1444,12 @@ ipcMain.handle("chat", async (event, history) => {
       event.sender.send("chat-chunk", quick);
       return saveTurn(quick);
     }
+    // "seekho: <tip>" teaches Punch a skill for the front app.
+    const taught = teachSkill(command);
+    if (taught) {
+      event.sender.send("chat-chunk", taught);
+      return saveTurn(taught);
+    }
     // "py: <code>" runs on the laptop's own Python, fully offline.
     const { pythonCodeFrom, runPython } = require("./python-bridge");
     const pyCode = pythonCodeFrom(command);
@@ -1445,6 +1503,8 @@ ipcMain.handle("chat", async (event, history) => {
   const webSummary = lookupQuery
     ? await quickWebLookup(lookupQuery)
     : "";
+  // Fresh live control map + learned skills for the front app.
+  await refreshUiMap();
   const extraSystem = [
     memoryStore?.formatPromptContext({
       config,
@@ -1453,6 +1513,7 @@ ipcMain.handle("chat", async (event, history) => {
       includeRecentChat: false,
     }),
     playbookForWindow(activeWindowTitle()),
+    universalContext(),
     webSummary
       ? `Live web summary for "${lookupQuery}": ${webSummary}`
       : "",
@@ -1734,6 +1795,12 @@ ipcMain.on("command", async (event, input) => {
     return;
   }
   input = gated;
+  // "seekho: <tip>" teaches Punch a skill for the front app, offline.
+  const taught = teachSkill(input);
+  if (taught) {
+    status(taught);
+    return;
+  }
   // "py: <code>" runs offline on the laptop's Python, no API/mic kill.
   const { pythonCodeFrom, runPython } = require("./python-bridge");
   const pyCode = pythonCodeFrom(input);
@@ -1819,7 +1886,12 @@ ipcMain.on("command", async (event, input) => {
         ui("setup", input);
         return;
       }
+      // Fresh UI map before the model acts; an existing session picks
+      // it up on its next ask/reconnect via updated preferences.
+      await refreshUiMap();
+      if (token !== epoch) return;
       const client = connect();
+      client.preferences = sessionPreferences();
       const request = client.ask(input);
       // Realtime starts its own epoch synchronously inside ask().
       const requestEpoch = epoch;
@@ -1897,6 +1969,7 @@ else
     locale = language(app.getPreferredSystemLanguages()[0] || app.getLocale());
     configPath = path.join(app.getPath("userData"), "preferences.json");
     memoryStore = createMemoryStore(app.getPath("userData"));
+    skillLearner = createSkillLearner(app.getPath("userData"));
     habitML = createHabitML(app.getPath("userData"));
     routineRunner = createRoutineRunner({
       openExternal: (url) => shell.openExternal(url),
