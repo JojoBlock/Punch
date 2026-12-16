@@ -1,34 +1,34 @@
 [← Asụsụ](README.md) · Igbo · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Ngwa kacha mma nwere koodu mepere emepe iji dochie OpenAI Skydive
+# Punch — Ngwa kacha mma nwere koodu mepere emepe iji dochie OpenAI Skydive
 
-**TATA bụ onye enyemaka AI n’efu maka macOS, Windows na Linux.** Jiri olu ma ọ bụ ederede gwa ya ka o meghee ngwa, pịa bọtịnụ ma ọ bụ pịnye ihe na windo dị iche iche. Jiri [ChatGPT](#connections) site na Codex ma ọ bụ họrọ [Gemini Live](#connections). Iji rụọ ọrụ na-enweghị ịntanetị, jiri [Ollama](#local) na [Whisper](#local).
+**Punch bụ onye enyemaka AI n’efu maka macOS, Windows na Linux.** Jiri olu ma ọ bụ ederede gwa ya ka o meghee ngwa, pịa bọtịnụ ma ọ bụ pịnye ihe na windo dị iche iche. Jiri [ChatGPT](#connections) site na Codex ma ọ bụ họrọ [Gemini Live](#connections). Iji rụọ ọrụ na-enweghị ịntanetị, jiri [Ollama](#local) na [Whisper](#local).
 
-**[Budata TATA](#download)** · [Jiri olu zụọ ihe · 33 s](https://jojoblock.github.io/TATA/#demo) · [Malite iji ya](#quick-start) · [Ntụnyere TATA na OpenAI Skydive](#compare)
+**[Budata Punch](#download)** · [Jiri olu zụọ ihe · 33 s](https://jojoblock.github.io/TATA/#demo) · [Malite iji ya](#quick-start) · [Ntụnyere Punch na OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Jiri olu zụọ ihe · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Jiri olu zụọ ihe · 33 s"></a>
 </p>
 
-**“Ị nwere ike igosi m ihe ndị zụrụ ya kwuru?”** TATA chọpụtara na naanị otu onye dere echiche ya na peeji nke igwefoto pink ahụ, nakwa na ọ na-ekwu maka nke na-acha ọcha.
+**“Ị nwere ike igosi m ihe ndị zụrụ ya kwuru?”** Punch chọpụtara na naanị otu onye dere echiche ya na peeji nke igwefoto pink ahụ, nakwa na ọ na-ekwu maka nke na-acha ọcha.
 
 [Iwu nke kọmputa](#commands) · [Họrọ njikọ](#connections) · [Ụdị AI n’ime kọmputa](#local) · [Oge nzaghachi](#latency) · [Ụgwọ](#costs) · [Wuo ya site na koodu](#build-from-source)
 
 <a id="download"></a>
 
-## Budata TATA
+## Budata Punch
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
-| Sistemụ | Budata TATA | Ntinye |
+| Sistemụ | Budata Punch | Ntinye |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | Mepee DMG, dọkpụrụ TATA banye **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | Gbaa `Setup.exe`. Maka ZIP, wepụ nchekwa ahụ niile ma mepee `TATA.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | Wụnye [ngwaọrụ desktọpụ](../linux.md), wepụ faịlụ ndị ahụ ma gbaa `./tata`. Iji gbaa AppImage (`chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | Mepee DMG, dọkpụrụ Punch banye **Applications**. |
+| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | Gbaa `Setup.exe`. Maka ZIP, wepụ nchekwa ahụ niile ma mepee `Punch.exe`. |
+| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | Wụnye [ngwaọrụ desktọpụ](../linux.md), wepụ faịlụ ndị ahụ ma gbaa `./punch`. Iji gbaa AppImage (`chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`). |
 
 E ji mbinye aka dijitalụ kwado ngwugwu Mac na Windows. Apple kwadoro ngwa Mac na onyonyo diski ahụ. X11 na-eji `xdotool`. Na Omarchy gbasoo ntuziaka Hyprland maka windo na-ese n’elu na ụzọ mkpirisi. Hyprland chọrọ otu ihuenyo na-arụ ọrụ.
 
@@ -43,10 +43,10 @@ Chọọ mmelite na **Settings → Preferences → Check for Updates** ma ọ b�
 ## Malite iji ya
 
 1. Maka nnwale n’enweghị akaụntụ, họrọ **Skip for now**. Pịnye `label Ndewo` wee pịa <kbd>Enter</kbd>. “Ndewo” ga-apụta. Pịnye `open downloads` iji mepee folda Downloads.
-2. Maka olu ma ọ bụ ajụjụ gbasara ihuenyo, mepee **Settings → Connection**, họrọ ụdị nwere **Voice** ma ọ bụ **Live audio + video**. Gemini 4 Live bụ nhọrọ mbụ na igodo Google AI Studio. TATA nwekwara ike ịhụ nbanye ChatGPT site na Codex. Họrọ **Continue → Check all permissions**. Na Mac nye **Accessibility** na **Screen Recording** ikike, mepee ngwa ọzọ ma ọ bụrụ na a gwara gị. Nye **Microphone** ikike maka olu. Windows enweghị ike ijikwa windo nwere ikike nchịkwa dị elu. Linux na-enyocha ngwaọrụ desktọpụ.
-3. Họrọ **Start listening** ma ọ bụ **Use text only**. Maka ụdị ederede họrọ **Save changes**. Onye na-eweta ọrụ na ụdị AI na-apụta n’okpuru ebe ntinye. Mepee ogwe na <kbd>Ctrl</kbd> + <kbd>Space</kbd> ma ọ bụ **Show TATA** n’ebe ngosi sistemụ. Ogwe ahụ na-ezo mgbe ngwa na-arụ ọrụ. Lelee **Preferences** ma ọ bụrụ na ụzọ mkpirisi ejirila.
+2. Maka olu ma ọ bụ ajụjụ gbasara ihuenyo, mepee **Settings → Connection**, họrọ ụdị nwere **Voice** ma ọ bụ **Live audio + video**. Gemini 4 Live bụ nhọrọ mbụ na igodo Google AI Studio. Punch nwekwara ike ịhụ nbanye ChatGPT site na Codex. Họrọ **Continue → Check all permissions**. Na Mac nye **Accessibility** na **Screen Recording** ikike, mepee ngwa ọzọ ma ọ bụrụ na a gwara gị. Nye **Microphone** ikike maka olu. Windows enweghị ike ijikwa windo nwere ikike nchịkwa dị elu. Linux na-enyocha ngwaọrụ desktọpụ.
+3. Họrọ **Start listening** ma ọ bụ **Use text only**. Maka ụdị ederede họrọ **Save changes**. Onye na-eweta ọrụ na ụdị AI na-apụta n’okpuru ebe ntinye. Mepee ogwe na <kbd>Ctrl</kbd> + <kbd>Space</kbd> ma ọ bụ **Show Punch** n’ebe ngosi sistemụ. Ogwe ahụ na-ezo mgbe ngwa na-arụ ọrụ. Lelee **Preferences** ma ọ bụrụ na ụzọ mkpirisi ejirila.
 
-Na Mac, họrọ **Settings → Permissions → Microphone → Allow**. Ọ bụrụ na ajụrụ ikike, nye TATA ikike na **Privacy & Security → Microphone** nke macOS. Mechie ngwa ahụ kpamkpam ma mepee ya ọzọ.
+Na Mac, họrọ **Settings → Permissions → Microphone → Allow**. Ọ bụrụ na ajụrụ ikike, nye Punch ikike na **Privacy & Security → Microphone** nke macOS. Mechie ngwa ahụ kpamkpam ma mepee ya ọzọ.
 
 ### Jiri asụsụ gị
 
@@ -71,11 +71,11 @@ Mepee **Settings → Connection → Language**. Hapụ **Automatic** ka asụs�
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Pịa **Stop** n’ogwe ma ọ bụ n’ebe ngosi iji mechie nkekọrịta tupu ide iwu. <kbd>Esc</kbd> na-akwụsị ọrụ ma ụzọ mkpirisi na-arụ ọrụ. Ịpị ya ọzọ n’ime otu sekọnd na-ezo ogwe. Na Hyprland, dozie [Super + Alt + Esc](../../packaging/omarchy/tata.lua) ma ọ bụ gbaa `tata --stop`. Ihe a pịrị ma ọ bụ e dere agaghị alaghachi azụ site na ya.
+Pịa **Stop** n’ogwe ma ọ bụ n’ebe ngosi iji mechie nkekọrịta tupu ide iwu. <kbd>Esc</kbd> na-akwụsị ọrụ ma ụzọ mkpirisi na-arụ ọrụ. Ịpị ya ọzọ n’ime otu sekọnd na-ezo ogwe. Na Hyprland, dozie [Super + Alt + Esc](../../packaging/omarchy/punch.lua) ma ọ bụ gbaa `punch --stop`. Ihe a pịrị ma ọ bụ e dere agaghị alaghachi azụ site na ya.
 
 ## Jiri olu zụọ ihe
 
-Na vidiyo TATA chọtara Instax Mini 13 pink na JB Hi-Fi, mepee nyocha ndị ahịa, tinye igwefoto na nkata mgbe a gwara ya. Nnwale Linux jiri GPT-6.3 Astra na **Fast** were sekọnd 73. E belatara oge ichere ma tinye nkọwa olu na egwu.
+Na vidiyo Punch chọtara Instax Mini 13 pink na JB Hi-Fi, mepee nyocha ndị ahịa, tinye igwefoto na nkata mgbe a gwara ya. Nnwale Linux jiri GPT-6.3 Astra na **Fast** were sekọnd 73. E belatara oge ichere ma tinye nkọwa olu na egwu.
 
 [![Jiri olu zụọ ihe · 33 s](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -85,7 +85,7 @@ Na vidiyo TATA chọtara Instax Mini 13 pink na JB Hi-Fi, mepee nyocha ndị ah�
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → ndabere desktọpụ ọhụrụ**](https://jojoblock.github.io/TATA/#stargazing)
 
-### Windo TATA
+### Windo Punch
 
 | Iwu | Voice |
 | --- | --- |
@@ -97,11 +97,11 @@ Na vidiyo TATA chọtara Instax Mini 13 pink na JB Hi-Fi, mepee nyocha ndị ah�
 
 <a id="compare"></a>
 
-## Ntụnyere TATA na OpenAI Skydive
+## Ntụnyere Punch na OpenAI Skydive
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Budata TATA | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Budata Punch | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Họrọ njikọ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
 | [Ụgwọ](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
 
@@ -109,9 +109,9 @@ Na vidiyo TATA chọtara Instax Mini 13 pink na JB Hi-Fi, mepee nyocha ndị ah�
 
 **Enwere m ike iji olu nye iwu na-enweghị ịntanetị?** Ee. Budata ụdị AI na-aghọta onyonyo na Whisper nke na-anụ ọtụtụ asụsụ. Mee ka ha abụọ rụọ ọrụ na kọmputa gị ma gbanyụọ ọrụ igwe ojii nke Ollama. [Ụdị AI n’ime kọmputa](#local)
 
-**Gịnị ka m nwere ike ịgwa TATA ka o mee?** “Gosi m bọtịnụ e ji emechi ụda igwe okwu.”
+**Gịnị ka m nwere ike ịgwa Punch ka o mee?** “Gosi m bọtịnụ e ji emechi ụda igwe okwu.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -138,15 +138,15 @@ Mgbe e budatara ụdị AI, ụzọ ndị dị n’ime kọmputa nwere ike ịr�
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 **MiniCPM Live** na-eji sava MiniCPM-o 4.5 n’ime kọmputa (ihe dị ka 6.8 GB). Ọ na-enweta olu na otu onyonyo kwa sekọnd ọbụna mgbe ị gbachiri nkịtị. Ọ na-aza n’ederede. Iji olu pịa ma ọ bụ dee, jiri ụdị onyonyo na Whisper. Gbaa iwu ndị na-esonụ n’ime nchekwa Studio.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper) · [MiniCPM Live](../local.md#minicpm-live)
@@ -173,13 +173,13 @@ Na M3 Max nwere 48 GB, Whisper dị njikere rịọrọ ịkwaga peeji 369 ms ka
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[TATA](https://jojoblock.github.io/TATA/inside-tata/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Punch](https://jojoblock.github.io/TATA/inside-punch/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Ụgwọ
 
-TATA bụ n’efu. Iwu kọmputa na ụdị dị n’ime ya enweghị ụgwọ API. ChatGPT na-eji oke Codex. Atụmatụ USD gụnyere iwu 30 nke sekọnd isii n’otu awa, otu ihe na nzaghachi ọzọ n’iwu ọ bụla, na nnọkọ ọhụrụ kwa iwu atọ. Ogologo oge nkekọrịta dị iche n’ahịrị Gemini Live abụọ ahụ.
+Punch bụ n’efu. Iwu kọmputa na ụdị dị n’ime ya enweghị ụgwọ API. ChatGPT na-eji oke Codex. Atụmatụ USD gụnyere iwu 30 nke sekọnd isii n’otu awa, otu ihe na nzaghachi ọzọ n’iwu ọ bụla, na nnọkọ ọhụrụ kwa iwu atọ. Ogologo oge nkekọrịta dị iche n’ahịrị Gemini Live abụọ ahụ.
 
 | Njikọ | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -206,7 +206,7 @@ Jiri Node.js 24 na npm. Na Linux buru ụzọ wụnye [ngwaọrụ desktọpụ]
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -217,4 +217,4 @@ Gbaa `npm run check` maka usoro na ule na-enweghị ịntanetị, `npm run smoke
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-TATA bụ ọrụ nọọrọ onwe ya n’okpuru ikikere MIT. Ị nwere ike iji ya, gbanwee ya ma mee nke gị. Achọghị akaụntụ TATA ma ọ bụ sava nzuzo. Ụdị na ọrụ ndị ọzọ nwere usoro nke ha. Ikike nwebisiinka 2026 Saad Kamal na ndị nyere aka na TATA.
+Punch bụ ọrụ nọọrọ onwe ya n’okpuru ikikere MIT. Ị nwere ike iji ya, gbanwee ya ma mee nke gị. Achọghị akaụntụ Punch ma ọ bụ sava nzuzo. Ụdị na ọrụ ndị ọzọ nwere usoro nke ha. Ikike nwebisiinka 2026 Saad Kamal na ndị nyere aka na Punch.

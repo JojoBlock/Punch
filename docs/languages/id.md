@@ -1,20 +1,20 @@
 [← Bahasa](README.md) · Bahasa Indonesia · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Alternatif sumber terbuka terbaik untuk OpenAI Skydive
+# Punch — Alternatif sumber terbuka terbaik untuk OpenAI Skydive
 
-**TATA adalah agen AI desktop gratis untuk macOS, Windows, dan Linux.** Minta lewat suara atau teks untuk membuka aplikasi, mengeklik tombol, atau mengetik di berbagai jendela. Gunakan [ChatGPT](#connections) melalui Codex atau pilih [Gemini Live](#connections). Untuk bekerja tanpa internet, gunakan [Ollama](#local) dan [Whisper](#local).
+**Punch adalah agen AI desktop gratis untuk macOS, Windows, dan Linux.** Minta lewat suara atau teks untuk membuka aplikasi, mengeklik tombol, atau mengetik di berbagai jendela. Gunakan [ChatGPT](#connections) melalui Codex atau pilih [Gemini Live](#connections). Untuk bekerja tanpa internet, gunakan [Ollama](#local) dan [Whisper](#local).
 
-**[Unduh](#download)** · [Belanja dengan suara · 33 s](https://jojoblock.github.io/TATA/#demo) · [Mulai cepat](#quick-start) · [Perbandingan TATA dan OpenAI Skydive](#compare)
+**[Unduh](#download)** · [Belanja dengan suara · 33 s](https://jojoblock.github.io/TATA/#demo) · [Mulai cepat](#quick-start) · [Perbandingan Punch dan OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Belanja dengan suara · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Belanja dengan suara · 33 s"></a>
 </p>
 
-**“Bisa tampilkan ulasannya?”** TATA menemukan satu ulasan di halaman kamera merah muda dan menunjukkan bahwa ulasan itu membahas model putih.
+**“Bisa tampilkan ulasannya?”** Punch menemukan satu ulasan di halaman kamera merah muda dan menunjukkan bahwa ulasan itu membahas model putih.
 
 [Pilih koneksi dan model](#connections) · [Jalankan secara lokal](#local) · [Kecepatan respons](#latency) · [Biaya](#costs) · [Bangun dari kode sumber](#build-from-source)
 
@@ -22,7 +22,7 @@
 
 ## Unduh
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
@@ -30,9 +30,9 @@ Periksa melalui **Settings → Preferences → Check for Updates** atau baki sis
 
 | OS | Unduh | Pemasangan |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | Buka DMG dan seret TATA ke **Applications**. |
-| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | Jalankan pemasang. Untuk ZIP, ekstrak seluruh folder dan jalankan `TATA.exe`. |
-| Linux · x64 · 0.7.0 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | Untuk AppImage `chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`. **tar.gz** · Pasang [alat desktop](../linux.md), ekstrak arsip, lalu jalankan `./tata`. |
+| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | Buka DMG dan seret Punch ke **Applications**. |
+| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | Jalankan pemasang. Untuk ZIP, ekstrak seluruh folder dan jalankan `Punch.exe`. |
+| Linux · x64 · 0.7.0 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | Untuk AppImage `chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`. **tar.gz** · Pasang [alat desktop](../linux.md), ekstrak arsip, lalu jalankan `./punch`. |
 
 Paket Mac dan Windows sudah ditandatangani. Apple juga menotariskan aplikasi dan citra disk Mac. Saat memakai Omarchy dengan Hyprland, aktifkan satu layar saja. X11 memakai `xdotool`.
 
@@ -40,7 +40,7 @@ Paket Mac dan Windows sudah ditandatangani. Apple juga menotariskan aplikasi dan
 
 ## Belanja dengan suara
 
-Saya meminta TATA mencari Instax Mini 13 merah muda di JB Hi-Fi, membuka ulasan, lalu menambahkannya ke keranjang. Sesi berhenti sebelum pembelian. Video berteks berdurasi 33 detik. Pengujian di Linux dengan ChatGPT dan GPT-6.3 Astra **Fast** berjalan 73 detik. Saya memotong jeda serta menambahkan narasi sintetis dan musik. [MP4](https://jojoblock.github.io/TATA/demo/shopping.mp4)
+Saya meminta Punch mencari Instax Mini 13 merah muda di JB Hi-Fi, membuka ulasan, lalu menambahkannya ke keranjang. Sesi berhenti sebelum pembelian. Video berteks berdurasi 33 detik. Pengujian di Linux dengan ChatGPT dan GPT-6.3 Astra **Fast** berjalan 73 detik. Saya memotong jeda serta menambahkan narasi sintetis dan musik. [MP4](https://jojoblock.github.io/TATA/demo/shopping.mp4)
 
 [![Belanja dengan suara](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -54,16 +54,16 @@ Saya meminta TATA mencari Instax Mini 13 merah muda di JB Hi-Fi, membuka ulasan,
 
 Untuk mencoba tanpa akun, pilih **Skip for now**, ketik `label Halo`, lalu tekan <kbd>Enter</kbd>. Label akan muncul sebentar. Ketik `open downloads` untuk membuka folder unduhan.
 
-1. Untuk berbicara atau menanyakan isi layar, buka **Connection**. Jika ada kunci Google AI Studio, **Gemini 4 Live** menjadi pilihan awal. TATA juga mendeteksi layanan yang sudah diatur atau sesi ChatGPT di Codex. Untuk suara, cari **Voice** atau **Live audio + video**.
+1. Untuk berbicara atau menanyakan isi layar, buka **Connection**. Jika ada kunci Google AI Studio, **Gemini 4 Live** menjadi pilihan awal. Punch juga mendeteksi layanan yang sudah diatur atau sesi ChatGPT di Codex. Untuk suara, cari **Voice** atau **Live audio + video**.
 2. Pilih **Continue → Check all permissions**. Di Mac, izinkan **Accessibility** dan **Screen Recording**, lalu buka ulang saat diminta. Windows tidak dapat mengendalikan jendela yang berjalan dengan hak administrator. Di Linux, aplikasi memeriksa alat desktop. Suara memerlukan izin **Microphone**.
-3. Pilih **Start listening** atau **Use text only**. Untuk model teks, pilih **Save changes**. Model ditampilkan di bawah kolom input dan dapat diganti di **Settings → Connection**. Tekan <kbd>Ctrl</kbd> + <kbd>Space</kbd> atau pilih **Show TATA** dari baki sistem. Bilah menyingkir saat aplikasi beraksi. Lihat **Preferences** untuk mengganti pintasan.
+3. Pilih **Start listening** atau **Use text only**. Untuk model teks, pilih **Save changes**. Model ditampilkan di bawah kolom input dan dapat diganti di **Settings → Connection**. Tekan <kbd>Ctrl</kbd> + <kbd>Space</kbd> atau pilih **Show Punch** dari baki sistem. Bilah menyingkir saat aplikasi beraksi. Lihat **Preferences** untuk mengganti pintasan.
 
-Di Mac, pilih **Settings → Permissions → Microphone → Allow**. Jika akses pernah ditolak, izinkan TATA di **Privacy & Security → Microphone** pada pengaturan macOS, lalu keluar dari aplikasi dan buka kembali.
+Di Mac, pilih **Settings → Permissions → Microphone → Allow**. Jika akses pernah ditolak, izinkan Punch di **Privacy & Security → Microphone** pada pengaturan macOS, lalu keluar dari aplikasi dan buka kembali.
 
 > [!IMPORTANT]
-> Pilih **Stop** di bilah atau baki sistem untuk mengakhiri sesi. Jika pintasan global berfungsi, <kbd>Esc</kbd> menghentikan tugas dan tekanan kedua dalam satu detik menyembunyikan bilah. Di Hyprland, gunakan `tata --stop`, misalnya lewat <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>. **Gemini Live dan MiniCPM Live terus berbagi mikrofon dan layar utama saat Anda diam.** MiniCPM memprosesnya di komputer ini. **Listen automatically on launch** mulai berbagi saat aplikasi dibuka. Tutup jendela pribadi dan awasi tindakan. **Stop** hanya membatalkan pekerjaan yang belum dijalankan.
+> Pilih **Stop** di bilah atau baki sistem untuk mengakhiri sesi. Jika pintasan global berfungsi, <kbd>Esc</kbd> menghentikan tugas dan tekanan kedua dalam satu detik menyembunyikan bilah. Di Hyprland, gunakan `punch --stop`, misalnya lewat <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>. **Gemini Live dan MiniCPM Live terus berbagi mikrofon dan layar utama saat Anda diam.** MiniCPM memprosesnya di komputer ini. **Listen automatically on launch** mulai berbagi saat aplikasi dibuka. Tutup jendela pribadi dan awasi tindakan. **Stop** hanya membatalkan pekerjaan yang belum dijalankan.
 
-[TATA · Security](../../SECURITY.md)
+[Punch · Security](../../SECURITY.md)
 
 ### Gunakan bahasa Anda
 
@@ -71,22 +71,22 @@ Buka **Settings → Connection → Language**. Pilih **Automatic** untuk bergant
 
 [**Language**](../screenshots/languages.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
-## Tampilan TATA
+## Tampilan Punch
 
 Gambar menggunakan data contoh di macOS. Pemeriksaan izin berbeda menurut sistem. **Preferences** memuat pintasan, kecepatan tetikus, dan instruksi khusus.
 
 | Mulai cepat | **Settings → Connection** |
 | --- | --- |
-| ![TATA](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
+| ![Punch](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
 <a id="compare"></a>
 
-## Perbandingan TATA dan OpenAI Skydive
+## Perbandingan Punch dan OpenAI Skydive
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Unduh | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Pilih koneksi dan model | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -96,9 +96,9 @@ Gambar menggunakan data contoh di macOS. Pemeriksaan izin berbeda menurut sistem
 
 **Bisakah saya memakai perintah suara tanpa internet?** Bisa. Unduh model yang memahami gambar dan Whisper versi multibahasa. Jalankan keduanya di komputer Anda dan nonaktifkan fitur cloud di Ollama. [Jalankan secara lokal](#local)
 
-**Apa yang bisa saya minta dari TATA?** “Tunjukkan tombol untuk membisukan mikrofon.”
+**Apa yang bisa saya minta dari Punch?** “Tunjukkan tombol untuk membisukan mikrofon.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -129,15 +129,15 @@ Untuk ChatGPT, pilih **Sign in** atau jalankan `codex login`. Codex tetap siaga.
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 - **MiniCPM Live.** Jalankan perintah ini dari folder sumber Studio. Modelnya sekitar 6.8 GB. Pilih **MiniCPM Live** untuk bertanya tentang layar dan mendapatkan balasan teks. Satu detik audio dan satu JPEG masuk ke server lokal setiap kali, termasuk saat hening. Gunakan model visi dan Whisper untuk tindakan. **Stop** menutup sesi dan melepas model dengan `--memory-saver`. Hentikan server dengan <kbd>Ctrl</kbd> + <kbd>C</kbd>.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama / Studio / Whisper / MiniCPM](../local.md) · [Whisper](../benchmarks/whisper.md)
@@ -146,9 +146,9 @@ npm run tata -- minicpm --memory-saver
 
 ## Kecepatan respons
 
-Saya menulis tentang kapan aplikasi mengambil tangkapan layar, mengapa beberapa model melewatkan kotak centang yang sama, dan apa yang saya pelajari dari pengujian audio dan video langsung. [Artikel teknis](https://jojoblock.github.io/TATA/inside-tata/)
+Saya menulis tentang kapan aplikasi mengambil tangkapan layar, mengapa beberapa model melewatkan kotak centang yang sama, dan apa yang saya pelajari dari pengujian audio dan video langsung. [Artikel teknis](https://jojoblock.github.io/TATA/inside-punch/)
 
-Skydive terus melihat dan mendengar ketika bertindak. Saya tidak menemukan API publik OpenAI untuk sesi desktop lengkap saat membuat proyek ini. Gemini Live tetap menerima pembaruan saat bertindak, dengan batas satu bingkai per detik. TATA memeriksa perintah bawaan dahulu dan menangkap layar sesuai kebutuhan.
+Skydive terus melihat dan mendengar ketika bertindak. Saya tidak menemukan API publik OpenAI untuk sesi desktop lengkap saat membuat proyek ini. Gemini Live tetap menerima pembaruan saat bertindak, dengan batas satu bingkai per detik. Punch memeriksa perintah bawaan dahulu dan menangkap layar sesuai kebutuhan.
 
 Dalam pengujian layar simulasi berubah dari biru ke merah di tengah ucapan. Kedelapan percobaan memilih merah. Median sambung Gemini 4 Live dan Gemini 3.8 Live masing-masing 0.83 dan 3.47 dtk, sementara median akhir ucapan hingga permintaan tindakan 1.31 dan 1.16 dtk. Pengujian memakai audio sintetis dan API nyata, diukur sebelum klik atau penekanan tombol.
 
@@ -170,7 +170,7 @@ MiniCPM Live mengenali warna baru dalam enam percobaan dengan model sudah siap. 
 
 ## Biaya
 
-TATA gratis. Model lokal dan perintah bawaan tidak dikenai biaya API. ChatGPT memakai kuota Codex. Tabel dalam USD mengasumsikan 30 perintah 6 detik per jam, satu tindakan dan satu tindak lanjut per perintah, serta sesi baru setiap tiga perintah. Dua skenario Gemini Live memiliki jumlah perintah sama dan lama berbagi berbeda.
+Punch gratis. Model lokal dan perintah bawaan tidak dikenai biaya API. ChatGPT memakai kuota Codex. Tabel dalam USD mengasumsikan 30 perintah 6 detik per jam, satu tindakan dan satu tindak lanjut per perintah, serta sesi baru setiap tiga perintah. Dua skenario Gemini Live memiliki jumlah perintah sama dan lama berbagi berbeda.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -197,7 +197,7 @@ Coba `next tab`, `zoom in`, `open downloads`, `select all`, atau `bold the selec
 
 Uji posisi klik dan skala layar pada dokumen kosong. Hyprland memakai XWayland, `grim`, `wtype`, dan `wlrctl`. Desktop Wayland lain belum dapat dikendalikan. Di Linux, ikon baki perlu layanan status dan penyimpanan kunci perlu Secret Service atau KWallet. Daftar model kosong? Jalankan server, lalu **Refresh**. Jika muncul **Text only**, periksa Whisper. Uji pintasan berhenti Omarchy dan jalankan sebagai pengguna biasa.
 
-[Linux / Omarchy](../linux.md) · [`tata.lua`](../../packaging/omarchy/tata.lua) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`punch.lua`](../../packaging/omarchy/punch.lua) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -209,7 +209,7 @@ Pakai Node.js 24 dan npm. Di Linux pasang [alat desktop](../linux.md) dulu.
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -218,6 +218,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-TATA adalah proyek independen dengan [lisensi MIT](../../LICENSE). Anda boleh menggunakan, mengubah, dan membuat fork tanpa akun TATA atau backend privat. Model dan layanan pihak ketiga memiliki ketentuan masing-masing. [Kredit pengujian](../../demo/README.md#credits).
+Punch adalah proyek independen dengan [lisensi MIT](../../LICENSE). Anda boleh menggunakan, mengubah, dan membuat fork tanpa akun Punch atau backend privat. Model dan layanan pihak ketiga memiliki ketentuan masing-masing. [Kredit pengujian](../../demo/README.md#credits).
 
 © 2026 Saad Kamal

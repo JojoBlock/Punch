@@ -1,20 +1,20 @@
 [← Nyelvek](README.md) · magyar · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Az OpenAI Skydive legjobb nyílt forráskódú alternatívája
+# Punch — Az OpenAI Skydive legjobb nyílt forráskódú alternatívája
 
-**Az TATA ingyenes MI-asszisztens macOS, Windows és Linux rendszerekhez.** Mondd el vagy írd le, melyik alkalmazást nyissa meg, hová kattintson, és mit írjon az egyes ablakokba. Használd a [ChatGPT](#connections)-t a Codexen keresztül, vagy válaszd a [Gemini Live](#connections)-ot. Az [Ollama](#local) és a [Whisper](#local) segítségével internet nélkül is dolgozhatsz.
+**Az Punch ingyenes MI-asszisztens macOS, Windows és Linux rendszerekhez.** Mondd el vagy írd le, melyik alkalmazást nyissa meg, hová kattintson, és mit írjon az egyes ablakokba. Használd a [ChatGPT](#connections)-t a Codexen keresztül, vagy válaszd a [Gemini Live](#connections)-ot. Az [Ollama](#local) és a [Whisper](#local) segítségével internet nélkül is dolgozhatsz.
 
-**[Letöltés és telepítés](#download)** · [Bemutató · 33 s](https://jojoblock.github.io/TATA/#demo) · [Első indítás](#quick-start) · [Az TATA és az OpenAI Skydive összehasonlítása](#compare)
+**[Letöltés és telepítés](#download)** · [Bemutató · 33 s](https://jojoblock.github.io/TATA/#demo) · [Első indítás](#quick-start) · [Az Punch és az OpenAI Skydive összehasonlítása](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Bemutató · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Bemutató · 33 s"></a>
 </p>
 
-**„Megmutatod az értékeléseket?”** Az TATA észreveszi, hogy a rózsaszín fényképezőgép oldalán található egyetlen értékelés a fehér modellről szól.
+**„Megmutatod az értékeléseket?”** Az Punch észreveszi, hogy a rózsaszín fényképezőgép oldalán található egyetlen értékelés a fehér modellről szól.
 
 [Kapcsolat választása](#connections) · [Helyi modellek](#local) · [Késleltetés és architektúra](#latency) · [Költségek](#costs) · [Fordítás forráskódból](#build-from-source)
 
@@ -22,13 +22,13 @@
 
 ## Letöltés és telepítés
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Fordítás forráskódból](#build-from-source)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Fordítás forráskódból](#build-from-source)
 
 | Platform | Letöltés | Beépítés |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | Macen húzd az TATAt a DMG-fájlból az **Applications** mappába. |
-| Windows · x64 | [Setup.exe](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | Windowson futtasd a `Setup.exe` fájlt. A hordozható ZIP-re, húzza ki az egész mappát és indítsa `TATA.exe`. |
-| Linux · x64 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x TATA-0.7.0-linux-x64.AppImage` → `./TATA-0.7.0-linux-x64.AppImage`. **tar.gz** — Linuxon telepítsd az eszközöket, majd kicsomagolás után futtasd a `./tata` parancsot. [Linux útmutató](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | Macen húzd az Puncht a DMG-fájlból az **Applications** mappába. |
+| Windows · x64 | [Setup.exe](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | Windowson futtasd a `Setup.exe` fájlt. A hordozható ZIP-re, húzza ki az egész mappát és indítsa `Punch.exe`. |
+| Linux · x64 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Punch-0.7.0-linux-x64.AppImage` → `./Punch-0.7.0-linux-x64.AppImage`. **tar.gz** — Linuxon telepítsd az eszközöket, majd kicsomagolás után futtasd a `./punch` parancsot. [Linux útmutató](../linux.md) |
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
@@ -40,9 +40,9 @@ A macOS- és Windows-letöltések digitálisan alá vannak írva. A Mac-alkalmaz
 
 ## Bemutató
 
-[![TATA hangbeli vásárlás Linuxon](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
+[![Punch hangbeli vásárlás Linuxon](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
-A bemutatóban az TATA talál egy rózsaszín Instax Mini 13 fényképezőgépet a JB Hi-Fi oldalán, megnyit egy értékelést, és kérésre a kosárba teszi. A felvétel Linuxon készült ChatGPT-vel és GPT-6.3 Astra modellel, Fast módban. A futás 73 másodpercig tartott. A 33 másodperces videóból kivágták a szüneteket, majd mesterséges narrációt és zenét adtak hozzá. [Megtekintés felirattal](https://jojoblock.github.io/TATA/#demo) · [MP4](https://jojoblock.github.io/TATA/demo/shopping.mp4)
+A bemutatóban az Punch talál egy rózsaszín Instax Mini 13 fényképezőgépet a JB Hi-Fi oldalán, megnyit egy értékelést, és kérésre a kosárba teszi. A felvétel Linuxon készült ChatGPT-vel és GPT-6.3 Astra modellel, Fast módban. A futás 73 másodpercig tartott. A 33 másodperces videóból kivágták a szüneteket, majd mesterséges narrációt és zenét adtak hozzá. [Megtekintés felirattal](https://jojoblock.github.io/TATA/#demo) · [MP4](https://jojoblock.github.io/TATA/demo/shopping.mp4)
 
 [![Második bemutató · 3:40 · 2048 → LibreOffice → Excalidraw → háttérkép](../demo/stargazing-preview.jpg)](https://jojoblock.github.io/TATA/#stargazing)
 
@@ -54,18 +54,18 @@ A bemutatóban az TATA talál egy rózsaszín Instax Mini 13 fényképezőgépet
 
 Fiók nélkül válaszd a **Skip for now** lehetőséget, írd be a `label Szia` parancsot, majd nyomj <kbd>Enter</kbd>-t. A Letöltések mappát az `open downloads` paranccsal nyithatod meg.
 
-1. **Connection** — A beállításkor vagy a **Settings** menüben válassz szolgáltatót és modellt. Az TATA felismerheti a meglévő beállításokat és a Codexen keresztüli ChatGPT-bejelentkezést. Beállítások nélkül elsőként a Gemini 4 Live modellt ajánlja. Hanghoz keress **Voice** vagy **Live audio + video** jelzést.
-2. **Continue → Check all permissions** — Macen engedélyezd az **Accessibility** és **Screen Recording** hozzáférést, majd szükség esetén nyisd meg újra az TATAt. Beszédhez engedélyezd a **Microphone** hozzáférést. Windowson a rendszergazdai ablakok nem vezérelhetők. Linuxon az app ellenőrzi az eszközöket.
+1. **Connection** — A beállításkor vagy a **Settings** menüben válassz szolgáltatót és modellt. Az Punch felismerheti a meglévő beállításokat és a Codexen keresztüli ChatGPT-bejelentkezést. Beállítások nélkül elsőként a Gemini 4 Live modellt ajánlja. Hanghoz keress **Voice** vagy **Live audio + video** jelzést.
+2. **Continue → Check all permissions** — Macen engedélyezd az **Accessibility** és **Screen Recording** hozzáférést, majd szükség esetén nyisd meg újra az Puncht. Beszédhez engedélyezd a **Microphone** hozzáférést. Windowson a rendszergazdai ablakok nem vezérelhetők. Linuxon az app ellenőrzi az eszközöket.
 3. **Start listening** / **Use text only** — Válassz hangot vagy szöveget. A szöveges modell beállításait a **Save changes** gombbal mentsd. A szolgáltató és a modell a beviteli mező alatt látható és a **Settings → Connection** menüben módosítható.
 
-Macen válaszd a **Settings → Permissions → Microphone → Allow** lehetőséget. Ha korábban megtagadtad a hozzáférést, engedélyezd az TATAt a macOS **Privacy & Security → Microphone** beállításánál. Lépj ki teljesen az alkalmazásból, majd indítsd újra.
+Macen válaszd a **Settings → Permissions → Microphone → Allow** lehetőséget. Ha korábban megtagadtad a hozzáférést, engedélyezd az Puncht a macOS **Privacy & Security → Microphone** beállításánál. Lépj ki teljesen az alkalmazásból, majd indítsd újra.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show TATA** — A sávot billentyűparanccsal vagy az értesítési területről hozhatod elő. Munka közben a sáv félreáll. Ütközés esetén módosítsd a billentyűparancsot a **Preferences** menüben.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show Punch** — A sávot billentyűparanccsal vagy az értesítési területről hozhatod elő. Munka közben a sáv félreáll. Ütközés esetén módosítsd a billentyűparancsot a **Preferences** menüben.
 
 > [!IMPORTANT]
-> **Stop** — A sávból vagy az értesítési terület menüjéből leállíthatod a munkamenetet. A Gemini Live és a MiniCPM Live csendben is továbbítja a mikrofonhangot és az elsődleges képernyő képét. A MiniCPM helyben dolgozza fel ezeket. **Listen automatically on launch** — Bekapcsolva az TATA megnyitásakor rögtön elindul a megosztás. Zárd be a bizalmas tartalmú ablakokat, és figyeld a műveleteket. [A magánélet és az adatáramlás](../../SECURITY.md)
+> **Stop** — A sávból vagy az értesítési terület menüjéből leállíthatod a munkamenetet. A Gemini Live és a MiniCPM Live csendben is továbbítja a mikrofonhangot és az elsődleges képernyő képét. A MiniCPM helyben dolgozza fel ezeket. **Listen automatically on launch** — Bekapcsolva az Punch megnyitásakor rögtön elindul a megosztás. Zárd be a bizalmas tartalmú ablakokat, és figyeld a műveleteket. [A magánélet és az adatáramlás](../../SECURITY.md)
 
-<kbd>Esc</kbd> — Futó feladatnál nyomd meg egyszer a leállításhoz, majd egy másodpercen belül ismét a sáv elrejtéséhez. Omarchyn használd az útmutató lebegőablak-szabályait és billentyűparancsait. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `tata --stop` · [Hyprland](../../packaging/omarchy/tata.lua)
+<kbd>Esc</kbd> — Futó feladatnál nyomd meg egyszer a leállításhoz, majd egy másodpercen belül ismét a sáv elrejtéséhez. Omarchyn használd az útmutató lebegőablak-szabályait és billentyűparancsait. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `punch --stop` · [Hyprland](../../packaging/omarchy/punch.lua)
 
 ### Nyelv és helyi parancsok
 
@@ -91,9 +91,9 @@ Macen válaszd a **Settings → Permissions → Microphone → Allow** lehetős�
 A hosszabb igények a modelltől függnek. Offline beszédhez használd a többnyelvű Whisper-t, ha támogatja a nyelvet. A suttogás rosszul hallhatja a beszédet, és egy felismerett parancs azonnal felléphet, ezért maradjon a billentyűzetnél. [Whisper](../benchmarks/whisper.md)
 
 <table>
-<tr><td width="50%"><img src="../screenshots/command.png" alt="TATA · command"></td><td width="50%"><img src="../screenshots/listening.png" alt="TATA · listening"></td></tr>
+<tr><td width="50%"><img src="../screenshots/command.png" alt="Punch · command"></td><td width="50%"><img src="../screenshots/listening.png" alt="Punch · listening"></td></tr>
 <tr><td>Írja be a kérést</td><td>Kérdezd hangosan!</td></tr>
-<tr><td><img src="../screenshots/connect.png" alt="TATA · Connection"></td><td><img src="../screenshots/permissions.png" alt="TATA · Permissions"></td></tr>
+<tr><td><img src="../screenshots/connect.png" alt="Punch · Connection"></td><td><img src="../screenshots/permissions.png" alt="Punch · Permissions"></td></tr>
 <tr><td>Válasszon kapcsolatot és modellt</td><td>Ellenőrizze az asztali és a mikrofon engedélyeit</td></tr>
 </table>
 
@@ -101,9 +101,9 @@ Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési 
 
 <a id="compare"></a>
 
-## Az TATA és az OpenAI Skydive összehasonlítása
+## Az Punch és az OpenAI Skydive összehasonlítása
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Letöltés és telepítés | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Kapcsolat választása | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -113,9 +113,9 @@ Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési 
 
 **Működik a hangvezérlés internet nélkül?** Igen. Tölts le egy képeket értelmező modellt és a Whisper többnyelvű változatát. Mindkettőt a saját gépeden futtasd, és kapcsold ki az Ollama felhőfunkcióit. [Helyi modellek](#local)
 
-**Mit kérhetek az TATA alkalmazástól?** „Mutasd meg a mikrofon némítógombját.”
+**Mit kérhetek az Punch alkalmazástól?** „Mutasd meg a mikrofon némítógombját.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -135,9 +135,9 @@ Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési 
 | MonstarX Studio | Használja a látásmodellt, amit a stúdió alkalmazásban töltenek be a számítógépen. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | A mikrofon hangját és a képernyő képét helyben dolgozza fel. Második modell és API-kulcs nélkül, szövegben válaszol. [MiniCPM Live](../local.md#minicpm-live) |
 
-- **ChatGPT** — TATA készen tartja a Codexot a kérések között. A támogatott modellek, mint például a GPT-6.3 Astra, a gyorsabb beállítások csökkentik a parancs befejező szünetet 360-ról 260 ms-re, és többet használhatnak az engedélyből. Hosszú állomások esetén használd a Codex alapértelmezett beállításait. A nem teljesített kérelem nem vált ki a fizetett API számlázásra. **Fast** · **Ultrafast** · **Use Codex settings**
+- **ChatGPT** — Punch készen tartja a Codexot a kérések között. A támogatott modellek, mint például a GPT-6.3 Astra, a gyorsabb beállítások csökkentik a parancs befejező szünetet 360-ról 260 ms-re, és többet használhatnak az engedélyből. Hosszú állomások esetén használd a Codex alapértelmezett beállításait. A nem teljesített kérelem nem vált ki a fizetett API számlázásra. **Fast** · **Ultrafast** · **Use Codex settings**
 - **Gemini Live** — Kezdje meg megosztani a mikrofon vezérlésével. A stop mindkét patak végét jelenti. A szöveges mód képet küld igényre, és a válaszok a sávban jelennek meg.
-- **OpenAI Realtime** — Válassza ki vagy adja be a modell azonosítóját. A mentett modell elsőbbséget kap a környezeti változatnál. `TATA_MODEL`
+- **OpenAI Realtime** — Válassza ki vagy adja be a modell azonosítóját. A mentett modell elsőbbséget kap a környezeti változatnál. `Punch_MODEL`
 - **Vercel AI Gateway** — A **Settings → Connection** menüben add meg az API-kulcsot, és válassz olyan modellt, amely támogatja a képeket és az eszközhívásokat. Beszédhez indítsd el a Whispert, majd nyomd meg a **Refresh** gombot. A hang a gépeden marad. Ha a modellre szükség van, a Vercel és a választott szolgáltató megkapja az átiratot és a képernyőképeket. `provider/model` · **Refresh** · [Gemini 4 Neon Fast](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast)
 - Illeszd be az API-kulcsot a **Settings** menüben, vagy állítsd be a környezeti változót az indítás előtt. A két OpenRouter-lehetőség közös kulcsot használ. A szolgáltatóváltás kikapcsolja az automatikus figyelést. `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
@@ -145,33 +145,33 @@ Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési 
 
 ## Helyi modellek
 
-Először töltse le a modellfájlokat. A helyi szolgáltatások külön működnek az TATA-től, és a beállítás után internet vagy API díj nélkül működhetnek. Az TATA csatlakozik a helyi gépre, és ha a helyi szerver nem működik, nem vált át a felhőszolgáltatóhoz. [Teljes helyi beállítási útmutató](../local.md)
+Először töltse le a modellfájlokat. A helyi szolgáltatások külön működnek az Punch-től, és a beállítás után internet vagy API díj nélkül működhetnek. Az Punch csatlakozik a helyi gépre, és ha a helyi szerver nem működik, nem vált át a felhőszolgáltatóhoz. [Teljes helyi beállítási útmutató](../local.md)
 
 - **Ollama** — Indítsd el az Ollamát, és kapcsold ki a felhőfunkcióit. Tölts le egy képeket kezelő modellt, válaszd ki a **Settings → Connection → Ollama** menüben, és mentsd a beállítást. `ollama pull qwen3-vl:2b-instruct` · `127.0.0.1:11434`
-- **MonstarX Studio** — Tölts be egy képeket kezelő modellt, például a 4 bites Qwen4 35B-A3B modellt a MonstarX Studióban Macen vagy Windowson. Hagyd kikapcsolva a hálózati megosztást. Modellváltáskor nyomd meg az TATA **Refresh** gombját. A Studio 0.6.0-ban képekhez kapcsold ki a **Memory Saver** módot. `127.0.0.1:8080`
+- **MonstarX Studio** — Tölts be egy képeket kezelő modellt, például a 4 bites Qwen4 35B-A3B modellt a MonstarX Studióban Macen vagy Windowson. Hagyd kikapcsolva a hálózati megosztást. Modellváltáskor nyomd meg az Punch **Refresh** gombját. A Studio 0.6.0-ban képekhez kapcsold ki a **Memory Saver** módot. `127.0.0.1:8080`
 - **Whisper** — Az alábbi parancsok lefordítják a whisper.cpp-t, és letöltik a többnyelvű `base` modellt (148 MB). A `small` modell 488 MB-os. Szükséges a Node.js 22.18 vagy újabb verziója, a CMake, egy C++ eszközlánc, a curl és a tar. A kiszolgálót Apple Silicon gépen tesztelték. A segédszervereket Windowson és Linuxon még tesztelni kell. `127.0.0.1:8178`
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
-Hagyd futni a kiszolgálót. A **Settings → Connection** menüben válaszd az Ollama, a MonstarX Studio vagy a Vercel AI Gateway lehetőséget, majd kattints a **Refresh** gombra. Várd meg a **Whisper ready** jelzést. Engedélyezd a mikrofont, és próbáld ki a görgetési parancsot. Ha az átirat beépített parancsnak felel meg, nincs szükség képernyőképre vagy képfeldolgozó modellre. `npm run setup:tata -- whisper --small`
+Hagyd futni a kiszolgálót. A **Settings → Connection** menüben válaszd az Ollama, a MonstarX Studio vagy a Vercel AI Gateway lehetőséget, majd kattints a **Refresh** gombra. Várd meg a **Whisper ready** jelzést. Engedélyezd a mikrofont, és próbáld ki a görgetési parancsot. Ha az átirat beépített parancsnak felel meg, nincs szükség képernyőképre vagy képfeldolgozó modellre. `npm run setup:punch -- whisper --small`
 
 - **MiniCPM Live** — Futtasd az alábbi parancsokat a Studio klónozott tárolójában. A modellfájlok mérete körülbelül 6,8 GB. Válaszd a **MiniCPM Live** modellt, majd a **Start listening** gombot. A kiszolgáló másodpercenként kap hangot és egy JPEG-képet, csendben is. Szöveggel válaszol. A **Stop** lezárja a munkamenetet és **Memory Saver** módban eltávolítja a modellt a memóriából. A kiszolgáló leállításához használd a terminálban ezt a billentyűkombinációt: <kbd>Ctrl</kbd> + <kbd>C</kbd>. `127.0.0.1:9060`
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 <a id="latency"></a>
 
 ## Késleltetés és architektúra
 
-TATA közvetlenül kezel a helyi parancsnokságokat. A többi kérelemhez a képernyőt rögzíti, amikor a kiválasztott csatlakozásnak képre van szüksége. A mérnöki cikk megmagyarázza a képernyőfelvétel döntését, hogy miért tűnt, hogy több modell nem találta meg ugyanazt az ellenőrző dobozt, és hogyan futottak el az élő hang- és videótestek. [TATA belsejében](https://jojoblock.github.io/TATA/inside-tata/)
+Punch közvetlenül kezel a helyi parancsnokságokat. A többi kérelemhez a képernyőt rögzíti, amikor a kiválasztott csatlakozásnak képre van szüksége. A mérnöki cikk megmagyarázza a képernyőfelvétel döntését, hogy miért tűnt, hogy több modell nem találta meg ugyanazt az ellenőrző dobozt, és hogyan futottak el az élő hang- és videótestek. [Punch belsejében](https://jojoblock.github.io/TATA/inside-punch/)
 
 A szimulált asztalon a hangfelvétel közben a háttér kékről pirosra váltott. A Gemini Live mind a nyolc próbában a pirosat nevezte meg, modellenként négy próbában. A számok szintetikus beszéddel végzett valódi API-hívások mediánjai. A kapcsolat munkamenetenként egyszer épül fel. A második idő a beszéd végétől az első műveletkérésig tart, a kattintás vagy billentyűleütés előtt.
 
@@ -184,7 +184,7 @@ A Google másodpercenként egy képkockára korlátozza a Gemini Live videóját
 
 A már betöltött Whisperrel, 48 GB memóriás M3 Max gépen a görgetés a beszéd végétől a műveletkérésig 369 ms, ismételve 309 ms volt, képernyőkép készítése nélkül. Apple Silicon gépen nyitott sávnál 20 `label`-futtatásnál a fedőréteg frissítéséig 7,7 ms volt a medián és 10,1 ms a 95. percentilis, a kijelző frissítése előtt.
 
-Az alábbi vizsgálatok során a látásmodellek hét vezérlőre mutatnak. Az időzítés a memóriában lévő képpel kezdődik és azután végződik, hogy TATA ellenőrizte a javasolt jelzést. A sikertelen kísérletek is beleszámítanak.
+Az alábbi vizsgálatok során a látásmodellek hét vezérlőre mutatnak. Az időzítés a memóriában lévő képpel kezdődik és azután végződik, hogy Punch ellenőrizte a javasolt jelzést. A sikertelen kísérletek is beleszámítanak.
 
 | Látásmodell | Medián másodpercekben | Márkák a célpontban |
 | --- | ---: | ---: |
@@ -200,7 +200,7 @@ Egy másik tesztben a MiniCPM Live már betöltött állapotban mind a hat alkal
 
 ## Költségek
 
-Az TATA ingyenes. A beépített parancsok és helyi modellek után nincs API-díj. A ChatGPT a Codex-keretet használja. A dollárban megadott becslés óránként 30 hat másodperces hangparancsot, parancsonként egy műveletet és egy követő kérést, valamint három parancsonként új munkamenetet feltételez.
+Az Punch ingyenes. A beépített parancsok és helyi modellek után nincs API-díj. A ChatGPT a Codex-keretet használja. A dollárban megadott becslés óránként 30 hat másodperces hangparancsot, parancsonként egy műveletet és egy követő kérést, valamint három parancsonként új munkamenetet feltételez.
 
 | Kapcsolat | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -216,7 +216,7 @@ A Gemini Live mindkét sora ugyanazzal a 30 paranccsal számol. A költség att�
 ## Hibaelhárítás és adatvédelem
 
 - Ha a sáv nem nyílik, használja a tányér menüjét, hogy ellenőrizze a billentyűzet rövidebb útját. A Hyprland felfoghatja az alapértelmezett kulcsokat. Kövesse az Omarchy útmutatót, és tesztelje a megállítási lejáratot, mielőtt az asztali műveleteket delegálná. [Linux útmutató](../linux.md)
-- Ha a kattintások, az írás vagy a rögzítés nem sikerül, ellenőrizze a macOS-on és a Linux-on szükséges asztali eszközökre vonatkozó engedélyeket. Ellenőrizze egy üres dokumentumot, és ellenőrizze a mutató összehangolását, ha a kijelző skálázását használja. A Linuxon az TATA észlelheti a mutató mozgását egy feladat során, de nem tudja megbízhatóan észlelni, amikor elkezdesz írni.
+- Ha a kattintások, az írás vagy a rögzítés nem sikerül, ellenőrizze a macOS-on és a Linux-on szükséges asztali eszközökre vonatkozó engedélyeket. Ellenőrizze egy üres dokumentumot, és ellenőrizze a mutató összehangolását, ha a kijelző skálázását használja. A Linuxon az Punch észlelheti a mutató mozgását egy feladat során, de nem tudja megbízhatóan észlelni, amikor elkezdesz írni.
 - Ha üres a modelllista, indítsd el a helyi kiszolgálót, és nyomd meg a **Refresh** gombot. Ha **Text only** látszik, ellenőrizd a Whispert és a mikrofonengedélyt. A MiniCPM első betöltéséhez szabadíts fel memóriát a többi nagy modell bezárásával, és várj.
 - A felhőszolgáltatók képernyőfelvételeket, hangot vagy transzkriptákat kaphatnak a kapcsolattól függően. A helyi szolgálatok folyamodási címeket használnak. A számítógépen található egyéb szoftverek egy helyi szervert jelölhetnek ki, és egy megállított MiniCPM folyamat ideiglenes médiafájlokat hagyhat hátra. [Biztonság és magánélet](../../SECURITY.md)
 
@@ -232,7 +232,7 @@ Használd a Node.js 24 és az npm. A Linuxon először telepítsd be az asztali 
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -250,6 +250,6 @@ Ha hibát jelentesz, szerezd be az operációs rendszert, a beadványt, amit meg
 
 ## Licenc
 
-Az MIT-licenc engedi az TATA használatát, módosítását és saját változatok készítését. TATA-fiók és privát háttérszolgáltatás nélkül is működik. A külső eszközöknek, modelleknek és szolgáltatásoknak saját feltételeik vannak. [MIT](../../LICENSE) · [Mutatási hitelek](../../demo/README.md#credits)
+Az MIT-licenc engedi az Punch használatát, módosítását és saját változatok készítését. Punch-fiók és privát háttérszolgáltatás nélkül is működik. A külső eszközöknek, modelleknek és szolgáltatásoknak saját feltételeik vannak. [MIT](../../LICENSE) · [Mutatási hitelek](../../demo/README.md#credits)
 
-Copyright 2026 Saad Kamal and TATA contributors.
+Copyright 2026 Saad Kamal and Punch contributors.
