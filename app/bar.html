@@ -76,6 +76,27 @@
         <div role="status" id="answer" dir="auto"></div>
         <button id="dismiss" title="Dismiss">×</button>
       </section>
+      <section id="inlineChat" hidden>
+        <div id="inlineChatHeader">
+          <span>Punch Chat</span>
+          <button type="button" id="inlineChatClear">Clear</button>
+          <button type="button" id="inlineChatClose" aria-label="Close chat">
+            ✕
+          </button>
+        </div>
+        <div id="inlineChatMessages"></div>
+        <form id="inlineChatForm">
+          <input
+            id="inlineChatInput"
+            type="text"
+            dir="auto"
+            placeholder="Ask anything or give a command..."
+            autocomplete="off"
+            aria-label="Chat message"
+          />
+          <button type="submit" id="inlineChatSend">Send</button>
+        </form>
+      </section>
       <form id="settings" hidden>
         <header>
           <img src="../assets/icon.png" width="36" alt="" />

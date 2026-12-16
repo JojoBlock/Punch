@@ -8,7 +8,9 @@ const { google, router } = require("./gemini-wire");
 const { liveModels, fallbackLiveModels } = require("./providers");
 
 const jpeg = "data:image/jpeg;base64,";
-const frameInterval = 1000;
+// 2.5s between background screen frames: on slow internet, one heavy
+// screenshot every second stalls Gemini Live replies.
+const frameInterval = 2500;
 // Slow internet: skip frames while the socket buffer is busy instead of
 // piling screenshots up until "Gemini Live upload stalled".
 const MAX_BUFFER_BYTES = 64 * 1024;
@@ -339,8 +341,15 @@ class Gemini {
       .replace(/[.!?]+$/, "")
       .trim();
     const step = local(text, this.language);
+    // Local commands (open chrome, chrome kholo, volume up, close tab)
+    // run on the laptop instantly; the cloud model never gets to fake
+    // a result like "Chrome has been opened" without a real launch.
     turn.builtin =
-      step?.action === "scroll" || /^press space$/i.test(text) ? step : null;
+      step &&
+      (["scroll", "open", "offline", "press"].includes(step.action) ||
+        /^press space$/i.test(text))
+        ? step
+        : null;
     turn.target = /^(?:point (?:at|to)|highlight) (?:the )?(.{1,120})$/i.exec(
       text,
     )?.[1];
@@ -414,6 +423,27 @@ class Gemini {
         return;
       }
       if (turn.pending) return;
+      // Model spoke but never called the tool for a local command:
+      // run it for real now and report the verified result instead
+      // of whatever the model claimed.
+      if (turn.builtin && !turn.rounds) {
+        const builtin = turn.builtin;
+        turn.builtin = null;
+        let message;
+        try {
+          message =
+            (await this.act(validate([builtin]), true)) || "Done";
+        } catch (err) {
+          message = err.message;
+        }
+        if (this.turn !== turn) return;
+        turn.controller.abort();
+        this.turn = null;
+        clearTimeout(this.timer);
+        this.done(message);
+        this.renewIfIdle();
+        return;
+      }
       turn.controller.abort();
       this.turn = null;
       clearTimeout(this.timer);

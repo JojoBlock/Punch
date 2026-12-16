@@ -50,7 +50,7 @@ const {
   isActionValidationError,
   FRIENDLY_ACTION_ERROR,
   wakeWord,
-  launchWindowsApp,
+  openWindowsApp,
 } = require("./commands");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
@@ -667,8 +667,8 @@ function voiceLog(role, text) {
   const last = history[history.length - 1];
   if (last?.role === role && last?.content === clean) return;
   memoryStore.saveChatHistory([...history, { role, content: clean }]);
-  if (chatWindow && !chatWindow.isDestroyed())
-    chatWindow.webContents.send("voice-log", role, clean);
+  if (bar && !bar.isDestroyed())
+    bar.webContents.send("voice-log", role, clean);
 }
 function finish(message) {
   if (lastVoicePartial) { voiceLog("user", lastVoicePartial); lastVoicePartial = ""; }
@@ -761,7 +761,7 @@ async function media(kind, arg) {
     }
     if (Math.max(width, height) > 1440)
       img = img.resize(width >= height ? { width: 1440 } : { height: 1440 });
-    return "data:image/jpeg;base64," + img.toJPEG(78).toString("base64");
+    return "data:image/jpeg;base64," + img.toJPEG(45).toString("base64");
   }
   return new Promise((resolve, reject) => {
     const id = ++requestId;
@@ -790,15 +790,14 @@ async function openProgram(name) {
   if (folders.includes(name)) {
     const error = await shell.openPath(app.getPath(name));
     if (error) throw Error("Could not open the " + name + " folder.");
-    return;
+    return "Opened " + name + " folder.";
   }
   if (linux) return driver.launch(name);
   if (process.platform === "win32") {
-    // Finder checks standard install folders (no PATH needed), then
-    // cmd start. Friendly message instead of Unsupported app / ENOENT.
-    if (!(await launchWindowsApp(name)))
-      throw Error("Could not open " + name + ". Is it installed?");
-    return;
+    // Verified launch: ok only when the real app actually spawned.
+    const opened = await openWindowsApp(name);
+    if (!opened.ok) throw Error(opened.error);
+    return opened.msg;
   }
   if (!Object.hasOwn(programs, name))
     throw Error("Could not open " + name + ". Is it installed?");
@@ -1048,7 +1047,7 @@ async function execute(steps, localOnly, resolveStep) {
       continue;
     }
     if (a === "open") {
-      await openProgram(s.text);
+      result = (await openProgram(s.text)) || "Opened " + s.text + ".";
       if (!localOnly) await delay(220);
       await verify();
       if (guard.unverified) break;
@@ -1218,6 +1217,7 @@ function connect() {
     localVoice: mode === "chatgpt" && !!config.localVoice,
     language: languageCode(config.language),
     preferences: [
+      "Never say an app is opened unless the open tool returned ok: true. If it failed, say it failed.",
       languageInstructions(config.language),
       memoryStore?.formatPromptContext({
         config,
@@ -1278,30 +1278,10 @@ function connect() {
   }));
 }
 ipcMain.handle("settings", settings);
+// Chat lives inside the bar itself now — no separate window ever opens.
 function openChat() {
-  if (chatWindow && !chatWindow.isDestroyed()) {
-    chatWindow.show();
-    chatWindow.focus();
-    return;
-  }
-  chatWindow = new BrowserWindow({
-    width: 920,
-    height: 760,
-    minWidth: 420,
-    minHeight: 480,
-    title: "Punch Chat",
-    backgroundColor: "#171717",
-    autoHideMenuBar: true,
-    webPreferences: {
-      preload: path.join(__dirname, "preload.js"),
-      sandbox: true,
-      contextIsolation: true,
-    },
-  });
-  chatWindow.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
-  chatWindow.webContents.on("will-navigate", (e) => e.preventDefault());
-  chatWindow.on("closed", () => { chatWindow = null; });
-  chatWindow.loadFile(path.join(__dirname, "chat.html"));
+  show();
+  ui("openInlineChat");
 }
 ipcMain.on("openChat", () => openChat());
 ipcMain.handle("chat", async (event, history) => {
@@ -1336,13 +1316,20 @@ ipcMain.handle("chat", async (event, history) => {
       return saveTurn(await routineRunner.execute(routine));
     }
     const { local } = require("./commands");
-    // Local/offline commands run even with no API key and no internet.
-    if (
-      local(command, config.language, process.platform, (text) =>
-        habitML?.matchHinglish(text),
-      )
-    ) {
+    // Local/offline commands run even with no API key and no internet,
+    // instantly on the laptop — never through the cloud model.
+    const step = local(command, config.language, process.platform, (text) =>
+      habitML?.matchHinglish(text),
+    );
+    if (step) {
       habitML?.record(habitML.matchHinglish(command) || command);
+      if (["open", "offline"].includes(step.action)) {
+        try {
+          return saveTurn((await act([step], true)) || "Done.");
+        } catch (e) {
+          return saveTurn(e.message);
+        }
+      }
       ipcMain.emit("command", { sender: bar?.webContents }, command);
       return saveTurn(
         "Working on it: " + command + ". Watch the Punch bar for progress.",
@@ -1954,10 +1941,7 @@ else
     });
     bar.once("ready-to-show", () => {
       barReady = true;
-      if (!startedAtLogin) {
-        show();
-        if (config.onboarded) openChat();
-      }
+      if (!startedAtLogin) show();
     });
     bar.on("closed", () => {
       cleanup();

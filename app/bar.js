@@ -43,7 +43,8 @@ function resizeBar() {
     const limit = parseFloat(getComputedStyle(settings).maxHeight);
     height += Math.min(settings.scrollHeight, limit) - settings.offsetHeight;
   }
-  sky.send("resize", height, !settings.hidden);
+  // Inline chat gets the wider panel too, like Settings.
+  sky.send("resize", height, !settings.hidden || !$("inlineChat").hidden);
 }
 const barObserver = new ResizeObserver(resizeBar);
 barObserver.observe(panel);
@@ -204,6 +205,7 @@ document.onkeydown = (e) => {
   if (e.isComposing) return;
   if (e.key === "Escape") {
     if (!$("settings").hidden) $("back").click();
+    else if (!$("inlineChat").hidden) $("inlineChatClose").click();
     else sky.send("hide");
   }
 };
@@ -276,7 +278,8 @@ async function media(kind, arg, fresh = false) {
     c.width,
     c.height,
   );
-  return kind === "crop" ? c.toDataURL() : c.toDataURL("image/jpeg", 0.78);
+  // Low JPEG quality keeps slow Wi-Fi from choking on screen frames.
+  return kind === "crop" ? c.toDataURL() : c.toDataURL("image/jpeg", 0.45);
 }
 if ($("updateReadyBtn"))
   $("updateReadyBtn").onclick = () => sky.invoke("installUpdate");
@@ -331,7 +334,11 @@ sky.on("ui", async (name, data) => {
       displayModel(prefs.provider, data);
       break;
     case "focus":
-      input.focus();
+      if ($("inlineChat").hidden) input.focus();
+      break;
+    case "openInlineChat":
+      if ($("inlineChat").hidden) $("chat").click();
+      else $("inlineChatInput").focus();
       break;
     case "review":
       $("approval").hidden = !data;
@@ -380,4 +387,87 @@ window.addEventListener("online", () => {
 });
 input.focus();
 
-$("chat").onclick = () => sky.send("openChat");
+// Inline chat: the blue Chat button opens chat inside this same bar,
+// like Settings — no separate window.
+const inlineHistory = [];
+let inlineLoaded = false;
+let inlineStreamEl = null;
+function addInlineMsg(role, text) {
+  const box = $("inlineChatMessages");
+  const div = document.createElement("div");
+  div.className = "ic-msg " + (role === "user" ? "ic-user" : "ic-punch");
+  div.dir = "auto";
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+$("chat").onclick = async () => {
+  const panel = $("inlineChat");
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden) {
+    if (!inlineLoaded) {
+      inlineLoaded = true;
+      const saved = await sky.invoke("chatHistory").catch(() => []);
+      for (const m of saved || []) {
+        inlineHistory.push({ role: m.role, content: m.content });
+        addInlineMsg(m.role === "assistant" ? "punch" : "user", m.content);
+      }
+    }
+    $("inlineChatInput").focus();
+  }
+  resizeBar();
+};
+$("inlineChatClose").onclick = () => {
+  $("inlineChat").hidden = true;
+  resizeBar();
+  input.focus();
+};
+$("inlineChatClear").onclick = () => {
+  inlineHistory.length = 0;
+  $("inlineChatMessages").innerHTML = "";
+  sky.invoke("clearChatHistory").catch(() => {});
+};
+sky.on("chat-chunk", (chunk) => {
+  if (inlineStreamEl) {
+    if (inlineStreamEl.textContent === "…") inlineStreamEl.textContent = "";
+    inlineStreamEl.textContent += chunk;
+    $("inlineChatMessages").scrollTop = $("inlineChatMessages").scrollHeight;
+  }
+});
+// Voice turns appear in the same timeline as chat.
+sky.on("voice-log", (role, text) => {
+  if (!text || inlineStreamEl) return;
+  inlineHistory.push({ role, content: text });
+  if (!$("inlineChat").hidden)
+    addInlineMsg(role === "assistant" ? "punch" : "user", text);
+});
+$("inlineChatForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const text = $("inlineChatInput").value.trim();
+  if (!text || inlineStreamEl) return;
+  $("inlineChatInput").value = "";
+  addInlineMsg("user", text);
+  inlineHistory.push({ role: "user", content: text });
+  inlineStreamEl = addInlineMsg("punch", "…");
+  try {
+    const reply = await sky.invoke("chat", inlineHistory.slice(-30));
+    if (inlineStreamEl.textContent === "…" || !inlineStreamEl.textContent)
+      inlineStreamEl.textContent = reply || "";
+    inlineHistory.push({
+      role: "assistant",
+      content: inlineStreamEl.textContent || reply || "",
+    });
+  } catch (err) {
+    inlineStreamEl.textContent =
+      "Error: " +
+      String(err?.message || "Could not reply").replace(
+        /^Error invoking remote method '[^']+': Error: /,
+        "",
+      );
+    inlineHistory.pop();
+  } finally {
+    inlineStreamEl = null;
+    $("inlineChatMessages").scrollTop = $("inlineChatMessages").scrollHeight;
+  }
+};

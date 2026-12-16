@@ -246,9 +246,73 @@ svg {
 #updateReadyBtn:hover { filter: brightness(1.15); }
 #approval,
 #response,
+#inlineChat,
 #settings {
   border-top: 1px solid var(--line);
   margin: 0 14px;
+}
+/* Inline chat inside the bar itself (no separate window). */
+#inlineChat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0 12px;
+  max-height: 360px;
+}
+#inlineChatHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#inlineChatHeader button:first-of-type {
+  margin-left: auto;
+}
+#inlineChatMessages {
+  flex: 1;
+  min-height: 140px;
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.ic-msg {
+  padding: 7px 10px;
+  border-radius: 10px;
+  max-width: 88%;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+.ic-user {
+  align-self: flex-end;
+  background: #245ed5;
+  color: #fff;
+}
+.ic-punch {
+  align-self: flex-start;
+  background: light-dark(#e8eef8, #222b3a);
+  color: var(--ink);
+}
+#inlineChatForm {
+  display: flex;
+  gap: 6px;
+}
+#inlineChatInput {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: light-dark(#fff, #101622);
+  color: var(--ink);
+  font: inherit;
+}
+#inlineChatSend {
+  font-weight: 600;
 }
 #approval {
   padding: 8px 0;

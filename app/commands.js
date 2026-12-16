@@ -322,6 +322,24 @@ async function launchWindowsApp(rawName) {
   );
 }
 
+// Verified Windows launch: ok:true only when the real .exe was found
+// and spawned (or cmd start accepted it). The model must never claim
+// an app opened unless this returned ok:true — Gemini Live used to
+// say "Chrome has been opened" while nothing had launched.
+async function openWindowsApp(rawName) {
+  const name = appName(String(rawName || ""));
+  if (name === "chrome") {
+    const exe = windowsAppPaths().chrome.find((p) => fs.existsSync(p));
+    if (!exe) return { ok: false, error: "Chrome not found on this PC." };
+    return (await spawnDetached(exe))
+      ? { ok: true, msg: "Opened Chrome." }
+      : { ok: false, error: "Chrome could not start." };
+  }
+  return (await launchWindowsApp(name))
+    ? { ok: true, msg: "Opened " + name + "." }
+    : { ok: false, error: "Could not open " + name + ". Is it installed?" };
+}
+
 const actions = [
   "open",
   "offline",
@@ -474,6 +492,7 @@ module.exports = {
   scanWindowsShortcuts,
   findWindowsShortcut,
   launchWindowsApp,
+  openWindowsApp,
   validate,
   sanitizeSteps,
   isActionValidationError,
