@@ -154,6 +154,10 @@ const relaunch =
   !process.argv.some((arg) => arg.startsWith("--ozone-platform="));
 const providerEnv = relaunch ? {} : takeProviderEnvironment(process.env);
 const mac = process.platform === "darwin";
+let quitting = false;
+app.on("before-quit", () => {
+  quitting = true;
+});
 let bar,
   chatWindow,
   overlay,
@@ -530,6 +534,45 @@ function cancel() {
   ui("cancel");
   if (!numbers.active) clearOverlay();
 }
+function updateTrayMenu() {
+  if (!tray) return;
+  tray.setContextMenu(
+    Menu.buildFromTemplate([
+      { label: tr("Show Punch"), click: show },
+      { label: "Punch Chat", click: () => openChat() },
+      {
+        label: voice ? tr("Stop listening") : tr("Start listening"),
+        visible: !waylandOnly,
+        click: () => {
+          if (voice) {
+            config = { ...config, autoListen: false };
+            if (configPath)
+              fs.writeFileSync(configPath, JSON.stringify(config), {
+                mode: 0o600,
+              });
+            stop();
+          } else {
+            show();
+            ui("startVoice");
+          }
+        },
+      },
+      {
+        label: tr("Check for Updates…"),
+        visible: !waylandOnly,
+        click: () => updates.check(),
+      },
+      { type: "separator" },
+      {
+        label: tr("Quit Punch"),
+        click: () => {
+          quitting = true;
+          app.quit();
+        },
+      },
+    ]),
+  );
+}
 function stop(message = "") {
   numbers.clear();
   shortcuts.reset();
@@ -543,6 +586,7 @@ function stop(message = "") {
   voice = busy = false;
   visibility?.restore();
   tray?.setToolTip("Punch");
+  updateTrayMenu();
   globalShortcut.unregister("Escape");
   ui("reset");
   status(message);
@@ -1103,6 +1147,12 @@ setupHandler("resetAllowedActions", () => {
   config = next;
   return settings();
 });
+setupHandler("setAutoListen", (_, enabled) => {
+  const next = { ...config, autoListen: !!enabled };
+  fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
+  config = next;
+  return !!config.autoListen;
+});
 setupHandler("save", (_, prefs) => {
   const next = saveConfig(config, prefs, safeStorage, providerEnv);
   if (prefs.provider === "openrouter") {
@@ -1129,11 +1179,14 @@ ipcMain.on("resize", (event, height, settings) => {
 });
 ipcMain.on("stop", () => stop());
 ipcMain.on("quit", (event) => {
-  if (event.sender === bar?.webContents) app.quit();
+  if (event.sender === bar?.webContents) {
+    quitting = true;
+    app.quit();
+  }
 });
 ipcMain.on("hide", () => {
-  stop();
-  if (!bar.isDestroyed()) bar.hide();
+  if (!voice) stop();
+  if (bar && !bar.isDestroyed()) bar.hide();
 });
 ipcMain.on("audio", (_, bytes) => {
   if (voice && !reviewing()) live?.audio(bytes);
@@ -1193,6 +1246,12 @@ ipcMain.handle("voice", async (_, automatic = false) => {
   }
   if (requested !== epoch) return;
   voice = true;
+  if (!automatic && !config.autoListen) {
+    config = { ...config, autoListen: true };
+    if (configPath)
+      fs.writeFileSync(configPath, JSON.stringify(config), { mode: 0o600 });
+  }
+  updateTrayMenu();
   ui("busy", false);
   tray.setToolTip(listeningTip());
   watchEscape();
@@ -1524,7 +1583,7 @@ else
       });
     const toggle = () => {
       if (bar.isFocused()) {
-        stop();
+        if (!voice) stop();
         bar.hide();
       } else show();
     };
@@ -1544,20 +1603,7 @@ else
         .resize({ width: 18, height: 18 }),
     );
     tray.setToolTip("Punch");
-    tray.setContextMenu(
-      Menu.buildFromTemplate([
-        { label: tr("Show Punch"), click: show },
-        { label: "Punch Chat", click: () => openChat() },
-        { label: tr("Stop"), click: () => stop() },
-        {
-          label: tr("Check for Updates…"),
-          visible: !waylandOnly,
-          click: () => updates.check(),
-        },
-        { type: "separator" },
-        { label: tr("Quit Punch"), click: () => app.quit() },
-      ]),
-    );
+    updateTrayMenu();
     tray.on("click", show);
     // Ctrl+Shift+C opens Punch Chat from anywhere (best effort).
     if (!driver.gnome && !waylandOnly)
@@ -1588,9 +1634,18 @@ else
     screen.on("display-removed", displayChanged);
     if (waylandOnly) screen.on("display-added", displayChanged);
     // A login launch waits in the tray; the shortcut and tray menu still work.
+    bar.on("close", (e) => {
+      if (!quitting) {
+        e.preventDefault();
+        bar.hide();
+      }
+    });
     bar.once("ready-to-show", () => {
       barReady = true;
-      if (!startedAtLogin) show();
+      if (!startedAtLogin) {
+        show();
+        if (config.onboarded) openChat();
+      }
     });
     bar.on("closed", () => {
       cleanup();

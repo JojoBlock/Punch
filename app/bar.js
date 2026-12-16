@@ -174,7 +174,10 @@ $("command").onsubmit = async (e) => {
     input.value = "";
     refresh();
   } else if (prefs?.wayland) return;
-  else if (voice) sky.send("stop");
+  else if (voice) {
+    sky.invoke("setAutoListen", false).catch(() => {});
+    sky.send("stop");
+  }
   else await beginVoice();
 };
 async function beginVoice(automatic = false) {
@@ -193,7 +196,10 @@ async function beginVoice(automatic = false) {
     setTimeout(() => fail(e), 60);
   }
 }
-$("stop").onclick = () => sky.send("stop");
+$("stop").onclick = () => {
+  sky.invoke("setAutoListen", false).catch(() => {});
+  sky.send("stop");
+};
 document.onkeydown = (e) => {
   if (e.isComposing) return;
   if (e.key === "Escape") {
@@ -279,6 +285,9 @@ sky.on("ui", async (name, data) => {
     return;
   }
   switch (name) {
+    case "startVoice":
+      if (!voice) beginVoice();
+      break;
     case "setup":
       input.value = data;
       refresh();
