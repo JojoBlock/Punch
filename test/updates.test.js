@@ -89,7 +89,7 @@ function fixture(answers, overrides = {}) {
     request: async (url) => {
       assert.match(
         url,
-        /^https:\/\/api.github.com\/repos\/saadkamal\/punch\/releases\?/,
+        /^https:\/\/api.github.com\/repos\/JojoBlock\/Punch\/releases\?/,
       );
       return Response.json([mac]);
     },
@@ -171,7 +171,7 @@ test("a source build only opens the official release page", async () => {
   );
   assert.deepEqual(events, ["View release"]);
 });
-test("daily checks notify once and never trigger a download or modal", async () => {
+test("background checks download silently once and never show a modal", async () => {
   let shown = 0;
   class Notification {
     static isSupported() {
@@ -190,8 +190,8 @@ test("daily checks notify once and never trigger a download or modal", async () 
   } finally {
     client.schedule(false);
   }
-  assert.equal(shown, 1);
-  assert.deepEqual(events, []);
+  assert.equal(shown, 0);
+  assert.equal(events.filter((e) => e === "download").length, 1);
 });
 
 test("findUpdate skips malformed releases without aborting the check", () => {
@@ -285,4 +285,30 @@ test("an updater error while the restart prompt is open invalidates its confirma
   assert.ok(events.includes("View releases"));
   assert.ok(!events.includes("stop"));
   assert.ok(!events.includes("install"));
+});
+
+test("failed background check retries in minutes, not at the 6-hour check", async () => {
+  const { client } = fixture([], {
+    request: async () => { throw Error("slow network"); },
+  });
+  client.schedule(true);
+  try {
+    await client.check(false);
+    assert.ok(client.retryTimer, "retry scheduled after background failure");
+  } finally {
+    client.schedule(false);
+  }
+  assert.equal(client.enabled, false);
+});
+test("background check downloads silently and calls onReady", async () => {
+  let ready = null;
+  const { client, events } = fixture([], { onReady: (v) => { ready = v; } });
+  client.schedule(true);
+  try {
+    await client.check(false);
+  } finally {
+    client.schedule(false);
+  }
+  assert.equal(ready, "0.10.1");
+  assert.ok(events.includes("download"));
 });

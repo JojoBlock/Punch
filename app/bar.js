@@ -278,16 +278,39 @@ async function media(kind, arg, fresh = false) {
   );
   return kind === "crop" ? c.toDataURL() : c.toDataURL("image/jpeg", 0.78);
 }
+if ($("updateReadyBtn"))
+  $("updateReadyBtn").onclick = () => sky.invoke("installUpdate");
+sky
+  .invoke("updateState")
+  .then((version) => {
+    const btn = $("updateReadyBtn");
+    if (btn && version) {
+      btn.dataset.ready = version;
+      btn.disabled = false;
+      btn.textContent = tr("v{version} ready · Restart", { version });
+      btn.hidden = false;
+    }
+  })
+  .catch(() => {});
 sky.on("ui", async (name, data) => {
   if (name === "updateProgress") {
     $("checkUpdates").disabled = !!data;
     $("updateStatus").textContent = data || tr("Updates from GitHub");
+    const btn = $("updateReadyBtn");
+    if (btn && !btn.dataset.ready) {
+      // Show download progress in the bar itself, not only in Settings.
+      btn.hidden = !data;
+      btn.disabled = true;
+      if (data) btn.textContent = data;
+    }
     return;
   }
   switch (name) {
     case "updateReady": {
       const btn = $("updateReadyBtn");
       if (btn && data) {
+        btn.dataset.ready = data;
+        btn.disabled = false;
         btn.textContent = tr("v{version} ready · Restart", { version: data });
         btn.hidden = false;
       }
@@ -308,9 +331,7 @@ sky.on("ui", async (name, data) => {
       displayModel(prefs.provider, data);
       break;
     case "focus":
-      if ($("updateReadyBtn"))
-  $("updateReadyBtn").onclick = () => sky.invoke("installUpdate");
-input.focus();
+      input.focus();
       break;
     case "review":
       $("approval").hidden = !data;

@@ -340,6 +340,8 @@ const updates = new Updates({
   progress: (text) => {
     tray?.setToolTip(text || (voice ? listeningTip() : "Punch"));
     ui("updateProgress", text);
+    if (chatWindow && !chatWindow.isDestroyed())
+      chatWindow.webContents.send("ui", "updateProgress", text);
   },
   onReady: (version) => {
     ui("updateReady", version);
@@ -350,6 +352,7 @@ const updates = new Updates({
 });
 setupHandler("checkUpdates", () => updates.check());
 setupHandler("installUpdate", () => updates.installReady());
+setupHandler("updateState", () => updates.ready?.version || null);
 // Like update checks, pointer tolerance is available without a provider.
 setupHandler("pointerMode", (_, mode) => {
   if (mode !== pointerMode(mode)) throw Error("Unknown pointer tolerance.");

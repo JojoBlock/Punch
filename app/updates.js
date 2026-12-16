@@ -4,6 +4,7 @@ const github = "https://github.com/" + repository + "/releases";
 const catalog =
   "https://api.github.com/repos/" + repository + "/releases?per_page=30";
 const day = 6 * 60 * 60 * 1000; // check every 6 hours
+const retryDelay = 5 * 60 * 1000; // failed background check retries in 5 min, not 6 hours
 const versionPattern = /^(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})$/;
 function newer(a, b) {
   const before = b.split(".").map(Number);
@@ -98,6 +99,8 @@ class Updates {
     arch = process.arch,
     progress = () => {},
     onReady = () => {},
+    launchMs = 5000,
+    retryMs = retryDelay,
     engine = () => require("electron-updater").autoUpdater,
   }) {
     Object.assign(this, {
@@ -114,18 +117,27 @@ class Updates {
       engine,
       progress,
       onReady,
+      launchMs,
+      retryMs,
     });
     this.current = app.getVersion();
   }
   schedule(enabled) {
     clearTimeout(this.launchTimer);
+    clearTimeout(this.retryTimer);
     clearInterval(this.timer);
     this.enabled = !!enabled && this.app.isPackaged;
     if (!this.enabled) return;
-    this.launchTimer = setTimeout(() => this.check(false), 30000);
+    this.launchTimer = setTimeout(() => this.check(false), this.launchMs);
     this.timer = setInterval(() => this.check(false), day);
     this.launchTimer.unref();
     this.timer.unref();
+  }
+  scheduleRetry() {
+    if (!this.enabled || this.ready) return;
+    clearTimeout(this.retryTimer);
+    this.retryTimer = setTimeout(() => this.check(false), this.retryMs);
+    this.retryTimer.unref?.();
   }
   async latest() {
     const response = await this.request(catalog, {
@@ -134,7 +146,7 @@ class Updates {
         "User-Agent": "Punch-update-check",
       },
       redirect: "error",
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(30000), // slow connections need longer
     });
     if (!response.ok) throw Error("Cannot reach GitHub Releases.");
     return findUpdate(
@@ -206,7 +218,9 @@ class Updates {
           this.ready = update;
           this.onReady?.(update.version);
         } catch {
-          // Silent retry on next scheduled check (slow/unstable internet).
+          // Slow/unstable internet: retry soon, not at the 6-hour check.
+          this.progress("");
+          this.scheduleRetry();
         }
         return;
       }
@@ -261,6 +275,7 @@ class Updates {
       }
     } catch {
       if (manual) await this.failure();
+      else this.scheduleRetry();
     } finally {
       this.checking = false;
       if (manual) this.progress("");

@@ -49,13 +49,32 @@ sky.on("chat-chunk", (text) => {
   scroll();
 });
 sky.on("ui", (name, version) => {
-  if (name !== "updateReady" || !version) return;
   const btn = $("updateReadyBtn");
-  if (btn) {
-    btn.textContent = "v" + version + " ready · Restart";
-    btn.hidden = false;
+  if (!btn) return;
+  if (name === "updateProgress" && !btn.dataset.ready) {
+    btn.hidden = !version;
+    btn.disabled = true;
+    if (version) btn.textContent = version;
+    return;
   }
+  if (name !== "updateReady" || !version) return;
+  btn.dataset.ready = version;
+  btn.disabled = false;
+  btn.textContent = "v" + version + " ready · Restart";
+  btn.hidden = false;
 });
+sky
+  .invoke("updateState")
+  .then((version) => {
+    const btn = $("updateReadyBtn");
+    if (btn && version) {
+      btn.dataset.ready = version;
+      btn.disabled = false;
+      btn.textContent = "v" + version + " ready · Restart";
+      btn.hidden = false;
+    }
+  })
+  .catch(() => {});
 if ($("updateReadyBtn"))
   $("updateReadyBtn").onclick = () => sky.invoke("installUpdate");
 sky.on("chat-model", (label) => {
