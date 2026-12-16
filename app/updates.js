@@ -139,7 +139,30 @@ class Updates {
     this.retryTimer = setTimeout(() => this.check(false), this.retryMs);
     this.retryTimer.unref?.();
   }
+  // Direct latest.yml check: one small file, no GitHub API rate limit.
+  async latestYml() {
+    const file = { win32: "latest.yml", darwin: "latest-mac.yml",
+      linux: this.arch === "x64" ? "latest-linux.yml" : "latest-linux-" + this.arch + ".yml" }[this.platform];
+    if (!file) return undefined;
+    const r = await this.request(github + "/latest/download/" + file, {
+      headers: { "User-Agent": "Punch-update-check" },
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!r.ok) throw Error("Cannot reach GitHub Releases.");
+    const text = await r.text();
+    const version = /^version:\s*(\S+)\s*$/m.exec(text)?.[1];
+    const pathName = /^path:\s*(\S+)\s*$/m.exec(text)?.[1];
+    if (!versionPattern.test(version || "") || !newer(version, this.current))
+      return undefined;
+    const expected = "Punch-" + version + "-" +
+      { win32: "win-" + this.arch + "-Setup.exe", darwin: "mac-" + this.arch + ".zip",
+        linux: "linux-" + this.arch + ".AppImage" }[this.platform];
+    if (pathName !== expected) return undefined;
+    return { version, file: expected, automatic: true };
+  }
   async latest() {
+    try { const direct = await this.latestYml(); if (direct) return direct; }
+    catch { /* fall back to catalog below */ }
     const response = await this.request(catalog, {
       headers: {
         Accept: "application/vnd.github+json",
@@ -304,7 +327,7 @@ class Updates {
       engine.autoInstallOnAppQuit = false;
       engine.allowDowngrade = false;
       engine.allowPrerelease = false;
-      engine.disableDifferentialDownload = true;
+      engine.disableDifferentialDownload = false; // differential: small updates on slow net
       engine.on("download-progress", (info) => {
         const percent = info?.percent;
         if (typeof percent !== "number" || !Number.isFinite(percent)) return;

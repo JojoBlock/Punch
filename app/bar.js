@@ -368,6 +368,16 @@ sky.on("ui", async (name, data) => {
       }
   }
 });
+// Online/offline auto-resume: net drops -> tell user, offline commands
+// still work; net returns -> resume listening if autoListen was on.
+window.addEventListener("offline", () => {
+  status(tr("Offline. Local commands still work."));
+});
+window.addEventListener("online", () => {
+  status(tr("Back online."));
+  if (prefs?.autoListen && prefs?.onboarded && !voice && !busy)
+    beginVoice(true).catch(() => {});
+});
 input.focus();
 
 $("chat").onclick = () => sky.send("openChat");

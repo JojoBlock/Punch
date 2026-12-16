@@ -77,6 +77,11 @@ sky
   .catch(() => {});
 if ($("updateReadyBtn"))
   $("updateReadyBtn").onclick = () => sky.invoke("installUpdate");
+sky.on("voice-log", (role, text) => {
+  if (!text) return;
+  history.push({ role: role === "assistant" ? "assistant" : "user", content: text });
+  add(role === "assistant" ? "punch" : "user", text);
+});
 sky.on("chat-model", (label) => {
   $("model").textContent = label || "Chat";
 });

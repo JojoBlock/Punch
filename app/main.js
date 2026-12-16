@@ -649,7 +649,22 @@ function listeningTip() {
     ? tr("Punch · Sharing screen and microphone")
     : tr("Punch · Listening");
 }
+// Voice turns sync into chat history + open chat window, so voice and
+// chat share one conversation.
+let lastVoicePartial = "";
+function voiceLog(role, text) {
+  const clean = String(text || "").trim().slice(0, 8000);
+  if (!clean || !memoryStore) return;
+  const history = memoryStore.getChatHistory();
+  const last = history[history.length - 1];
+  if (last?.role === role && last?.content === clean) return;
+  memoryStore.saveChatHistory([...history, { role, content: clean }]);
+  if (chatWindow && !chatWindow.isDestroyed())
+    chatWindow.webContents.send("voice-log", role, clean);
+}
 function finish(message) {
+  if (lastVoicePartial) { voiceLog("user", lastVoicePartial); lastVoicePartial = ""; }
+  if (message) voiceLog("assistant", message);
   if (guard.unverified)
     message = tr("No visible change. Check the result before continuing.");
   guard.reset(numbers.active);
@@ -1211,7 +1226,7 @@ function connect() {
     observe: (frame, share = true) =>
       guard.observe(frame, share && config.shareControls === true),
     point: (text) => guard.point(text, config.language),
-    partial: (text) => ui("partial", text),
+    partial: (text) => { if (text?.trim()) lastVoicePartial = text.trim(); ui("partial", text); },
     numbers: (text) => {
       const command = numberCommand(text, numbers.active);
       if (command !== undefined) return navigate(command);

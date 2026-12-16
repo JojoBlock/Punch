@@ -216,6 +216,48 @@ function windowsAppPaths(env = process.env) {
     ],
   };
 }
+// Scan Start Menu + Desktop .lnk shortcuts so ANY installed Windows app
+// can be opened by name, even without PATH or a known install folder.
+let shortcutCache = { at: 0, list: [] };
+function shortcutDirs(env = process.env) {
+  const dirs = [];
+  if (env.APPDATA) dirs.push(path.join(env.APPDATA, "Microsoft","Windows","Start Menu","Programs"));
+  if (env.ProgramData) dirs.push(path.join(env.ProgramData, "Microsoft","Windows","Start Menu","Programs"));
+  if (env.USERPROFILE) dirs.push(path.join(env.USERPROFILE, "Desktop"));
+  if (env.PUBLIC) dirs.push(path.join(env.PUBLIC, "Desktop"));
+  return dirs;
+}
+function scanWindowsShortcuts(env = process.env, now = Date.now()) {
+  if (now - shortcutCache.at < 5 * 60 * 1000 && shortcutCache.list.length)
+    return shortcutCache.list;
+  const list = [];
+  const walk = (dir, depth) => {
+    if (depth > 4 || list.length > 2000) return;
+    let entries;
+    try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const e of entries) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) walk(full, depth + 1);
+      else if (/\.lnk$/i.test(e.name))
+        list.push({ name: e.name.replace(/\.lnk$/i, ""), file: full });
+    }
+  };
+  for (const d of shortcutDirs(env)) walk(d, 0);
+  shortcutCache = { at: now, list };
+  return list;
+}
+const normName = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+function findWindowsShortcut(rawName, env = process.env) {
+  const want = normName(rawName);
+  if (!want) return null;
+  const list = scanWindowsShortcuts(env);
+  return (
+    list.find((s) => normName(s.name) === want) ||
+    list.find((s) => normName(s.name).startsWith(want)) ||
+    list.find((s) => normName(s.name).includes(want)) ||
+    null
+  );
+}
 function spawnDetached(file) {
   return new Promise((resolve) => {
     try {
@@ -240,6 +282,11 @@ async function launchWindowsApp(rawName) {
     const hit = known[name].find((p) => fs.existsSync(p));
     if (hit) return spawnDetached(hit);
   }
+  const shortcutHit = findWindowsShortcut(name);
+  if (shortcutHit)
+    return new Promise((resolve) =>
+      execFile("cmd.exe", ["/c", "start", "", shortcutHit.file],
+        { windowsHide: true }, (err) => resolve(!err)));
   const target = Object.hasOwn(programs, name) ? programs[name][1] : name;
   if (!safeAppName(name) && target === name) return false;
   if (/\.exe$/i.test(target) && !target.includes("\\"))
@@ -392,6 +439,8 @@ module.exports = {
   folders,
   safeAppName,
   windowsAppPaths,
+  scanWindowsShortcuts,
+  findWindowsShortcut,
   launchWindowsApp,
   validate,
   tool,
