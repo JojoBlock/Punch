@@ -231,6 +231,16 @@ function capture() {
   return opening;
 }
 const frameCanvas = document.createElement("canvas");
+// Frame deduplication: on slow internet, never re-upload a screen
+// frame that has not changed. A tiny signature (length + start /
+// middle / end samples) is compared with the previous background
+// frame; an unchanged screen returns "" and the upload is skipped.
+let lastFrameSig = "";
+function frameSignature(base64) {
+  if (!base64) return "";
+  const mid = Math.floor(base64.length / 2);
+  return `${base64.length}:${base64.slice(0, 64)}:${base64.slice(mid, mid + 64)}:${base64.slice(-64)}`;
+}
 async function media(kind, arg, fresh = false) {
   if (fresh) {
     // Bind every GNOME recording to a new verified source. Leave the voice
@@ -279,7 +289,18 @@ async function media(kind, arg, fresh = false) {
     c.height,
   );
   // Low JPEG quality keeps slow Wi-Fi from choking on screen frames.
-  return kind === "crop" ? c.toDataURL() : c.toDataURL("image/jpeg", 0.45);
+  if (kind === "crop") return c.toDataURL();
+  const frame = c.toDataURL("image/jpeg", 0.45);
+  // Only background (continuous) frames dedupe; a frame asked for
+  // directly (tool result, review) always goes through.
+  if (arg === "background") {
+    const sig = frameSignature(frame);
+    if (sig === lastFrameSig) return "";
+    lastFrameSig = sig;
+  } else {
+    lastFrameSig = frameSignature(frame);
+  }
+  return frame;
 }
 if ($("updateReadyBtn"))
   $("updateReadyBtn").onclick = () => sky.invoke("installUpdate");

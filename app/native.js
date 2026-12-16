@@ -113,6 +113,7 @@ function windows() {
   );
   const send = lib.func("uint32_t SendInput(uint32_t, const void *, int)");
   const active = lib.func("void *GetForegroundWindow()");
+  const windowText = lib.func("int GetWindowTextW(void *, void *, int)");
   const focus = lib.func("int SetForegroundWindow(void *)");
   const held = lib.func("int16_t GetAsyncKeyState(int)");
   // Page Up through the arrows and Delete share scan codes with the keypad.
@@ -130,6 +131,17 @@ function windows() {
   }
   return {
     active,
+    // Foreground window title, for app playbooks and the browser
+    // focus lock. "" when there is no foreground window.
+    activeTitle() {
+      const hwnd = active();
+      if (!hwnd) return "";
+      const buffer = Buffer.alloc(1024);
+      const length = windowText(hwnd, buffer, 512);
+      return length > 0
+        ? buffer.toString("utf16le", 0, length * 2)
+        : "";
+    },
     focus,
     typing: () => windowsTyping(held),
     enterHeld: () => held(13) < 0,

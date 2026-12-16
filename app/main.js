@@ -104,6 +104,28 @@ const {
   createRoutineRunner,
   matchRoutineCommand,
 } = require("./routines");
+const { playbookForWindow } = require("./playbooks");
+const { quickWebLookup, webLookupQuery } = require("./web-knowledge");
+// Punch knows its own name and talks like a friend, not a robot
+// repeating "ready for your next command". It also targets exact
+// labeled controls instead of blind-clicking small UI items.
+const PUNCH_IDENTITY =
+  "Your name is Punch. Be warm, natural, and conversational like a " +
+  "friend—do not keep saying 'ready for your next command'. Before " +
+  "clicking small UI items (Gmail rows, back vs reload, browser " +
+  "tabs), check the active window name and target the exact labeled " +
+  "control or shortcut instead of guessing blind coordinates. If a " +
+  "target is not clearly visible on screen, say so calmly instead of " +
+  "clicking blindly.";
+// Title of the window in front right now ("" when unknown), used to
+// pick that app's playbook and for the browser focus lock.
+function activeWindowTitle() {
+  try {
+    return driver.activeTitle?.() || "";
+  } catch {
+    return "";
+  }
+}
 let locale = "en";
 const tr = (text, values) => translate(locale, text, values);
 let visibility;
@@ -941,6 +963,21 @@ function markSyntheticMouse() {
   ignorePointerUntil = Date.now() + 500;
 }
 let executing;
+// Focus lock: remember which browser the user asked for, so a click
+// never lands in Edge when Chrome/Brave was requested. No beep spam
+// on a wrong target — one clean text status, voice stays alive.
+let requestedBrowser = "";
+function focusLockCheck(step) {
+  if (!requestedBrowser) return;
+  if (!/click|type|press|scroll/.test(step.action)) return;
+  const title = activeWindowTitle().toLowerCase();
+  if (title.includes("microsoft edge") || title.includes("msedge")) {
+    status(tr("Target screen par nahi mila, dobara try karein."));
+    throw Error(
+      "Paused · Target screen par nahi mila, dobara try karein.",
+    );
+  }
+}
 async function act(steps, localOnly = false) {
   const clean = sanitizeSteps(steps);
   if (!clean.length) return FRIENDLY_ACTION_ERROR;
@@ -1062,7 +1099,12 @@ async function execute(steps, localOnly, resolveStep) {
         : "Saved " + path.basename(file);
       continue;
     }
+    focusLockCheck(s);
     if (a === "open") {
+      const wanted = String(s.text || "").toLowerCase();
+      if (wanted.includes("chrome")) requestedBrowser = "chrome";
+      else if (wanted.includes("brave")) requestedBrowser = "brave";
+      else if (wanted.includes("edge")) requestedBrowser = "";
       result = (await openProgram(s.text)) || "Opened " + s.text + ".";
       if (!localOnly) await delay(220);
       await verify();
@@ -1246,6 +1288,10 @@ function connect() {
     localVoice: mode === "chatgpt" && !!config.localVoice,
     language: languageCode(config.language),
     preferences: [
+      PUNCH_IDENTITY,
+      // Only the front app's playbook goes in, keeping the prompt
+      // short and fast; refreshed each time a session connects.
+      playbookForWindow(activeWindowTitle()),
       "Never say an app is opened unless the open tool returned ok: true. If it failed, say it failed.",
       languageInstructions(config.language),
       memoryStore?.formatPromptContext({
@@ -1299,7 +1345,8 @@ function connect() {
       if (token !== epoch || reviewing()) return "";
       const count = reviewCount();
       const frame =
-        (background !== true && guard.takeFrame()) || (await media("frame"));
+        (background !== true && guard.takeFrame()) ||
+        (await media("frame", background === true ? "background" : undefined));
       return token === epoch && count === reviewCount() && !reviewing()
         ? frame
         : "";
@@ -1391,12 +1438,27 @@ ipcMain.handle("chat", async (event, history) => {
     config.customBaseUrl || "",
   );
   event.sender.send("chat-model", info?.label || "Chat");
-  const extraSystem = memoryStore?.formatPromptContext({
-    config,
-    provider: provider(),
-    model: info?.model,
-    includeRecentChat: false,
-  });
+  // Fresh topic/software questions get a free live web summary in
+  // context, no extra API key. Ordinary chat makes no lookup call.
+  const lookupQuery =
+    last?.role === "user" ? webLookupQuery(last.content) : "";
+  const webSummary = lookupQuery
+    ? await quickWebLookup(lookupQuery)
+    : "";
+  const extraSystem = [
+    memoryStore?.formatPromptContext({
+      config,
+      provider: provider(),
+      model: info?.model,
+      includeRecentChat: false,
+    }),
+    playbookForWindow(activeWindowTitle()),
+    webSummary
+      ? `Live web summary for "${lookupQuery}": ${webSummary}`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
   const reply = await chatBackend.chat(
     clean,
     info,
