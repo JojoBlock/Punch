@@ -107,6 +107,8 @@ const {
 const { playbookForWindow } = require("./playbooks");
 const { quickWebLookup, webLookupQuery } = require("./web-knowledge");
 const { loadRelevantKnowledge } = require("./knowledge-loader");
+const { runPublicTool } = require("./public-tools");
+const { syncPublicApis, searchPublicApis } = require("./public-apis-catalog");
 const {
   getActiveUiMap,
   createSkillLearner,
@@ -1506,6 +1508,36 @@ ipcMain.handle("chat", async (event, history) => {
     if (routine && routineRunner) {
       habitML?.record(command);
       return saveTurn(await routineRunner.execute(routine));
+    }
+    // Zero-key public APIs answer before cloud AI: currency, weather,
+    // dictionary, pincode, wiki, plus the cached public-apis catalog
+    // ("sync apis" once, then "free weather api" offline anytime).
+    if (/^(?:sync apis|apis update karo)[!. ]*$/i.test(command)) {
+      let msg;
+      try {
+        const count = await syncPublicApis(app.getPath("userData"));
+        msg = `Synced ${count} public APIs into local cache. Ab "free weather api" jaisa kuch poochho.`;
+      } catch {
+        msg = "APIs sync nahi ho paya. Internet check karke dobara bolo: sync apis";
+      }
+      event.sender.send("chat-chunk", msg);
+      return saveTurn(msg);
+    }
+    const apiMatch = command.match(/^free\s+(.+?)\s+api[?.!]*$/i);
+    if (apiMatch) {
+      const hits = searchPublicApis(app.getPath("userData"), apiMatch[1]);
+      const msg = hits.length
+        ? hits
+            .map((h) => `- ${h.name} (${h.category}): ${h.desc} — ${h.url}`)
+            .join("\n")
+        : "No cached match. Pehle 'sync apis' bolo, ya doosra keyword try karo.";
+      event.sender.send("chat-chunk", msg);
+      return saveTurn(msg);
+    }
+    const publicReply = await runPublicTool(command);
+    if (publicReply) {
+      event.sender.send("chat-chunk", publicReply);
+      return saveTurn(publicReply);
     }
     const { local } = require("./commands");
     // Local/offline commands run even with no API key and no internet,
