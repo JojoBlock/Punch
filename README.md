@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" width="600" alt="Punch — Your desktop, by voice or text.">
+  <img src="assets/icon.png" width="220" alt="Punch baby monkey logo">
 </p>
 
 # Punch
@@ -15,8 +15,6 @@ Just type or say your command. You do **not** need to say Punch first:
 - Say: **"Open Chrome"**
 
 Saying "Punch" first still works too; it is simply stripped. This applies to typed commands, local voice, live streaming voice and chat desktop actions.
-
-> Note: the GitHub repository is still named `TATA` (github.com/JojoBlock/TATA); the app itself is Punch.
 
 ## Punch Chat
 
