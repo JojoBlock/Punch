@@ -1,20 +1,20 @@
 [← Kalbos](README.md) · lietuvių · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Geriausia atvirojo kodo alternatyva „OpenAI Skydive“
+# Punch — Geriausia atvirojo kodo alternatyva „OpenAI Skydive“
 
-**„TATA“ – nemokamas DI pagalbininkas, skirtas „macOS“, „Windows“ ir „Linux“.** Balsu arba raštu paprašykite atidaryti programas, spustelėti mygtukus ar įvesti tekstą skirtinguose languose. Naudokite „[ChatGPT](#connections)“ per „Codex“ arba rinkitės „[Gemini Live](#connections)“. Be interneto galite dirbti su „[Ollama](#local)“ ir „[Whisper](#local)“.
+**„Punch“ – nemokamas DI pagalbininkas, skirtas „macOS“, „Windows“ ir „Linux“.** Balsu arba raštu paprašykite atidaryti programas, spustelėti mygtukus ar įvesti tekstą skirtinguose languose. Naudokite „[ChatGPT](#connections)“ per „Codex“ arba rinkitės „[Gemini Live](#connections)“. Be interneto galite dirbti su „[Ollama](#local)“ ir „[Whisper](#local)“.
 
-**[Atsisiuntimas ir diegimas](#download)** · [Demonstracija · 33 s](https://jojoblock.github.io/TATA/#demo) · [Pirmasis paleidimas](#quick-start) · [„TATA“ ir „OpenAI Skydive“ palyginimas](#compare)
+**[Atsisiuntimas ir diegimas](#download)** · [Demonstracija · 33 s](https://jojoblock.github.io/TATA/#demo) · [Pirmasis paleidimas](#quick-start) · [„Punch“ ir „OpenAI Skydive“ palyginimas](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Demonstracija · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Demonstracija · 33 s"></a>
 </p>
 
-**„Ar gali parodyti atsiliepimus?”** „TATA“ pastebi, kad vienintelis atsiliepimas rožinio fotoaparato puslapyje yra apie baltą modelį.
+**„Ar gali parodyti atsiliepimus?”** „Punch“ pastebi, kad vienintelis atsiliepimas rožinio fotoaparato puslapyje yra apie baltą modelį.
 
 [Ryšio pasirinkimas](#connections) · [Vietiniai modeliai](#local) · [Delsa ir architektūra](#latency) · [Išlaidos](#costs) · [Kompiliavimas iš pirminio kodo](#build-from-source)
 
@@ -22,13 +22,13 @@
 
 ## Atsisiuntimas ir diegimas
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Kompiliavimas iš pirminio kodo](#build-from-source)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Kompiliavimas iš pirminio kodo](#build-from-source)
 
 | Platforma | Atsisiųsti | Įstatymas |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | „Mac“ kompiuteryje atverkite DMG failą ir nuvilkite „TATA“ į aplanką **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | „Windows“ sistemoje paleiskite `Setup.exe`. Jei norite naudoti nešiojamą ZIP adresą, ištraukite visą laptą ir paleiskite `TATA.exe`. |
-| Linux · x64 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x TATA-0.7.0-linux-x64.AppImage` → `./TATA-0.7.0-linux-x64.AppImage`. **tar.gz** — „Linux“ sistemoje įdiekite reikiamus įrankius, išpakuokite archyvą ir paleiskite `./tata`. [Linux vadovas](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | „Mac“ kompiuteryje atverkite DMG failą ir nuvilkite „Punch“ į aplanką **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | „Windows“ sistemoje paleiskite `Setup.exe`. Jei norite naudoti nešiojamą ZIP adresą, ištraukite visą laptą ir paleiskite `Punch.exe`. |
+| Linux · x64 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Punch-0.7.0-linux-x64.AppImage` → `./Punch-0.7.0-linux-x64.AppImage`. **tar.gz** — „Linux“ sistemoje įdiekite reikiamus įrankius, išpakuokite archyvą ir paleiskite `./punch`. [Linux vadovas](../linux.md) |
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
@@ -40,9 +40,9 @@ Naujinių ieškokite per **Settings → Preferences → Check for Updates** arba
 
 ## Demonstracija
 
-[!["TATA" prekyba balsais "Linux"](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
+[!["Punch" prekyba balsais "Linux"](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
-Demonstracijoje „TATA“ randa rožinį „Instax Mini 13“ parduotuvėje „JB Hi-Fi“, atveria apžvalgą ir paprašytas įdeda fotoaparatą į krepšelį. Įrašas padarytas „Linux“ sistemoje su „ChatGPT“ ir „GPT-6.3 Astra“ režimu **Fast**. Vykdymas truko 73 sekundes. 33 sekundžių klipe iškirptos pauzės, pridėtas sintetinis balsas ir muzika. [Žiūrėti su subtitrais](https://jojoblock.github.io/TATA/#demo) · [MP4](https://jojoblock.github.io/TATA/demo/shopping.mp4)
+Demonstracijoje „Punch“ randa rožinį „Instax Mini 13“ parduotuvėje „JB Hi-Fi“, atveria apžvalgą ir paprašytas įdeda fotoaparatą į krepšelį. Įrašas padarytas „Linux“ sistemoje su „ChatGPT“ ir „GPT-6.3 Astra“ režimu **Fast**. Vykdymas truko 73 sekundes. 33 sekundžių klipe iškirptos pauzės, pridėtas sintetinis balsas ir muzika. [Žiūrėti su subtitrais](https://jojoblock.github.io/TATA/#demo) · [MP4](https://jojoblock.github.io/TATA/demo/shopping.mp4)
 
 [![Antroji demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → darbalaukio fonas](../demo/stargazing-preview.jpg)](https://jojoblock.github.io/TATA/#stargazing)
 
@@ -54,18 +54,18 @@ Demonstracijoje „TATA“ randa rožinį „Instax Mini 13“ parduotuvėje „
 
 Jei norite išbandyti be paskyros, pasirinkite **Skip for now**, įrašykite `label Labas` ir paspauskite <kbd>Enter</kbd>. Ekrane trumpam pasirodys pasisveikinimas. Įveskite `open downloads`, kad atvertumėte atsisiuntimų aplanką.
 
-1. **Connection** — Pasirinkite teikėją ir modelį per pirminę sąranką arba skiltyje **Settings**. „TATA“ gali aptikti esamą teikėją arba „ChatGPT“ prisijungimą per „Codex“. Nesant nustatymų, pirmiausia siūlomas „Gemini 4 Live“. Jei norite kalbėti, ieškokite **Voice** arba **Live audio + video**.
-2. **Continue → Check all permissions** — „Mac“ kompiuteryje suteikite **Accessibility** ir **Screen Recording** leidimus. Jei sistema prašo, atverkite „TATA“ iš naujo. Kalbai leiskite naudoti **Microphone**. „Windows“ sistemoje programa nevaldo langų su padidintomis teisėmis. „Linux“ sistemoje ji tikrina įrankius.
+1. **Connection** — Pasirinkite teikėją ir modelį per pirminę sąranką arba skiltyje **Settings**. „Punch“ gali aptikti esamą teikėją arba „ChatGPT“ prisijungimą per „Codex“. Nesant nustatymų, pirmiausia siūlomas „Gemini 4 Live“. Jei norite kalbėti, ieškokite **Voice** arba **Live audio + video**.
+2. **Continue → Check all permissions** — „Mac“ kompiuteryje suteikite **Accessibility** ir **Screen Recording** leidimus. Jei sistema prašo, atverkite „Punch“ iš naujo. Kalbai leiskite naudoti **Microphone**. „Windows“ sistemoje programa nevaldo langų su padidintomis teisėmis. „Linux“ sistemoje ji tikrina įrankius.
 3. **Start listening** / **Use text only** — Pasirinkite balsą arba tekstą. Tekstinio modelio nustatymus išsaugokite mygtuku **Save changes**. Teikėjas ir modelis rodomi po įvesties laukeliu ir keičiami skiltyje **Settings → Connection**.
 
-„Mac“ kompiuteryje pasirinkite **Settings → Permissions → Microphone → Allow**. Jei anksčiau nesuteikėte prieigos, leiskite naudoti mikrofoną per „macOS“ nuostatas **Privacy & Security → Microphone**. Visiškai užverkite „TATA“ ir paleiskite iš naujo.
+„Mac“ kompiuteryje pasirinkite **Settings → Permissions → Microphone → Allow**. Jei anksčiau nesuteikėte prieigos, leiskite naudoti mikrofoną per „macOS“ nuospunchs **Privacy & Security → Microphone**. Visiškai užverkite „Punch“ ir paleiskite iš naujo.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show TATA** — Juostą atverkite klavišų deriniu arba sistemos dėklo meniu. Kol „TATA“ dirba, juosta pasitraukia. Jei derinį naudoja kita programa, pakeiskite jį skiltyje **Preferences**.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show Punch** — Juostą atverkite klavišų deriniu arba sistemos dėklo meniu. Kol „Punch“ dirba, juosta pasitraukia. Jei derinį naudoja kita programa, pakeiskite jį skiltyje **Preferences**.
 
 > [!IMPORTANT]
-> **Stop** — Užbaikite seansą iš juostos arba sistemos dėklo meniu. „Gemini Live“ ir „MiniCPM Live“ perduoda mikrofono garsą ir pagrindinio ekrano vaizdą net tylos metu. „MiniCPM“ srautą apdoroja vietoje. **Listen automatically on launch** — Įjungus šį nustatymą bendrinimas prasideda vos paleidus „TATA“. Užverkite langus su privačiais duomenimis ir stebėkite veiksmus. [Privatumas ir duomenų srautai](../../SECURITY.md)
+> **Stop** — Užbaikite seansą iš juostos arba sistemos dėklo meniu. „Gemini Live“ ir „MiniCPM Live“ perduoda mikrofono garsą ir pagrindinio ekrano vaizdą net tylos metu. „MiniCPM“ srautą apdoroja vietoje. **Listen automatically on launch** — Įjungus šį nustatymą bendrinimas prasideda vos paleidus „Punch“. Užverkite langus su privačiais duomenimis ir stebėkite veiksmus. [Privatumas ir duomenų srautai](../../SECURITY.md)
 
-<kbd>Esc</kbd> — Paspaudę kartą sustabdysite vykdomą užduotį, o paspaudę dar kartą per sekundę paslėpsite juostą. „Omarchy“ naudokite vadove pateiktas slankiojo lango taisykles ir derinius. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `tata --stop` · [Hyprland](../../packaging/omarchy/tata.lua)
+<kbd>Esc</kbd> — Paspaudę kartą sustabdysite vykdomą užduotį, o paspaudę dar kartą per sekundę paslėpsite juostą. „Omarchy“ naudokite vadove pateiktas slankiojo lango taisykles ir derinius. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `punch --stop` · [Hyprland](../../packaging/omarchy/punch.lua)
 
 ### Kalba ir vietinės komandos
 
@@ -75,7 +75,7 @@ Jei norite išbandyti be paskyros, pasirinkite **Skip for now**, įrašykite `la
 
 Įrašykite įsakymą tiesiai į juostą, kad nepaliktumėte modelio. Pirmiausia sustabdykite bet kokią gyvą sesiją, kad baigtumėte ekraną ir mikrofono srautus. Per pirmąjį bandymą naudokite tuštą dokumentą arba lankomą puslapį.
 
-| Tipas | Rezultatas |
+| Tipas | Rezulpunchs |
 | --- | --- |
 | `open calculator` · `open files` · `open browser` | Atidarykite kompiuteryje prieinamą programą. |
 | `scroll down` · `scroll up 400` · `scroll down a little` | Skelbkitės po nukreipėlio. |
@@ -91,9 +91,9 @@ Jei norite išbandyti be paskyros, pasirinkite **Skip for now**, įrašykite `la
 Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai jis palaiko kalbą. Šlapimas gali klaidingai išgirsti kalbą ir pripažintas įsakymas gali veikti iš karto, todėl likite ant klaviatūros. [Whisper](../benchmarks/whisper.md)
 
 <table>
-<tr><td width="50%"><img src="../screenshots/command.png" alt="TATA · command"></td><td width="50%"><img src="../screenshots/listening.png" alt="TATA · listening"></td></tr>
+<tr><td width="50%"><img src="../screenshots/command.png" alt="Punch · command"></td><td width="50%"><img src="../screenshots/listening.png" alt="Punch · listening"></td></tr>
 <tr><td>Įrašykite prašymą</td><td>Paklausyk garsiai.</td></tr>
-<tr><td><img src="../screenshots/connect.png" alt="TATA · Connection"></td><td><img src="../screenshots/permissions.png" alt="TATA · Permissions"></td></tr>
+<tr><td><img src="../screenshots/connect.png" alt="Punch · Connection"></td><td><img src="../screenshots/permissions.png" alt="Punch · Permissions"></td></tr>
 <tr><td>Pasirinkite ryšį ir modelį</td><td>Patikrinkite kompiuterio ir mikrofono leidimus</td></tr>
 </table>
 
@@ -101,9 +101,9 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 
 <a id="compare"></a>
 
-## „TATA“ ir „OpenAI Skydive“ palyginimas
+## „Punch“ ir „OpenAI Skydive“ palyginimas
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Atsisiuntimas ir diegimas | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Ryšio pasirinkimas | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -113,9 +113,9 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 
 **Ar galiu valdyti balsu be interneto?** Taip. Atsisiųskite vaizdus suprantantį modelį ir daugiakalbę „Whisper“ versiją. Abu paleiskite savo kompiuteryje ir išjunkite „Ollama“ debesijos funkcijas. [Vietiniai modeliai](#local)
 
-**Ko galiu paprašyti „TATA“?** „Parodyk mikrofono nutildymo mygtuką.”
+**Ko galiu paprašyti „Punch“?** „Parodyk mikrofono nutildymo mygtuką.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -135,9 +135,9 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 | MonstarX Studio | Naudojasi šio kompiuterio "Studio" programoje įkrovtu matymo modeliu. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | Mikrofono garsą ir ekrano vaizdą apdoroja kompiuteryje. Atsako tekstu be antro modelio ar API rakto. [MiniCPM Live](../local.md#minicpm-live) |
 
-- **ChatGPT** — TATA tvarko Kodeksą tarp prašymų. Pagal remiamus modelius, tokius kaip GPT-6.3 Astra, greitesnės nustatymas trumpina pauzę, kuria baigiasi įsakymas, nuo 360 iki 260 ms ir gali naudoti daugiau jūsų leidimo. Jei frazų intervalai ilgesni, naudokite standartinius "Codex" nustatymus. Nesėkmingas prašymas nekeičia į mokamą API sąskaitą. **Fast** · **Ultrafast** · **Use Codex settings**
+- **ChatGPT** — Punch tvarko Kodeksą tarp prašymų. Pagal remiamus modelius, tokius kaip GPT-6.3 Astra, greitesnės nustatymas trumpina pauzę, kuria baigiasi įsakymas, nuo 360 iki 260 ms ir gali naudoti daugiau jūsų leidimo. Jei frazų intervalai ilgesni, naudokite standartinius "Codex" nustatymus. Nesėkmingas prašymas nekeičia į mokamą API sąskaitą. **Fast** · **Ultrafast** · **Use Codex settings**
 - **Gemini Live** — Pradėk dalintis su mikrofono valdikliu. Sustojimas baigia abu srautus. Teksto režimas siunčia nuotraukas, o atsakymai rodomi lentelėje.
-- **OpenAI Realtime** — Pasirinkite arba įveskite modelio ID. Išsaugotas modelis turi pirmenybę už aplinkos kintamąjį. `TATA_MODEL`
+- **OpenAI Realtime** — Pasirinkite arba įveskite modelio ID. Išsaugotas modelis turi pirmenybę už aplinkos kintamąjį. `Punch_MODEL`
 - **Vercel AI Gateway** — Skiltyje **Settings → Connection** įklijuokite API raktą ir pasirinkite modelį, palaikantį vaizdus ir įrankių iškvietimą. Kalbai paleiskite „Whisper“ ir spustelėkite **Refresh**. Garsas lieka kompiuteryje. Kai prireikia modelio, „Vercel“ ir pasirinktas teikėjas gauna išrašą ir ekrano kopijas. `provider/model` · **Refresh** · [Gemini 4 Neon Fast](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast)
 - Įklijuokite API raktą skiltyje **Settings** arba prieš paleisdami nustatykite aplinkos kintamąjį. Abiem „OpenRouter“ parinktims naudojamas vienas raktas. Pakeitus teikėją automatinis klausymas išjungiamas. `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
@@ -145,33 +145,33 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 
 ## Vietiniai modeliai
 
-Pirmiausia atsisiųsk modelį. Vietinės paslaugos veikia atskirai nuo "TATA" ir gali veikti be interneto ar API mokesčių po įrengimo. TATA prisijungia prie vietinės mašinos ir nekelia prie debesų teikėjo, jei vietinis serveris nepavyksta. [Visiškas vietinis įrengimo vadovas](../local.md)
+Pirmiausia atsisiųsk modelį. Vietinės paslaugos veikia atskirai nuo "Punch" ir gali veikti be interneto ar API mokesčių po įrengimo. Punch prisijungia prie vietinės mašinos ir nekelia prie debesų teikėjo, jei vietinis serveris nepavyksta. [Visiškas vietinis įrengimo vadovas](../local.md)
 
 - **Ollama** — Paleiskite „Ollama“ ir išjunkite debesijos funkcijas. Atsisiųskite modelį, palaikantį vaizdus, pasirinkite jį skiltyje **Settings → Connection → Ollama** ir išsaugokite. `ollama pull qwen3-vl:2b-instruct` · `127.0.0.1:11434`
-- **MonstarX Studio** — „Mac“ arba „Windows“ kompiuteryje įkelkite į „MonstarX Studio“ vaizdus palaikantį modelį, pavyzdžiui, 4 bitų „Qwen4 35B-A3B“. Tinklo bendrinimą palikite išjungtą. Pakeitę modelį, „TATA“ spustelėkite **Refresh**. „Studio“ 0.6.0 versijoje vaizdams reikia išjungti **Memory Saver**. `127.0.0.1:8080`
+- **MonstarX Studio** — „Mac“ arba „Windows“ kompiuteryje įkelkite į „MonstarX Studio“ vaizdus palaikantį modelį, pavyzdžiui, 4 bitų „Qwen4 35B-A3B“. Tinklo bendrinimą palikite išjungtą. Pakeitę modelį, „Punch“ spustelėkite **Refresh**. „Studio“ 0.6.0 versijoje vaizdams reikia išjungti **Memory Saver**. `127.0.0.1:8080`
 - **Whisper** — Toliau pateiktos komandos sukompiliuoja whisper.cpp ir atsisiunčia daugiakalbį `base` modelį (148 MB). Modelis `small` užima 488 MB. Reikia Node.js 22.18 arba naujesnės versijos, CMake, C++ įrankių, curl ir tar. Serveris išbandytas „Apple Silicon“. Pagalbinius serverius dar reikia išbandyti „Windows“ ir „Linux“ sistemose. `127.0.0.1:8178`
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
-Palikite serverį veikiantį. Skiltyje **Settings → Connection** pasirinkite „Ollama“, „MonstarX Studio“ arba „Vercel AI Gateway“ ir spustelėkite **Refresh**. Palaukite užrašo **Whisper ready**. Suteikite mikrofono leidimą ir išbandykite slinkimo komandą. Jei išrašas atitinka integruotą komandą, ekrano kopija nedaroma ir vaizdo modelis nekviečiamas. `npm run setup:tata -- whisper --small`
+Palikite serverį veikiantį. Skiltyje **Settings → Connection** pasirinkite „Ollama“, „MonstarX Studio“ arba „Vercel AI Gateway“ ir spustelėkite **Refresh**. Palaukite užrašo **Whisper ready**. Suteikite mikrofono leidimą ir išbandykite slinkimo komandą. Jei išrašas atitinka integruotą komandą, ekrano kopija nedaroma ir vaizdo modelis nekviečiamas. `npm run setup:punch -- whisper --small`
 
 - **MiniCPM Live** — Šias komandas vykdykite klonuotoje „Studio“ saugykloje. Modelio failai užima apie 6,8 GB. Pasirinkite **MiniCPM Live** ir spustelėkite **Start listening**. Serveris gauna po vieną garso sekundę ir vieną JPEG net tylos metu. Atsakymai rodomi tekstu. **Stop** užbaigia seansą, o **Memory Saver** režimu modelis iškeliamas iš atminties. Sustabdykite serverį terminale paspausdami <kbd>Ctrl</kbd> + <kbd>C</kbd>. `127.0.0.1:9060`
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 <a id="latency"></a>
 
 ## Delsa ir architektūra
 
-TATA tiesiogiai tvarko pripažintus vietinius komandus. Kitiems prašymams jis užfiksuoja ekraną, kai pasirinktam ryšiui reikalingas vaizdas. Inžinerijos straipsnyje paaiškinamas ekrano nuotraukos sprendimas, kodėl keli modeliai, kaip atrodė, praleido tą pačią patikrinimo dėžutę ir kaip buvo atliekami gyvi garso ir vaizdo bandymai. [Viduje TATA](https://jojoblock.github.io/TATA/inside-tata/)
+Punch tiesiogiai tvarko pripažintus vietinius komandus. Kitiems prašymams jis užfiksuoja ekraną, kai pasirinktam ryšiui reikalingas vaizdas. Inžinerijos straipsnyje paaiškinamas ekrano nuotraukos sprendimas, kodėl keli modeliai, kaip atrodė, praleido tą pačią patikrinimo dėžutę ir kaip buvo atliekami gyvi garso ir vaizdo bandymai. [Viduje Punch](https://jojoblock.github.io/TATA/inside-punch/)
 
 Imituojamo darbalaukio fonas įpusėjus balso įrašui pasikeitė iš mėlyno į raudoną. „Gemini Live“ visus aštuonis kartus atsakė „raudona“, po keturis kartus kiekvienam modeliui. Lentelėje pateikiamos tikrų API užklausų su sintetiniu balsu laiko medianos. Prisijungiama kartą per seansą. Antras laikas skaičiuojamas nuo balso pabaigos iki pirmos veiksmo užklausos, prieš spustelėjant ar spaudžiant klavišą.
 
@@ -184,7 +184,7 @@ Imituojamo darbalaukio fonas įpusėjus balso įrašui pasikeitė iš mėlyno į
 
 Naudojant jau įkeltą „Whisper“ ir M3 Max su 48 GB atminties, slinkimas nuo balso pabaigos iki veiksmo užklausos užtruko 369 ms, o kartojant 309 ms. Ekrano kopijų nereikėjo. Atvėrus juostą „Apple Silicon“ kompiuteryje, 20 `label` bandymų mediana iki žymos atnaujinimo buvo 7,7 ms, 95-asis procentilis 10,1 ms. Ekrano atnaujinimas į laiką neįtrauktas.
 
-Žemiau pateikiami tyrimai paprašė regėjimo modelių nukreipti į septynias valdymo priemones. Laikas prasideda nuo nuotraukos atmintyje ir baigiasi po to, kai TATA patikrins siūlomą ženklą. Į rezultatus įtraukti ir nesėkmingi bandymai.
+Žemiau pateikiami tyrimai paprašė regėjimo modelių nukreipti į septynias valdymo priemones. Laikas prasideda nuo nuotraukos atmintyje ir baigiasi po to, kai Punch patikrins siūlomą ženklą. Į rezultatus įtraukti ir nesėkmingi bandymai.
 
 | Žvilgsnio modelis | Medianas sekundėse | Žymais į tikslą |
 | --- | ---: | ---: |
@@ -200,7 +200,7 @@ Kitame bandyme įkeltas „MiniCPM Live“ visus šešis kartus atpažino naują
 
 ## Išlaidos
 
-„TATA“ nemokamas. Integruotos komandos ir vietiniai modeliai neturi API mokesčių. „ChatGPT“ naudoja „Codex“ kvotą. Skaičiuojant JAV doleriais daroma prielaida, kad per valandą vykdoma 30 šešių sekundžių balso komandų, kiekvienai tenka vienas veiksmas ir tolesnė užklausa, o naujas seansas pradedamas kas tris komandas.
+„Punch“ nemokamas. Integruotos komandos ir vietiniai modeliai neturi API mokesčių. „ChatGPT“ naudoja „Codex“ kvotą. Skaičiuojant JAV doleriais daroma prielaida, kad per valandą vykdoma 30 šešių sekundžių balso komandų, kiekvienai tenka vienas veiksmas ir tolesnė užklausa, o naujas seansas pradedamas kas tris komandas.
 
 | Susisiekimas | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -216,7 +216,7 @@ Abiejose „Gemini Live“ eilutėse skaičiuojamos tos pačios 30 komandų. Kai
 ## Problemų sprendimas ir privatumas
 
 - Jei juostelė nėra atidaroma, naudokite juostelės meniu, kad patikrintumėte klaviatūros perjungimą. Hyprlandas gali užfiksuoti privalomus raktus. Sekite Omarchy vadovą ir išbandykite sustabdymo perjungimą prieš deleguojant darbotvarkinius veiksmus. [Linux vadovas](../linux.md)
-- Jei klikai, spausdinimas ar užfiksuoti nepavyksta, patikrinkite leidimus "macOS" ir reikiamus "Linux" darbotvarkinio įrankius. Bandykite prieš tuščią dokumentą ir patikrinkite nuorodų nukreipimą, jei naudojate ekraną. Linux sistemoje TATA gali pastebėti žymės judėjimą užduočių metu, tačiau negali patikimai pastebėti, kai pradedate rašyti.
+- Jei klikai, spausdinimas ar užfiksuoti nepavyksta, patikrinkite leidimus "macOS" ir reikiamus "Linux" darbotvarkinio įrankius. Bandykite prieš tuščią dokumentą ir patikrinkite nuorodų nukreipimą, jei naudojate ekraną. Linux sistemoje Punch gali pastebėti žymės judėjimą užduočių metu, tačiau negali patikimai pastebėti, kai pradedate rašyti.
 - Jei modelių sąrašas tuščias, paleiskite vietinį serverį ir spustelėkite **Refresh**. Jei matote **Text only**, patikrinkite „Whisper“ ir mikrofono leidimą. Jei naudojate „MiniCPM“, atlaisvinkite kitų didelių modelių atmintį ir palaukite, kol jis bus įkeltas.
 - Mėnulio paslaugų teikėjai gali gauti ekrano nuotraukas, garso ar transkripcijas, priklausomai nuo ryšio. Vietinės tarnybos naudoja "loopback" adresus. Kitos kompiuterio programinės įrangos gali paversti vietinį serverį, o sustabdytas MiniCPM procesas gali palikti laikinus žiniasklaidos failus. [Saugumas ir privatumas](../../SECURITY.md)
 
@@ -232,7 +232,7 @@ Naudokite Node.js 24 ir npm. "Linux" programėje pirmiausia įdiegtumėte kompiu
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -250,6 +250,6 @@ Kai pranešate apie klaidą, įtraukite savo operacinę sistemą, bandytą įved
 
 ## Licencija
 
-MIT licencija leidžia naudoti, keisti ir kurti savo „TATA“ versijas. „TATA“ paskyros ar privataus serverio nereikia. Trečiųjų šalių paslaugoms ir modeliams taikomos jų sąlygos. [MIT](../../LICENSE) · [Bendrosios vertės kreditai](../../demo/README.md#credits)
+MIT licencija leidžia naudoti, keisti ir kurti savo „Punch“ versijas. „Punch“ paskyros ar privataus serverio nereikia. Trečiųjų šalių paslaugoms ir modeliams taikomos jų sąlygos. [MIT](../../LICENSE) · [Bendrosios vertės kreditai](../../demo/README.md#credits)
 
-Copyright 2026 Saad Kamal and TATA contributors.
+Copyright 2026 Saad Kamal and Punch contributors.

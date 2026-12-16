@@ -1,34 +1,34 @@
 [← Valodas](README.md) · Latviešu · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Labākā atvērtā pirmkoda alternatīva OpenAI Skydive
+# Punch — Labākā atvērtā pirmkoda alternatīva OpenAI Skydive
 
-**TATA ir bezmaksas mākslīgā intelekta palīgs macOS, Windows un Linux datoriem.** Ar balsi vai tekstu lūdziet atvērt lietotnes, noklikšķināt uz pogām vai ievadīt tekstu dažādos logos. Izmantojiet [ChatGPT](#models) ar Codex starpniecību vai izvēlieties [Gemini Live](#models). Bezsaistē izmantojiet [Ollama](#local) un [Whisper](#local).
+**Punch ir bezmaksas mākslīgā intelekta palīgs macOS, Windows un Linux datoriem.** Ar balsi vai tekstu lūdziet atvērt lietotnes, noklikšķināt uz pogām vai ievadīt tekstu dažādos logos. Izmantojiet [ChatGPT](#models) ar Codex starpniecību vai izvēlieties [Gemini Live](#models). Bezsaistē izmantojiet [Ollama](#local) un [Whisper](#local).
 
-**[Lejupielāde](#install)** · [Iepirkšanās ar balss komandām · 33 s](https://jojoblock.github.io/TATA/#demo) · [Pirmie soļi](#start) · [TATA un OpenAI Skydive salīdzinājums](#compare)
+**[Lejupielāde](#install)** · [Iepirkšanās ar balss komandām · 33 s](https://jojoblock.github.io/TATA/#demo) · [Pirmie soļi](#start) · [Punch un OpenAI Skydive salīdzinājums](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Iepirkšanās ar balss komandām · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Iepirkšanās ar balss komandām · 33 s"></a>
 </p>
 
-**“Vai vari parādīt atsauksmes?”** TATA pamana, ka vienīgā atsauksme rozā fotoaparāta lapā ir par balto modeli.
+**“Vai vari parādīt atsauksmes?”** Punch pamana, ka vienīgā atsauksme rozā fotoaparāta lapā ir par balto modeli.
 
-[Vietējās komandas](#commands) · [Savienojumi un modeļi](#models) · [Darbs bezsaistē](#local) · [Cik ātri reaģē TATA?](#latency) · [Izmaksas](#cost) · [Palaišana no pirmkoda](#build-from-source)
+[Vietējās komandas](#commands) · [Savienojumi un modeļi](#models) · [Darbs bezsaistē](#local) · [Cik ātri reaģē Punch?](#latency) · [Izmaksas](#cost) · [Palaišana no pirmkoda](#build-from-source)
 
 <a id="install"></a>
 
 ## Lejupielāde
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sistēma | Lejupielāde | Instalēšana |
 | --- | --- | --- |
-| macOS · Apple Silicon | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | Mac datorā atveriet DMG failu un ievelciet TATA mapē **Applications**. |
-| Windows · x64 | [**Setup.exe**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | Windows vidē palaidiet `Setup.exe`. Ja izmantojat ZIP, izpakojiet visu mapi un palaidiet `TATA.exe`. |
-| Linux · x64 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | **AppImage** · `chmod +x TATA-0.7.0-linux-x64.AppImage` → `./TATA-0.7.0-linux-x64.AppImage` · **tar.gz** · Linux vidē instalējiet nepieciešamos rīkus, izpakojiet arhīvu un palaidiet `./tata`. |
+| macOS · Apple Silicon | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | Mac datorā atveriet DMG failu un ievelciet Punch mapē **Applications**. |
+| Windows · x64 | [**Setup.exe**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | Windows vidē palaidiet `Setup.exe`. Ja izmantojat ZIP, izpakojiet visu mapi un palaidiet `Punch.exe`. |
+| Linux · x64 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | **AppImage** · `chmod +x Punch-0.7.0-linux-x64.AppImage` → `./Punch-0.7.0-linux-x64.AppImage` · **tar.gz** · Linux vidē instalējiet nepieciešamos rīkus, izpakojiet arhīvu un palaidiet `./punch`. |
 
 Mac un Windows lejupielādes ir digitāli parakstītas. Apple ir pārbaudījis un apstiprinājis Mac lietotni un diska attēlu. X11 vidē instalējiet `xdotool`. Lietojot Hyprland, atstāj aktīvu tikai vienu ekrānu. [Omarchy / Hyprland](../linux.md)
 
@@ -38,11 +38,11 @@ Windows, Mac un Linux AppImage versijā izvēlieties **Check for Updates** sist�
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Mac datorā izvēlieties **Settings → Permissions → Microphone → Allow**. Ja iepriekš atteicāt piekļuvi, ieslēdziet TATA sadaļā **Privacy & Security → Microphone**, aizveriet un atkal atveriet lietotni.
+Mac datorā izvēlieties **Settings → Permissions → Microphone → Allow**. Ja iepriekš atteicāt piekļuvi, ieslēdziet Punch sadaļā **Privacy & Security → Microphone**, aizveriet un atkal atveriet lietotni.
 
 ## Iepirkšanās ar balss komandām
 
-Demonstrācijā TATA atrod rozā Instax Mini 13 veikalā JB Hi-Fi, atver atsauksmi un pēc lūguma ieliek kameru grozā. Ieraksts veikts Linux vidē, izmantojot ChatGPT un GPT-6.3 Astra režīmā Fast. Darbības aizņēma 73 sekundes. 33 sekunžu klipā izgrieztas pauzes un pievienots sintezēts balss komentārs un mūzika.
+Demonstrācijā Punch atrod rozā Instax Mini 13 veikalā JB Hi-Fi, atver atsauksmi un pēc lūguma ieliek kameru grozā. Ieraksts veikts Linux vidē, izmantojot ChatGPT un GPT-6.3 Astra režīmā Fast. Darbības aizņēma 73 sekundes. 33 sekunžu klipā izgrieztas pauzes un pievienots sintezēts balss komentārs un mūzika.
 
 [![Skatīties ar subtitriem](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -58,18 +58,18 @@ Demonstrācijā TATA atrod rozā Instax Mini 13 veikalā JB Hi-Fi, atver atsauks
 
 Lai izmēģinātu bez konta, izvēlieties **Skip for now**, ierakstiet `label Sveiki` un nospiediet <kbd>Enter</kbd>. Ekrānā īslaicīgi parādīsies sveiciens. Lai atvērtu lejupielāžu mapi, ierakstiet `open downloads`.
 
-1. **Settings → Connection**. Ja ir Google AI Studio atslēga, pirmā izvēle ir Gemini 4 Live. TATA atpazīst arī ChatGPT sesiju programmā Codex. Balss vadībai meklējiet **Voice** vai **Live audio + video**.
-2. **Continue → Check all permissions**. Sadaļā **Permissions** pārbaudiet atļaujas **Desktop control** (Mac datorā **Accessibility**) un **Screen capture**. Atļauja **Microphone** vajadzīga tikai balss komandām. Mākoņpakalpojumu sniedzēji var saņemt ekrānuzņēmumus un mikrofona skaņu. Mac datorā pēc pieprasījuma palaidiet lietotni atkārtoti. Windows vidē nevar vadīt logus ar administratora tiesībām. Linux vidē TATA pārbauda nepieciešamos rīkus.
+1. **Settings → Connection**. Ja ir Google AI Studio atslēga, pirmā izvēle ir Gemini 4 Live. Punch atpazīst arī ChatGPT sesiju programmā Codex. Balss vadībai meklējiet **Voice** vai **Live audio + video**.
+2. **Continue → Check all permissions**. Sadaļā **Permissions** pārbaudiet atļaujas **Desktop control** (Mac datorā **Accessibility**) un **Screen capture**. Atļauja **Microphone** vajadzīga tikai balss komandām. Mākoņpakalpojumu sniedzēji var saņemt ekrānuzņēmumus un mikrofona skaņu. Mac datorā pēc pieprasījuma palaidiet lietotni atkārtoti. Windows vidē nevar vadīt logus ar administratora tiesībām. Linux vidē Punch pārbauda nepieciešamos rīkus.
 3. **Start listening** / **Use text only**. Izvēlieties balsi vai tekstu. Teksta modelim nospiediet **Save changes**. Pakalpojuma sniedzējs un modelis redzami zem ievades lauka.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show TATA** · **Preferences**. Atveriet joslu ar īsinājumtaustiņiem vai sistēmas teknē. Darbības laikā josla paiet malā. Pārbaudiet īsinājumtaustiņus iestatījumos.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show Punch** · **Preferences**. Atveriet joslu ar īsinājumtaustiņiem vai sistēmas teknē. Darbības laikā josla paiet malā. Pārbaudiet īsinājumtaustiņus iestatījumos.
 
 > [!IMPORTANT]
 > Poga **Stop** beidz sesiju. Ja darbojas globālie īsinājumtaustiņi, divreiz nospiežot <kbd>Esc</kbd> vienas sekundes laikā, paslēpsiet arī joslu.
 >
 > Gemini Live un MiniCPM Live saņem mikrofona skaņu un galvenā ekrāna attēlu arī klusumā. MiniCPM tos apstrādā lokāli. Ar **Listen automatically on launch** kopīgošana sākas, atverot lietotni. Aizveriet privātos logus. [SECURITY.md](../../SECURITY.md)
 
-### TATA latviešu valodā
+### Punch latviešu valodā
 
 Sadaļā **Settings → Connection → Language** izvēlieties latviešu valodu un izmēģiniet komandu `Ritini uz leju`. Runas atpazīšana ir atkarīga no modeļa. Valodu maiņai lietojiet **Automatic**. Runas atpazīšanai bezsaistē instalējiet Whisper daudzvalodu versiju. [Whisper](../benchmarks/whisper.md)
 
@@ -103,9 +103,9 @@ Izmēģiniet arī šīs komandas angļu valodā. [`open downloads` · `next tab`
 
 <a id="compare"></a>
 
-## TATA un OpenAI Skydive salīdzinājums
+## Punch un OpenAI Skydive salīdzinājums
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Lejupielāde | [macOS · Windows · Linux](#install) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Savienojumi un modeļi | [ChatGPT · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -115,9 +115,9 @@ Izmēģiniet arī šīs komandas angļu valodā. [`open downloads` · `next tab`
 
 **Vai balss vadība darbojas bez interneta?** Jā. Lejupielādē modeli, kas saprot attēlus, un Whisper daudzvalodu versiju. Palaid abus savā datorā un izslēdz Ollama mākoņa funkcijas. [Darbs bezsaistē](#local)
 
-**Ko varu lūgt TATA?** “Parādi mikrofona izslēgšanas pogu.”
+**Ko varu lūgt Punch?** “Parādi mikrofona izslēgšanas pogu.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="models"></a>
 
@@ -149,15 +149,15 @@ Ievadiet atslēgu sadaļā **Settings** vai pirms palaišanas iestatiet vides ma
 ollama pull qwen3-vl:2b-instruct
 ```
 
-**MonstarX Studio**. Mac vai Windows vidē ielādējiet attēlu modeli, izslēdziet kopīgošanu tīklā un TATA nospiediet **Refresh**. Studio 0.6.0 attēliem izslēdziet **Memory Saver**. Jaunākā pirmkoda 10 GB profils atbalsta attēlus ar saderīgiem Qwen4 svariem. 5 GB profils ir tikai tekstam.
+**MonstarX Studio**. Mac vai Windows vidē ielādējiet attēlu modeli, izslēdziet kopīgošanu tīklā un Punch nospiediet **Refresh**. Studio 0.6.0 attēliem izslēdziet **Memory Saver**. Jaunākā pirmkoda 10 GB profils atbalsta attēlus ar saderīgiem Qwen4 svariem. 5 GB profils ir tikai tekstam.
 
 **Whisper**. Daudzvalodu modelim `base` (148 MB) vajag Node.js 24, CMake, C++ rīkus, curl un tar. Studio skriptus pārbaudīju Apple Silicon datorā. Palīgserveri vēl jāpārbauda operētājsistēmās Windows un Linux.
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 Atstājiet serveri ieslēgtu. Nospiediet **Refresh** un pārbaudiet, vai redzams **Whisper ready**. Atpazīstot vietēju komandu, ekrānuzņēmums modelim netiek sūtīts. [Whisper](../local.md#add-voice-with-whisper)
@@ -165,15 +165,15 @@ Atstājiet serveri ieslēgtu. Nospiediet **Refresh** un pārbaudiet, vai redzams
 **MiniCPM Live**. Studio mapē palaidiet MiniCPM-o 4.5 bez Whisper un otra modeļa. Tas atbild uz jautājumiem par ekrānu. Lai ar balsi klikšķinātu vai rakstītu, izvēlieties attēlu modeli ar Whisper.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [MiniCPM Live](../local.md#minicpm-live)
 
 <a id="latency"></a>
 
-## Cik ātri reaģē TATA?
+## Cik ātri reaģē Punch?
 
 Sintētiskas balss komandas laikā nomainīju zilo fonu pret sarkanu. Visos astoņos API izmēģinājumos, pa četriem katram modelim, tika atpazīta sarkanā krāsa. Otrais laiks ir mediāna no runas beigām līdz pirmajam darbības pieprasījumam pirms klikšķa.
 
@@ -196,7 +196,7 @@ M3 Max datorā ar 48 GB atmiņas un ielādētu Whisper no komandas “Scroll dow
 
 **MiniCPM Live**. Atpazina visas sešas krāsas maiņas. Teksta atbildes mediāna bija 1,31 s. Citā sesijā Memory Saver samazināja atmiņas patēriņa maksimumu no 11,47 līdz 9,89 GiB.
 
-[Arhitektūra](https://jojoblock.github.io/TATA/inside-tata/) · [Metodika](../latency.md) · [Dati](../benchmarks/)
+[Arhitektūra](https://jojoblock.github.io/TATA/inside-punch/) · [Metodika](../latency.md) · [Dati](../benchmarks/)
 
 <a id="cost"></a>
 
@@ -217,7 +217,7 @@ Abās Gemini Live rindās atšķiras tikai ekrāna un mikrofona kopīgošanas il
 
 ## Problēmu novēršana
 
-- Ja josla nav redzama, izvēlieties **Show TATA** un pārbaudiet saīsni. Hyprland vidē iestatiet arī `tata --stop`.
+- Ja josla nav redzama, izvēlieties **Show Punch** un pārbaudiet saīsni. Hyprland vidē iestatiet arī `punch --stop`.
 - Ja klikšķi nedarbojas, izmēģiniet parastu logu un pārbaudiet **Permissions**. Mac datorā pēc atļaujas piešķiršanas palaidiet lietotni no jauna.
 - Ja saraksts ir tukšs, palaidiet serveri, ielādējiet attēlu modeli un nospiediet **Refresh**.
 - Ja darbojas tikai teksts, pārbaudiet modeļa valodu atbalstu un **Microphone**. Latviešu valodai izmantojiet Whisper modeli `base`, nevis `base.en`.
@@ -232,7 +232,7 @@ Izmantojiet Node.js 24 un npm. Linux vidē vispirms instalējiet darbvirsmas rī
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -249,4 +249,4 @@ npm start
 
 Ziņojot par kļūdu, norādiet operētājsistēmu, komandu un rezultātu. Izdzēsiet atslēgas un personas datus. [Ziņot par kļūdu](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [CONTRIBUTING.md](../../CONTRIBUTING.md)
 
-MIT licence ļauj lietot, mainīt un izplatīt savu TATA versiju. TATA konts nav nepieciešams. Ārējiem pakalpojumiem un modeļiem ir savi noteikumi. [MIT](../../LICENSE) · [Autori](../../demo/README.md#credits)
+MIT licence ļauj lietot, mainīt un izplatīt savu Punch versiju. Punch konts nav nepieciešams. Ārējiem pakalpojumiem un modeļiem ir savi noteikumi. [MIT](../../LICENSE) · [Autori](../../demo/README.md#credits)
