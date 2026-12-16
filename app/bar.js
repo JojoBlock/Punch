@@ -235,7 +235,12 @@ const frameCanvas = document.createElement("canvas");
 // frame that has not changed. A tiny signature (length + start /
 // middle / end samples) is compared with the previous background
 // frame; an unchanged screen returns "" and the upload is skipped.
+// The local last frame always stays fresh, and one keepalive frame
+// goes out every 4s so the session frame never expires.
 let lastFrameSig = "";
+let lastValidFrame = "";
+let lastFrameSentAt = 0;
+const FRAME_KEEPALIVE_MS = 4000;
 function frameSignature(base64) {
   if (!base64) return "";
   const mid = Math.floor(base64.length / 2);
@@ -291,16 +296,23 @@ async function media(kind, arg, fresh = false) {
   // Low JPEG quality keeps slow Wi-Fi from choking on screen frames.
   if (kind === "crop") return c.toDataURL();
   const frame = c.toDataURL("image/jpeg", 0.45);
+  // Local last frame always updates, even when the upload is skipped.
+  if (frame) lastValidFrame = frame;
   // Only background (continuous) frames dedupe; a frame asked for
   // directly (tool result, review) always goes through.
   if (arg === "background") {
     const sig = frameSignature(frame);
-    if (sig === lastFrameSig) return "";
+    if (
+      sig === lastFrameSig &&
+      Date.now() - lastFrameSentAt < FRAME_KEEPALIVE_MS
+    )
+      return "";
     lastFrameSig = sig;
   } else {
     lastFrameSig = frameSignature(frame);
   }
-  return frame;
+  lastFrameSentAt = Date.now();
+  return frame || lastValidFrame;
 }
 if ($("updateReadyBtn"))
   $("updateReadyBtn").onclick = () => sky.invoke("installUpdate");

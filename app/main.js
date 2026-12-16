@@ -854,6 +854,30 @@ async function media(kind, arg) {
     ui("media", { id, kind, arg, fresh: driver.gnome && kind === "record" });
   });
 }
+// Instant local frame, no internet: if the bar capture comes back empty
+// (dedup, review, slow renderer), one desktopCapturer thumbnail keeps
+// Gemini Live fed instead of looping on "Missing screen frame".
+async function captureFallbackFrame() {
+  try {
+    const { size } = screen.getPrimaryDisplay();
+    const sources = await desktopCapturer.getSources({
+      types: ["screen"],
+      thumbnailSize: {
+        width: Math.min(size.width, 1280),
+        height: Math.min(size.height, 720),
+      },
+    });
+    const source =
+      sources.find((s) => s.display_id === String(primary().id)) ||
+      sources[0];
+    const jpeg = source?.thumbnail?.toJPEG(60);
+    return jpeg?.length
+      ? "data:image/jpeg;base64," + jpeg.toString("base64")
+      : "";
+  } catch {
+    return "";
+  }
+}
 function mark(s) {
   if (!overlay || overlay.isDestroyed()) return;
   if (!overlay.isVisible()) overlay.setBounds(shared().bounds);
@@ -1390,6 +1414,7 @@ function connect() {
       watchEscape();
       status(text);
     },
+    fallbackFrame: captureFallbackFrame,
     frame: async (background = false) => {
       const token = epoch;
       // Keep the sharing indicator and Stop button visible between commands.
@@ -1397,9 +1422,22 @@ function connect() {
       await settled;
       if (token !== epoch || reviewing()) return "";
       const count = reviewCount();
-      const frame =
+      let frame =
         (background !== true && guard.takeFrame()) ||
-        (await media("frame", background === true ? "background" : undefined));
+        (await media(
+          "frame",
+          background === true ? "background" : undefined,
+        ).catch(() => ""));
+      // A directly requested frame must never come back empty while the
+      // session is alive: one instant local capture fills the gap.
+      // Background dedup ("") stays empty so unchanged screens skip upload.
+      if (
+        background !== true &&
+        !frame &&
+        token === epoch &&
+        !reviewing()
+      )
+        frame = await captureFallbackFrame();
       return token === epoch && count === reviewCount() && !reviewing()
         ? frame
         : "";

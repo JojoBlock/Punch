@@ -21,19 +21,49 @@ function canSendFrame(ws) {
 }
 
 // One capture at a time. Skip unchanged background frames.
-// A tool result must never be paired with a frame taken before the action.
+// The last valid frame stays valid for the whole session: an empty or
+// deduped capture must never throw "Missing Gemini Live screen frame"
+// and kill voice. A fresh fallback capture is tried before reusing it,
+// so a tool result still prefers a frame taken after the action.
 class ScreenStream {
-  constructor(frame, send, error) {
+  constructor(frame, send, error, fallbackFrame) {
     this.frame = frame;
     this.send = send;
     this.error = error;
+    this.fallbackFrame = fallbackFrame;
+    this.lastValidFrame = null;
+    this.previous = null;
     this.lastSent = -Infinity;
     this.controller = new AbortController();
+  }
+  onFrame(frame) {
+    if (typeof frame === "string" && frame.startsWith(jpeg)) {
+      this.lastValidFrame = frame;
+      this.previous = frame;
+      return frame;
+    }
+    return null;
+  }
+  // Fresh frame if possible: retry the normal capture once after a
+  // short wait, then one instant local fallback capture, then the
+  // last valid frame from this session.
+  async readFrame(signal) {
+    let frame = this.onFrame(await this.frame(false).catch(() => ""));
+    if (frame || signal.aborted) return frame;
+    if (typeof this.fallbackFrame === "function") {
+      frame = this.onFrame(await this.fallbackFrame().catch(() => ""));
+      if (frame || signal.aborted) return frame;
+    }
+    await delay(400, null, { signal }).catch(() => {});
+    if (signal.aborted) return null;
+    frame = this.onFrame(await this.frame(false).catch(() => ""));
+    return frame || this.lastValidFrame;
   }
   close() {
     clearTimeout(this.timer);
     this.controller.abort();
     this.previous = null;
+    this.lastValidFrame = null;
   }
   async update(inline = false) {
     const { signal } = this.controller;
@@ -53,30 +83,35 @@ class ScreenStream {
     }
   }
   async capture(signal, inline) {
-    let frame = await this.frame(this.continuous);
+    let frame = this.onFrame(
+      await this.frame(this.continuous).catch(() => ""),
+    );
     // Gemini's ordered content and tool responses accept an inline image.
     // This keeps a new observation tied to the exact request that needs it.
+    // An empty/deduped capture falls back to a fresh local frame, then to
+    // the last valid frame — it never throws the session into a loop.
     if (inline && !signal.aborted) {
-      if (!frame?.startsWith(jpeg))
-        throw Error("Missing Gemini Live screen frame.");
-      this.previous = frame;
+      if (!frame) frame = await this.readFrame(signal);
+      if (signal.aborted) return;
+      if (!frame)
+        throw Error("Paused · Screen frame not ready yet. Ask again.");
       return frame.slice(jpeg.length);
     }
-    if (signal.aborted || !frame || this.previous === frame) return;
+    if (signal.aborted || !frame || this.lastSentFrame === frame) return;
     const wait = this.lastSent + frameInterval - performance.now();
     if (wait > 0) {
       // A just-completed action may still have the same view. In that case
       // we already returned above, without holding up the tool response.
       await delay(Math.ceil(wait), null, { signal }).catch(() => {});
       if (signal.aborted) return;
-      frame = await this.frame(this.continuous);
+      frame =
+        this.onFrame(await this.frame(this.continuous).catch(() => "")) ||
+        frame;
     }
-    if (signal.aborted || !frame || this.previous === frame) return;
-    if (!frame.startsWith(jpeg))
-      throw Error("Gemini Live needs a JPEG screen frame.");
+    if (signal.aborted || this.lastSentFrame === frame) return;
     this.send(frame.slice(jpeg.length));
     this.lastSent = performance.now();
-    this.previous = frame;
+    this.lastSentFrame = frame;
   }
 }
 
@@ -243,6 +278,7 @@ class Gemini {
               if (canSendFrame(this.ws)) this.send(this.wire.image(data));
             },
             (e) => fail(e.message),
+            this.fallbackFrame,
           );
           if (this.streaming) this.startVideo();
           resolve();
@@ -323,7 +359,7 @@ class Gemini {
     const data = await this.screen.update(this.direct);
     if (this.turn !== turn) return;
     if (!this.screen.previous?.startsWith(jpeg))
-      throw Error("Gemini Live needs a JPEG screen frame.");
+      throw Error("Paused · Screen frame not ready yet. Ask again.");
     this.expect(turn, text);
     const hint = this.observe && (await this.observe(this.screen.previous));
     if (this.turn !== turn) return;
@@ -683,4 +719,4 @@ class Gemini {
     this.error(message);
   }
 }
-module.exports = { Gemini, canSendFrame, MAX_BUFFER_BYTES, STALL_TIMEOUT_MS, MAX_RECONNECTS };
+module.exports = { Gemini, ScreenStream, canSendFrame, MAX_BUFFER_BYTES, STALL_TIMEOUT_MS, MAX_RECONNECTS };
