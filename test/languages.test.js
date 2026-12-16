@@ -223,7 +223,7 @@ test("README animations and play previews link to their own players", () => {
     const page = readFileSync(join(root, file), "utf8");
     assert.match(
       page,
-      /href="https:\/\/saadkamal\.github\.io\/tata\/#demo"><img src="(?:docs|\.\.)\/demo\/tata\.gif"/,
+      /href="https:\/\/saadkamal\.github\.io\/punch\/#demo"><img src="(?:docs|\.\.)\/demo\/punch\.gif"/,
       file,
     );
     for (const [demo, anchor] of [
@@ -240,7 +240,7 @@ test("translated READMEs keep installation, provider and support details current
   const downloads = (page) =>
     new Set(
       page.match(
-        /https:\/\/github\.com\/saadkamal\/tata\/releases\/download\/[^)\s"]+/g,
+        /https:\/\/github\.com\/saadkamal\/punch\/releases\/download\/[^)\s"]+/g,
       ),
     );
   const expected = downloads(

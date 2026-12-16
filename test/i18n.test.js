@@ -32,7 +32,7 @@ test("Chinese UI honors the script before the region and survives a second looku
 
 test("Chinese privacy and review prompts preserve recipients, consent and diagnostics", () => {
   const notice =
-    "Opening TATA will stream your mic and primary screen to {provider} until you stop. API charges may apply.";
+    "Opening Punch will stream your mic and primary screen to {provider} until you stop. API charges may apply.";
   for (const [locale, privacy, allow] of [
     [
       "zh-Hans",
@@ -89,10 +89,10 @@ test("the action approval warning covers the risks in every UI language", () => 
 
 test("provider notices preserve dynamic values and privacy details", () => {
   const notice =
-    "Opening TATA will stream your mic and primary screen to {provider} until you stop. API charges may apply.";
+    "Opening Punch will stream your mic and primary screen to {provider} until you stop. API charges may apply.";
   assert.equal(
     translate("en", notice, { provider: "Google" }),
-    "Opening TATA will stream your mic and primary screen to Google until you stop. API charges may apply.",
+    "Opening Punch will stream your mic and primary screen to Google until you stop. API charges may apply.",
   );
   const ko = translate("ko", notice, { provider: "OpenRouter와 Google" });
   assert.match(ko, /중지할 때까지 마이크 음성과 주 화면/);

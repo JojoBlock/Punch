@@ -17,9 +17,9 @@ test("provider settings survive isolation without exposing values to the UI", ()
     AI_GATEWAY_API_KEY: "synthetic-vercel",
     OPENROUTER_API_KEY: "synthetic-openrouter",
     DEEPSEEK_API_KEY: "synthetic-deepseek",
-    TATA_CUSTOM_API_KEY: "synthetic-custom",
-    TATA_CUSTOM_BASE_URL: "https://gateway.example.com/team/v1/",
-    TATA_MODEL: "custom-model",
+    Punch_CUSTOM_API_KEY: "synthetic-custom",
+    Punch_CUSTOM_BASE_URL: "https://gateway.example.com/team/v1/",
+    Punch_MODEL: "custom-model",
     CODEX_API_KEY: "synthetic-codex",
     PATH: "path",
   };
@@ -71,9 +71,9 @@ test("a program launched after startup does not inherit API keys", () => {
   // environment inheritance, including Windows case-insensitive names.
   const env = {
     OPENAI_API_KEY: "sample",
-    TATA_Custom_Api_Key: "sample",
+    Punch_Custom_Api_Key: "sample",
     OTHER_API_KEY: "sample",
-    TATA_WHISPER_PORT: "9178",
+    Punch_WHISPER_PORT: "9178",
   };
   if (process.platform === "win32") env.SystemRoot = process.env.SystemRoot;
   const probe = `
@@ -81,7 +81,7 @@ test("a program launched after startup does not inherit API keys", () => {
     const { execFileSync } = require("node:child_process");
     const settings = takeProviderEnvironment(process.env);
     if (settings.OPENAI_API_KEY !== "sample") process.exit(1);
-    const child = 'if (Object.keys(process.env).some(n => /_api_key$/i.test(n)) || process.env.TATA_WHISPER_PORT !== "9178") process.exit(1)';
+    const child = 'if (Object.keys(process.env).some(n => /_api_key$/i.test(n)) || process.env.Punch_WHISPER_PORT !== "9178") process.exit(1)';
     execFileSync(process.execPath, ["-e", child]);
   `;
   execFileSync(

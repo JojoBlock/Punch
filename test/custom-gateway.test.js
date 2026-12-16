@@ -86,13 +86,13 @@ test("a gateway change clears saved credentials and auto-listening, even on the 
 
 test("a custom environment key only works with its matching API root", () => {
   const env = {
-    TATA_CUSTOM_API_KEY: "only-for-team",
-    TATA_CUSTOM_BASE_URL: root + "/",
+    Punch_CUSTOM_API_KEY: "only-for-team",
+    Punch_CUSTOM_BASE_URL: root + "/",
     OPENAI_API_KEY: "other-provider",
   };
   const config = save({}, {}, env);
   assert.equal(key(config, env), "only-for-team");
-  assert.equal(credentials(config, env).custom.env, "TATA_CUSTOM_API_KEY");
+  assert.equal(credentials(config, env).custom.env, "Punch_CUSTOM_API_KEY");
   assert(!JSON.stringify(credentials(config, env)).includes("only-for-team"));
   assert.throws(() => save(config, { key: "override" }, env), /environment/);
   for (const baseUrl of [root + "/other", "https://another.example.com/v1"]) {
@@ -109,7 +109,7 @@ test("a custom environment key only works with its matching API root", () => {
     "invalid",
     "http://gateway.example.com/team/v1",
   ])
-    assert.equal(key(config, { ...env, TATA_CUSTOM_BASE_URL: base }), "");
+    assert.equal(key(config, { ...env, Punch_CUSTOM_BASE_URL: base }), "");
 });
 
 test("a local gateway gets the transcript, tools and updated image, and cannot redirect the request", async (t) => {

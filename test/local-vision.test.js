@@ -154,7 +154,7 @@ test("closed LocalVision client ignores ask, audio, and repeated fail calls", as
   assert.deepEqual(errors, []);
 });
 
-test("LocalVision gives the model one retry when TATA rejects its steps", async () => {
+test("LocalVision gives the model one retry when Punch rejects its steps", async () => {
   const replies = [
     { answer: "", steps: [{ action: "open", text: "YouTube" }] },
     { answer: "", steps: [{ action: "open", text: "Safari" }] },

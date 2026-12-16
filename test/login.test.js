@@ -5,8 +5,8 @@ const os = require("node:os");
 const path = require("node:path");
 const { Login, LOGIN_FLAG } = require("../app/login");
 
-const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "tata-login-"));
-const desktop = (xdg) => path.join(xdg, "autostart", "tata.desktop");
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "punch-login-"));
+const desktop = (xdg) => path.join(xdg, "autostart", "punch.desktop");
 
 // Read an Exec line the way a session does: unescape the desktop entry string
 // first, then split and unquote the arguments, then resolve field codes.
@@ -44,7 +44,7 @@ const execArgs = (value) => {
 
 test("Linux writes an XDG autostart entry for the AppImage and removes it", () => {
   const xdg = temp();
-  const appimage = "/home/u/Apps/TATA-0.6.3-linux-x64.AppImage";
+  const appimage = "/home/u/Apps/Punch-0.6.3-linux-x64.AppImage";
   const login = new Login({
     platform: "linux",
     env: { XDG_CONFIG_HOME: xdg, APPIMAGE: appimage },
@@ -56,11 +56,11 @@ test("Linux writes an XDG autostart entry for the AppImage and removes it", () =
   const text = fs.readFileSync(desktop(xdg), "utf8");
   assert.match(text, /^\[Desktop Entry\]\n/);
   assert.match(text, /^Type=Application$/m);
-  assert.match(text, /^Name=TATA$/m);
+  assert.match(text, /^Name=Punch$/m);
   assert.match(text, new RegExp(`^Exec="${appimage}" ${LOGIN_FLAG}$`, "m"));
   assert.match(text, /^Terminal=false$/m);
   assert.match(text, /^X-GNOME-Autostart-enabled=true$/m);
-  assert.match(text, /^X-TATA-Managed=true$/m);
+  assert.match(text, /^X-Punch-Managed=true$/m);
   login.set(false);
   assert.equal(login.enabled(), false);
   assert.equal(fs.existsSync(desktop(xdg)), false);
@@ -140,21 +140,21 @@ test("Linux resolves unpackaged Electron, quoting and default XDG home", () => {
     });
 });
 
-test("an entry TATA did not create is preserved and never claimed", () => {
+test("an entry Punch did not create is preserved and never claimed", () => {
   const xdg = temp();
   const file = desktop(xdg);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const mine = [
     "[Desktop Entry]",
     "Type=Application",
-    "Name=TATA",
-    "Exec=/opt/custom/tata --my-own-flag",
+    "Name=Punch",
+    "Exec=/opt/custom/punch --my-own-flag",
     "Hidden=true",
     "",
   ].join("\n");
   fs.writeFileSync(file, mine);
   const login = new Login({ platform: "linux", env: { XDG_CONFIG_HOME: xdg } });
-  // A disabled entry with a custom Exec is not TATA's, so it stays off.
+  // A disabled entry with a custom Exec is not Punch's, so it stays off.
   assert.equal(login.enabled(), false);
   assert.throws(() => login.set(true), /did not create/);
   login.set(false);
@@ -210,7 +210,7 @@ test("a broken autostart path reports an error and stays untouched", (t) => {
   else assert.equal(fs.readFileSync(wrong, "utf8"), "not a folder");
 });
 
-test("a disabled TATA entry reports off and turning it off removes it", () => {
+test("a disabled Punch entry reports off and turning it off removes it", () => {
   const xdg = temp();
   const login = new Login({ platform: "linux", env: { XDG_CONFIG_HOME: xdg } });
   for (const line of ["Hidden=true", "X-GNOME-Autostart-enabled=false"]) {
@@ -220,7 +220,7 @@ test("a disabled TATA entry reports off and turning it off removes it", () => {
       .replace("X-GNOME-Autostart-enabled=true", line);
     fs.writeFileSync(desktop(xdg), entry);
     assert.equal(login.enabled(), false, line);
-    // Turning it on again rewrites a live entry TATA owns.
+    // Turning it on again rewrites a live entry Punch owns.
     login.set(true);
     assert.equal(login.enabled(), true, line);
     fs.writeFileSync(desktop(xdg), entry);
@@ -238,7 +238,7 @@ test("Windows reports an entry disabled in Task Manager as off", () => {
   const login = new Login({
     platform: "win32",
     app,
-    execPath: "C:\\TATA.exe",
+    execPath: "C:\\Punch.exe",
   });
   assert.equal(login.enabled(), false);
 });
@@ -263,7 +263,7 @@ function fakeApp(initial = { openAtLogin: false }) {
 
 test("Windows login items use the packaged executable and --login at get and set", () => {
   const app = fakeApp();
-  const execPath = "C:\\Program Files\\TATA\\TATA.exe";
+  const execPath = "C:\\Program Files\\Punch\\Punch.exe";
   const login = new Login({
     platform: "win32",
     app,
@@ -318,7 +318,7 @@ test("macOS uses Electron mainAppService login item and does not rely on a flag"
   const login = new Login({
     platform: "darwin",
     app,
-    argv: ["/Applications/TATA.app"],
+    argv: ["/Applications/Punch.app"],
   });
   assert.equal(login.available(), true);
   login.set(true);

@@ -7,7 +7,7 @@ const asar = require("@electron/asar");
 const { verifySources } = require("../scripts/verify-sources");
 
 async function fixture(t, extra) {
-  const dir = fs.mkdtempSync(join(tmpdir(), "tata-package-"));
+  const dir = fs.mkdtempSync(join(tmpdir(), "punch-package-"));
   const project = join(dir, "source");
   const archive = join(dir, "app.asar");
   t.after(() => {
@@ -56,9 +56,9 @@ test("packaging rejects private files even when present in the source", async (t
 
 test("packaging verifies external resources against the build inputs", async (t) => {
   const { archive, project } = await fixture(t);
-  const output = join(dirname(archive), "tata.lua");
-  const source = join(project, "tata.lua");
-  const check = () => verifySources(archive, project, ["tata.lua"]);
+  const output = join(dirname(archive), "punch.lua");
+  const source = join(project, "punch.lua");
+  const check = () => verifySources(archive, project, ["punch.lua"]);
   fs.writeFileSync(source, "original");
   fs.copyFileSync(source, output);
   check();

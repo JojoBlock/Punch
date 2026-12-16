@@ -5,7 +5,7 @@ const { translate } = require("../app/i18n");
 const release = (version, ...names) => ({
   tag_name: "v" + version,
   assets: names.map((name) => ({
-    name: name.startsWith("latest") ? name : "TATA-" + version + "-" + name,
+    name: name.startsWith("latest") ? name : "Punch-" + version + "-" + name,
     state: "uploaded",
   })),
 });
@@ -14,7 +14,7 @@ const manifest = {
   version: "0.10.1",
   files: [
     {
-      url: "TATA-0.10.1-mac-arm64.zip",
+      url: "Punch-0.10.1-mac-arm64.zip",
       sha512: Buffer.alloc(64).toString("base64"),
     },
   ],
@@ -89,7 +89,7 @@ function fixture(answers, overrides = {}) {
     request: async (url) => {
       assert.match(
         url,
-        /^https:\/\/api.github.com\/repos\/saadkamal\/tata\/releases\?/,
+        /^https:\/\/api.github.com\/repos\/saadkamal\/punch\/releases\?/,
       );
       return Response.json([mac]);
     },
@@ -140,7 +140,7 @@ test("Chinese update prompts preserve version numbers and the choice to defer", 
     });
     await client.check();
     assert.deepEqual(prompt.buttons, [download, later]);
-    assert.match(prompt.message, /TATA 0\.10\.1/);
+    assert.match(prompt.message, /Punch 0\.10\.1/);
     assert.match(prompt.detail, /0\.6\.2/);
     assert.equal(prompt.cancelId, 1);
     assert.deepEqual(events, []);

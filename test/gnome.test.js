@@ -407,7 +407,7 @@ test("setup explains the GNOME permission", () => {
   assert.equal(state(false).input, "help");
 });
 
-// These rules decide when TATA hands control back.
+// These rules decide when Punch hands control back.
 test("tell the person's input apart from our own", (t) => {
   const code = `
 import importlib.util, sys
