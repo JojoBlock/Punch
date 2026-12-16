@@ -97,6 +97,17 @@ input.oninput = () => {
 $("clear").onclick = () => {
   history.length = 0;
   messages.innerHTML = "";
-  add("punch", "New chat. Ask me anything, or start with Punch to give a command.");
+  sky.invoke("clearChatHistory").catch(() => {});
+  add("punch", "New chat. Ask me anything, or give a command.");
 };
+sky
+  .invoke("chatHistory")
+  .then((saved) => {
+    if (!Array.isArray(saved) || !saved.length) return;
+    for (const m of saved) {
+      history.push({ role: m.role, content: m.content });
+      add(m.role === "assistant" ? "punch" : "user", m.content);
+    }
+  })
+  .catch(() => {});
 input.focus();

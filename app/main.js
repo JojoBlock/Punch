@@ -88,6 +88,7 @@ const {
 } = require("./input-guard");
 const { language, translate } = require("./i18n");
 const chatBackend = require("./chat-backend");
+const { createMemoryStore } = require("./memory");
 let locale = "en";
 const tr = (text, values) => translate(locale, text, values);
 let visibility;
@@ -174,6 +175,7 @@ let bar,
   stopActiveWatch;
 let config = {},
   configPath,
+  memoryStore,
   shortcut,
   barReady = false,
   startedAtLogin = false;
@@ -356,6 +358,7 @@ function settings() {
     slow: !!config.slow,
     reviewMode: config.reviewMode || "all",
     allowedActions: config.allowedActions || {},
+    memoryCount: memoryStore ? memoryStore.getNotes().length : 0,
     shareControls: config.shareControls === true,
     pointerMode: pointerMode(config.pointerMode),
     speed: config.speed || "",
@@ -1012,9 +1015,17 @@ function connect() {
     audioEnabled: !!config.routerAudio,
     localVoice: mode === "chatgpt" && !!config.localVoice,
     language: languageCode(config.language),
-    preferences: [languageInstructions(config.language), config.preferences]
+    preferences: [
+      languageInstructions(config.language),
+      memoryStore?.formatPromptContext({
+        config,
+        provider: provider(),
+        model: modelSettings(config, providerEnv)?.[provider()],
+        includeRecentChat: true,
+      }),
+    ]
       .filter(Boolean)
-      .join("\n"),
+      .join("\n\n"),
     cancel,
     shortcuts,
     workflow: (text) =>
@@ -1097,16 +1108,30 @@ ipcMain.handle("chat", async (event, history) => {
     .slice(-30)
     .map((m) => ({ role: m.role, content: m.content.slice(0, 8000) }));
   const last = clean[clean.length - 1];
+  if (last?.role === "user") memoryStore?.learnFromText(last.content);
+  const saveTurn = (reply) => {
+    if (memoryStore && last?.role === "user" && typeof reply === "string")
+      memoryStore.saveChatHistory([
+        ...memoryStore.getChatHistory(),
+        last,
+        { role: "assistant", content: reply },
+      ]);
+    return reply;
+  };
   // Desktop actions from chat need no wake word: a known local command
   // (for example "open calculator") runs directly; anything else chats.
   if (last?.role === "user") {
     const command = wakeWord(last.content).trim();
     if (!command)
-      return "Yes? Tell Punch what to do, for example: open calculator.";
+      return saveTurn(
+        "Yes? Tell Punch what to do, for example: open calculator.",
+      );
     const { local } = require("./commands");
     if (local(command, config.language)) {
       ipcMain.emit("command", { sender: bar?.webContents }, command);
-      return "Working on it: " + command + ". Watch the Punch bar for progress.";
+      return saveTurn(
+        "Working on it: " + command + ". Watch the Punch bar for progress.",
+      );
     }
   }
   const info = chatBackend.route(
@@ -1116,9 +1141,31 @@ ipcMain.handle("chat", async (event, history) => {
     config.customBaseUrl || "",
   );
   event.sender.send("chat-model", info?.label || "Chat");
-  return chatBackend.chat(clean, info, (text) =>
-    event.sender.send("chat-chunk", text),
+  const extraSystem = memoryStore?.formatPromptContext({
+    config,
+    provider: provider(),
+    model: info?.model,
+    includeRecentChat: false,
+  });
+  const reply = await chatBackend.chat(
+    clean,
+    info,
+    (text) => event.sender.send("chat-chunk", text),
+    fetch,
+    extraSystem,
   );
+  return saveTurn(reply);
+});
+ipcMain.handle("chatHistory", () =>
+  memoryStore ? memoryStore.getChatHistory() : [],
+);
+ipcMain.handle("clearChatHistory", () => {
+  memoryStore?.clearChatHistory();
+  return true;
+});
+setupHandler("clearMemory", () => {
+  memoryStore?.clearMemory();
+  return settings();
 });
 setupHandler("localModels", (_, id) => discover(id));
 setupHandler("localSetup", () => localSetup());
@@ -1363,6 +1410,7 @@ async function waitInputRelease(token) {
 }
 ipcMain.on("command", async (event, input) => {
   if (!input.trim()) return;
+  memoryStore?.learnFromText(input);
   const gated = wakeWord(input);
   if (!gated.trim()) {
     status(tr("Yes? Tell Punch what to do."));
@@ -1504,6 +1552,7 @@ else
     startedAtLogin = login.launchedAtLogin();
     locale = language(app.getPreferredSystemLanguages()[0] || app.getLocale());
     configPath = path.join(app.getPath("userData"), "preferences.json");
+    memoryStore = createMemoryStore(app.getPath("userData"));
     if (driver.gnome) {
       const file = path.join(app.getPath("userData"), "gnome-session");
       driver.portal.token = {

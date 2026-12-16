@@ -50,7 +50,8 @@ async function streamLines(response, onData) {
   }
 }
 
-async function chat(history, routeInfo, onChunk, request = fetch) {
+async function chat(history, routeInfo, onChunk, request = fetch, extraSystem = "") {
+  const systemText = extraSystem ? `${SYSTEM}\n\n${extraSystem}` : SYSTEM;
   if (!routeInfo)
     throw Error(
       "No API key yet. Open Punch Settings, add your Gemini API key, save, then chat here.",
@@ -70,7 +71,7 @@ async function chat(history, routeInfo, onChunk, request = fetch) {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": routeInfo.key },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
+        systemInstruction: { parts: [{ text: systemText }] },
         contents: history.map((m) => ({
           role: m.role === "assistant" ? "model" : "user",
           parts: [{ text: m.content }],
@@ -96,7 +97,7 @@ async function chat(history, routeInfo, onChunk, request = fetch) {
       body: JSON.stringify({
         model: routeInfo.model,
         stream: true,
-        messages: [{ role: "system", content: SYSTEM }, ...history],
+        messages: [{ role: "system", content: systemText }, ...history],
       }),
     });
     if (!response.ok)

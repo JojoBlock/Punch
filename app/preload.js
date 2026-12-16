@@ -42,6 +42,9 @@ contextBridge.exposeInMainWorld("sky", {
         "chat",
         "resetAllowedActions",
         "setAutoListen",
+        "chatHistory",
+        "clearChatHistory",
+        "clearMemory",
       ].includes(name)
     )
       return ipc.invoke(name, ...args);

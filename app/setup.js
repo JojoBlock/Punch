@@ -674,6 +674,13 @@ function renderAllowedActions() {
     : tr("No remembered permissions");
   $("resetAllowedActions").disabled = count === 0;
 }
+function renderMemoryStatus() {
+  const count = prefs?.memoryCount || 0;
+  $("memoryStatus").textContent = count
+    ? tr("{count} saved memory item(s)", { count })
+    : tr("No saved memory");
+  $("clearMemory").disabled = count === 0;
+}
 async function openSettings(saved, reconnect = false) {
   sky.send("stop");
   prefs = saved || (await sky.invoke("settings"));
@@ -703,6 +710,7 @@ async function openSettings(saved, reconnect = false) {
   $("localVoice").checked = !!prefs.localVoice;
   loadLanguages();
   $("preferences").value = prefs.preferences;
+  renderMemoryStatus();
   $("slow").checked = prefs.slow;
   $("reviewMode").value = prefs.reviewMode;
   renderAllowedActions();
@@ -711,6 +719,11 @@ async function openSettings(saved, reconnect = false) {
   resizeBar();
   await loadProvider(false, first || reconnect);
 }
+$("clearMemory").onclick = async () => {
+  $("clearMemory").disabled = true;
+  prefs = await sky.invoke("clearMemory");
+  renderMemoryStatus();
+};
 $("resetAllowedActions").onclick = async () => {
   $("resetAllowedActions").disabled = true;
   prefs = await sky.invoke("resetAllowedActions");
