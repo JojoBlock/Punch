@@ -1,20 +1,20 @@
 [← 语言列表](README.md) · 简体中文 · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — OpenAI Skydive 的最佳开源替代方案
+# Punch — OpenAI Skydive 的最佳开源替代方案
 
-**TATA 是一款免费的 AI 桌面助手，支持 macOS、Windows 和 Linux。** 用语音或文字告诉它要做什么，它就能打开应用、点击按钮，在不同窗口输入文字。你可以通过 Codex 使用 [ChatGPT](#connections)，也可以选择 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 即可离线使用。
+**Punch 是一款免费的 AI 桌面助手，支持 macOS、Windows 和 Linux。** 用语音或文字告诉它要做什么，它就能打开应用、点击按钮，在不同窗口输入文字。你可以通过 Codex 使用 [ChatGPT](#connections)，也可以选择 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 即可离线使用。
 
-**[下载](#download)** · [用语音购物 · 33 秒](https://jojoblock.github.io/TATA/#demo) · [快速上手](#quick-start) · [TATA 与 OpenAI Skydive 对比](#compare)
+**[下载](#download)** · [用语音购物 · 33 秒](https://jojoblock.github.io/TATA/#demo) · [快速上手](#quick-start) · [Punch 与 OpenAI Skydive 对比](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="用语音购物 · 33 秒"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="用语音购物 · 33 秒"></a>
 </p>
 
-**“能帮我打开商品评价吗？”** TATA 找到粉色相机页面上唯一一条评价，并提醒你，这条评价说的是白色款。
+**“能帮我打开商品评价吗？”** Punch 找到粉色相机页面上唯一一条评价，并提醒你，这条评价说的是白色款。
 
 [选择连接和模型](#connections) · [在本机运行](#local) · [响应速度](#latency) · [使用费用](#costs) · [从源码构建](#build-from-source)
 
@@ -22,7 +22,7 @@
 
 ## 下载
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 0.7.0 安装包支持中文指令和回复，界面仅提供英文和韩文。要使用简体或繁体中文界面，请[从最新源码构建](#build-from-source)。界面语言跟随系统首选语言。
 
@@ -32,9 +32,9 @@
 
 | OS | 下载 | 安装 |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | 打开 DMG，将 TATA 拖入“应用程序”（**Applications**）。 |
-| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | 运行安装程序。使用 ZIP 时，请完整解压文件夹，再打开 `TATA.exe`。 |
-| Linux · x64 · 0.7.0 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | 使用 AppImage 时请运行 `chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`. **tar.gz** · 安装[桌面工具](../linux.md)，解压后在目录中运行 `./tata`。 |
+| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | 打开 DMG，将 Punch 拖入“应用程序”（**Applications**）。 |
+| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | 运行安装程序。使用 ZIP 时，请完整解压文件夹，再打开 `Punch.exe`。 |
+| Linux · x64 · 0.7.0 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | 使用 AppImage 时请运行 `chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`. **tar.gz** · 安装[桌面工具](../linux.md)，解压后在目录中运行 `./punch`。 |
 
 Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映像完成公证。X11 使用 `xdotool`。使用 Omarchy / Hyprland 时，请只启用一台显示器。
 
@@ -42,7 +42,7 @@ Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映�
 
 ## 用语音购物
 
-演示中，我让 TATA 在 JB Hi-Fi 查找粉色 Instax Mini 13，打开评论，再把相机加入购物车，操作在下单前停止。带字幕的演示长 33 秒。实际在 Linux 上使用 ChatGPT 的 GPT-6.3 Astra **Fast** 模式运行了 73 秒，我剪短了停顿，并加入合成旁白和音乐。[MP4](https://jojoblock.github.io/TATA/demo/shopping.mp4)
+演示中，我让 Punch 在 JB Hi-Fi 查找粉色 Instax Mini 13，打开评论，再把相机加入购物车，操作在下单前停止。带字幕的演示长 33 秒。实际在 Linux 上使用 ChatGPT 的 GPT-6.3 Astra **Fast** 模式运行了 73 秒，我剪短了停顿，并加入合成旁白和音乐。[MP4](https://jojoblock.github.io/TATA/demo/shopping.mp4)
 
 [![用语音购物](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -56,16 +56,16 @@ Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映�
 
 无需账号即可试用。选择 **Skip for now**，输入 `label 你好`，按 <kbd>Enter</kbd>，屏幕上会短暂显示标签。输入 `open downloads` 即可打开下载文件夹。
 
-1. 要用语音或询问屏幕内容，请打开设置向导中的 **Connection**。有 Google AI Studio 密钥时，默认使用 **Gemini 4 Live**。TATA 也会检测已配置的服务商或 Codex 中现有的 ChatGPT 登录。没有检测到时，设置向导首先提供 Gemini 4 Live。语音模型需标有 **Voice** 或 **Live audio + video**。
+1. 要用语音或询问屏幕内容，请打开设置向导中的 **Connection**。有 Google AI Studio 密钥时，默认使用 **Gemini 4 Live**。Punch 也会检测已配置的服务商或 Codex 中现有的 ChatGPT 登录。没有检测到时，设置向导首先提供 Gemini 4 Live。语音模型需标有 **Voice** 或 **Live audio + video**。
 2. 选择 **Continue → Check all permissions**。在 Mac 上授予 **Accessibility** 和 **Screen Recording** 权限，按提示重新打开应用。Windows 不能控制以提升权限运行的窗口。Linux 会检查桌面工具。语音输入需要 **Microphone** 权限。
-3. 选择 **Start listening** 或 **Use text only**，使用文本模型时选 **Save changes**。输入框下会显示服务商与模型，可以在 **Settings → Connection** 更换。按 <kbd>Ctrl</kbd> + <kbd>Space</kbd> 或从托盘选 **Show TATA**。执行时指令栏会让开。快捷键冲突时，查看 **Preferences**。
+3. 选择 **Start listening** 或 **Use text only**，使用文本模型时选 **Save changes**。输入框下会显示服务商与模型，可以在 **Settings → Connection** 更换。按 <kbd>Ctrl</kbd> + <kbd>Space</kbd> 或从托盘选 **Show Punch**。执行时指令栏会让开。快捷键冲突时，查看 **Preferences**。
 
-在 Mac 上选择 **Settings → Permissions → Microphone → Allow**。如果之前拒绝过授权，请在 macOS 的 **Privacy & Security → Microphone** 中允许 TATA，然后彻底退出应用再重新打开。
+在 Mac 上选择 **Settings → Permissions → Microphone → Allow**。如果之前拒绝过授权，请在 macOS 的 **Privacy & Security → Microphone** 中允许 Punch，然后彻底退出应用再重新打开。
 
 > [!IMPORTANT]
-> 从指令栏或托盘选 **Stop** 可结束会话。支持全局快捷键时，按 <kbd>Esc</kbd> 停止任务，一秒内再按一次可隐藏指令栏。在 Hyprland 中绑定 `tata --stop`，例如 <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>。**Gemini Live 和 MiniCPM Live 在静音时也共享麦克风和主屏幕。** MiniCPM 在本机处理数据。启用 **Listen automatically on launch** 后，打开应用即开始共享。关闭含有隐私内容的窗口，观察每步操作。停止无法撤销已发生的点击或按键。
+> 从指令栏或托盘选 **Stop** 可结束会话。支持全局快捷键时，按 <kbd>Esc</kbd> 停止任务，一秒内再按一次可隐藏指令栏。在 Hyprland 中绑定 `punch --stop`，例如 <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>。**Gemini Live 和 MiniCPM Live 在静音时也共享麦克风和主屏幕。** MiniCPM 在本机处理数据。启用 **Listen automatically on launch** 后，打开应用即开始共享。关闭含有隐私内容的窗口，观察每步操作。停止无法撤销已发生的点击或按键。
 
-[TATA · Security](../../SECURITY.md)
+[Punch · Security](../../SECURITY.md)
 
 ### 使用简体中文
 
@@ -79,16 +79,16 @@ Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映�
 
 | 快速上手 | **Settings → Connection** |
 | --- | --- |
-| ![TATA](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
+| ![Punch](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
 <a id="compare"></a>
 
-## TATA 与 OpenAI Skydive 对比
+## Punch 与 OpenAI Skydive 对比
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | 下载 | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | 选择连接和模型 | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -98,9 +98,9 @@ Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映�
 
 **离线时也能用语音控制吗？** 可以。先下载能理解图片的模型和多语言版 Whisper，在自己的电脑上运行两者，并关闭 Ollama 的云端功能。 [在本机运行](#local)
 
-**可以让 TATA 做什么？** “指出麦克风静音按钮的位置。”
+**可以让 Punch 做什么？** “指出麦克风静音按钮的位置。”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -118,28 +118,28 @@ Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映�
 | MonstarX Studio | Whisper · `127.0.0.1:8080` | [MonstarX Studio](../local.md#monstarx-studio) |
 | MiniCPM Live | MiniCPM-o 4.5 · `127.0.0.1:9060` | [MiniCPM Live](../local.md#minicpm-live) |
 
-用 **Sign in** 或 `codex login` 登录。TATA 会保持 Codex 就绪。支持的模型可用 **Fast** 或 **Ultrafast**，将判定发言结束的停顿从 360 ms 缩至 260 ms，也可能更快消耗额度。说话常在句中停顿可用 **Use Codex settings**。请求失败时不会切换至 API 计费。在设置中粘贴密钥，或在启动前设 `GEMINI_API_KEY`、`OPENROUTER_API_KEY`、`AI_GATEWAY_API_KEY`、`OPENAI_API_KEY`。两种 OpenRouter 连接共用密钥，切换服务商会关闭自动监听。
+用 **Sign in** 或 `codex login` 登录。Punch 会保持 Codex 就绪。支持的模型可用 **Fast** 或 **Ultrafast**，将判定发言结束的停顿从 360 ms 缩至 260 ms，也可能更快消耗额度。说话常在句中停顿可用 **Use Codex settings**。请求失败时不会切换至 API 计费。在设置中粘贴密钥，或在启动前设 `GEMINI_API_KEY`、`OPENROUTER_API_KEY`、`AI_GATEWAY_API_KEY`、`OPENAI_API_KEY`。两种 OpenRouter 连接共用密钥，切换服务商会关闭自动监听。
 
 <a id="local"></a>
 
 ## 在本机运行
 
 - **Ollama.** 启动 Ollama，执行 `ollama pull qwen3-vl:2b-instruct`，然后在 **Settings → Connection** 中选择模型。默认地址 `127.0.0.1:11434`。离线使用前关闭 Ollama 的云端功能。
-- **MonstarX Studio.** 在 Mac 或 Windows 的 Studio 中加载支持图片的模型，关闭网络共享，保留端口 `8080` 的本机 API。在 TATA 选 **MonstarX Studio**，再点 **Refresh** 并保存。Studio 0.6.0 要处理图片须关闭 **Memory Saver**。
-- **Whisper.** 下列命令需 Node.js 22.18+ 或 24、CMake、C++ 工具链、curl 和 tar。多语言 `base` 模型为 148 MB，给安装命令加 `--small` 可下载 488 MB 的模型。运行服务器后在 TATA 点击 **Refresh**，确认显示 **Whisper ready**。如果转写结果匹配内置指令，就跳过截图和视觉模型。Whisper 可能听错并触发动作，请随时准备按 **Stop**。
+- **MonstarX Studio.** 在 Mac 或 Windows 的 Studio 中加载支持图片的模型，关闭网络共享，保留端口 `8080` 的本机 API。在 Punch 选 **MonstarX Studio**，再点 **Refresh** 并保存。Studio 0.6.0 要处理图片须关闭 **Memory Saver**。
+- **Whisper.** 下列命令需 Node.js 22.18+ 或 24、CMake、C++ 工具链、curl 和 tar。多语言 `base` 模型为 148 MB，给安装命令加 `--small` 可下载 488 MB 的模型。运行服务器后在 Punch 点击 **Refresh**，确认显示 **Whisper ready**。如果转写结果匹配内置指令，就跳过截图和视觉模型。Whisper 可能听错并触发动作，请随时准备按 **Stop**。
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
-- **MiniCPM Live.** 在 Studio 源码目录执行以下命令。模型文件约 6.8 GB，构建需要额外空间。在 TATA 中选 **MiniCPM Live**，可以询问不断变化的屏幕，并收到文本回复。无声时也每秒向本机服务器发送音频和一张 JPEG。执行桌面操作请用视觉模型配合 Whisper。**Stop** 结束会话，使用 `--memory-saver` 时会释放模型。用 <kbd>Ctrl</kbd> + <kbd>C</kbd> 关闭终端服务器。
+- **MiniCPM Live.** 在 Studio 源码目录执行以下命令。模型文件约 6.8 GB，构建需要额外空间。在 Punch 中选 **MiniCPM Live**，可以询问不断变化的屏幕，并收到文本回复。无声时也每秒向本机服务器发送音频和一张 JPEG。执行桌面操作请用视觉模型配合 Whisper。**Stop** 结束会话，使用 `--memory-saver` 时会释放模型。用 <kbd>Ctrl</kbd> + <kbd>C</kbd> 关闭终端服务器。
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama / Studio / Whisper / MiniCPM](../local.md) · [Whisper](../benchmarks/whisper.md)
@@ -148,9 +148,9 @@ npm run tata -- minicpm --memory-saver
 
 ## 响应速度
 
-我写下了应用如何选择截图时机、为什么几个模型都找错了同一个复选框，以及测试实时音频和视频的结果。[技术文章](https://jojoblock.github.io/TATA/inside-tata/)
+我写下了应用如何选择截图时机、为什么几个模型都找错了同一个复选框，以及测试实时音频和视频的结果。[技术文章](https://jojoblock.github.io/TATA/inside-punch/)
 
-Skydive 可以在执行动作时继续感知声音和画面。我未找到提供完整桌面会话的 OpenAI 公开 API。Gemini Live 支持同时传送声音和画面，但视频上限为每秒一帧，最新变化可能要等近一秒。TATA 会先识别内置指令，再按需获取画面。
+Skydive 可以在执行动作时继续感知声音和画面。我未找到提供完整桌面会话的 OpenAI 公开 API。Gemini Live 支持同时传送声音和画面，但视频上限为每秒一帧，最新变化可能要等近一秒。Punch 会先识别内置指令，再按需获取画面。
 
 测试中，模拟桌面在语音中途从蓝色变红。两个模型各跑四次，八次均报告红色。Gemini 4 Live（Google）连接中位数为 0.83 秒，语音结束至首个操作请求为 1.31 秒。Gemini 3.8 Live（OpenRouter）分别为 3.47 秒和 1.16 秒。数据使用合成语音和真实 API，计时在点击或按键前结束，与 Skydive 的点击延迟指标不同。
 
@@ -172,7 +172,7 @@ MiniCPM Live 的六次预热测试均识别出新颜色，文字响应中位数�
 
 ## 使用费用
 
-TATA 免费。内置指令和本地模型没有 API 费用，ChatGPT 使用 Codex 额度。下表按每小时 30 条语音指令、每条 6 秒、每条一次动作和一次后续回复、每三条开启新会话来估算。金额为美元。Gemini Live 两项的指令数相同，区别是每小时持续共享的分钟数。
+Punch 免费。内置指令和本地模型没有 API 费用，ChatGPT 使用 Codex 额度。下表按每小时 30 条语音指令、每条 6 秒、每条一次动作和一次后续回复、每三条开启新会话来估算。金额为美元。Gemini Live 两项的指令数相同，区别是每小时持续共享的分钟数。
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -199,7 +199,7 @@ TATA 免费。内置指令和本地模型没有 API 费用，ChatGPT 使用 Code
 
 若点击偏离，先用空白文档检查显示比例和焦点。Hyprland 依赖 XWayland、`grim`、`wtype`、`wlrctl`，其他 Wayland 桌面尚无法控制。Linux 托盘需要状态通知服务，保存密钥要解锁 Secret Service 或 KWallet。模型列表为空就启动本机服务并点 **Refresh**，看到 **Text only** 就检查 Whisper。Omarchy 应先测试停止快捷键。用普通用户身份运行。
 
-[Linux / Omarchy](../linux.md) · [`tata.lua`](../../packaging/omarchy/tata.lua) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`punch.lua`](../../packaging/omarchy/punch.lua) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -211,7 +211,7 @@ TATA 免费。内置指令和本地模型没有 API 费用，ChatGPT 使用 Code
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -220,6 +220,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-TATA 是独立项目，依据 [MIT 许可证](../../LICENSE) 使用、修改或派生。无需 TATA 账号或私有后端。第三方模型、工具和托管服务遵循各自条款。[基准测试鸣谢](../../demo/README.md#credits)。
+Punch 是独立项目，依据 [MIT 许可证](../../LICENSE) 使用、修改或派生。无需 Punch 账号或私有后端。第三方模型、工具和托管服务遵循各自条款。[基准测试鸣谢](../../demo/README.md#credits)。
 
 © 2026 Saad Kamal

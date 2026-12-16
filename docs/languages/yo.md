@@ -1,20 +1,20 @@
 [← Àwọn èdè](README.md) · Yorùbá · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Ètò tó dára jù lọ láti fi rọ́pò OpenAI Skydive tí kóòdù rẹ̀ sì ṣí sí gbogbo ènìyàn
+# Punch — Ètò tó dára jù lọ láti fi rọ́pò OpenAI Skydive tí kóòdù rẹ̀ sì ṣí sí gbogbo ènìyàn
 
-**TATA jẹ́ olùrànlọ́wọ́ AI ọ̀fẹ́ fún macOS, Windows àti Linux.** Fi ohùn tàbí àkọsílẹ̀ sọ fún un pé kí ó ṣí àwọn ohun èlò, tẹ bọ́tìnì, kí ó sì tẹ ọ̀rọ̀ sí orí àwọn fèrèsé ọ̀tọ̀ọ̀tọ̀. Lo [ChatGPT](#connections) nípasẹ̀ Codex tàbí yan [Gemini Live](#connections). Lo [Ollama](#local) àti [Whisper](#local) láti ṣiṣẹ́ láìsí ìkànnì ayélujára.
+**Punch jẹ́ olùrànlọ́wọ́ AI ọ̀fẹ́ fún macOS, Windows àti Linux.** Fi ohùn tàbí àkọsílẹ̀ sọ fún un pé kí ó ṣí àwọn ohun èlò, tẹ bọ́tìnì, kí ó sì tẹ ọ̀rọ̀ sí orí àwọn fèrèsé ọ̀tọ̀ọ̀tọ̀. Lo [ChatGPT](#connections) nípasẹ̀ Codex tàbí yan [Gemini Live](#connections). Lo [Ollama](#local) àti [Whisper](#local) láti ṣiṣẹ́ láìsí ìkànnì ayélujára.
 
-**[Ìgbàsílẹ̀](#download)** · [Rírà pẹ̀lú ohùn · 33 s](https://jojoblock.github.io/TATA/#demo) · [Bí a ṣe bẹ̀rẹ̀](#quick-start) · [Ìfiwéra TATA àti OpenAI Skydive](#compare)
+**[Ìgbàsílẹ̀](#download)** · [Rírà pẹ̀lú ohùn · 33 s](https://jojoblock.github.io/TATA/#demo) · [Bí a ṣe bẹ̀rẹ̀](#quick-start) · [Ìfiwéra Punch àti OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Rírà pẹ̀lú ohùn · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Rírà pẹ̀lú ohùn · 33 s"></a>
 </p>
 
-**“Ṣé o lè fi èrò àwọn oníbàárà hàn mí?”** TATA ṣàkíyèsí pé èrò kan ṣoṣo tó wà lójú ìwé kámẹ́rà aláwọ̀ pọ́ńkì dá lórí èyí tó funfun.
+**“Ṣé o lè fi èrò àwọn oníbàárà hàn mí?”** Punch ṣàkíyèsí pé èrò kan ṣoṣo tó wà lójú ìwé kámẹ́rà aláwọ̀ pọ́ńkì dá lórí èyí tó funfun.
 
 [Àṣẹ inú kọ̀ǹpútà](#commands) · [Yan ìsopọ̀](#connections) · [Àwòṣe inú kọ̀ǹpútà](#local) · [Bí ìdáhùn ṣe yára](#latency) · [Iye owó](#costs) · [Kọ láti inú kóòdù](#build-from-source)
 
@@ -22,13 +22,13 @@
 
 ## Ìgbàsílẹ̀
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Ètò kọ̀ǹpútà | Ìgbàsílẹ̀ | Fífi sí ẹ̀rọ |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | Ṣí DMG, fa TATA sí **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | Ṣí `Setup.exe`. Fún ZIP, tú gbogbo àpò fáìlì náà, ṣí `TATA.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | Fi [irinṣẹ́ ojú iṣẹ́](../linux.md) sí ẹ̀rọ, tú àpò fáìlì, ṣiṣẹ́ `./tata`. Láti ṣiṣẹ́ AppImage (`chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | Ṣí DMG, fa Punch sí **Applications**. |
+| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | Ṣí `Setup.exe`. Fún ZIP, tú gbogbo àpò fáìlì náà, ṣí `Punch.exe`. |
+| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | Fi [irinṣẹ́ ojú iṣẹ́](../linux.md) sí ẹ̀rọ, tú àpò fáìlì, ṣiṣẹ́ `./punch`. Láti ṣiṣẹ́ AppImage (`chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`). |
 
 A fọwọ́ sí àpò Mac àti Windows. Apple fìdí ètò Mac àti àwòrán disiki rẹ̀ múlẹ̀. X11 ń lo `xdotool`. Fún Omarchy, tẹ̀lé ìtọ́sọ́nà Hyprland fún igi tó máa dúró lókè àti àwọn abuja. Hyprland nílò ìbojú kan tó ń ṣiṣẹ́.
 
@@ -43,10 +43,10 @@ A fọwọ́ sí àpò Mac àti Windows. Apple fìdí ètò Mac àti àwòrán d
 ## Bí a ṣe bẹ̀rẹ̀
 
 1. Fún ìdánwò láìsí àkọọ́lẹ̀, yan **Skip for now**. Kọ `label Ẹ káàbọ̀`, tẹ <kbd>Enter</kbd>. Ìkíni náà yóò hàn. Tẹ `open downloads` láti ṣí fódà Downloads.
-2. Fún ohùn tàbí ìbéèrè nípa ìbojú, ṣí **Settings → Connection**. Yan àwòṣe tí ó ní **Voice** tàbí **Live audio + video**. Pẹ̀lú kọ́kọ́rọ́ Google AI Studio, Gemini 4 Live ni àkọ́kọ́. TATA tún lè rí ìwọlé ChatGPT nínú Codex. Yan **Continue → Check all permissions**. Lórí Mac, fún **Accessibility** àti **Screen Recording** láṣẹ, ṣí TATA padà tí a bá ní kí o ṣe bẹ́ẹ̀. Fún **Microphone** láṣẹ fún ohùn. Windows kò lè darí fèrèsé tí a ṣí bí alákóso. Linux máa ṣàyẹ̀wò irinṣẹ́ ojú iṣẹ́.
-3. Yan **Start listening** tàbí **Use text only**. Fún àwòṣe ọ̀rọ̀ kíkọ, tẹ **Save changes**. Olùpèsè àti àwòṣe yóò hàn lábẹ́ ibi tí o ti ń kọ. Ṣí igi pẹ̀lú <kbd>Ctrl</kbd> + <kbd>Space</kbd> tàbí **Show TATA** ní àgbègbè àmì ètò. Igi náà a fara pamọ́ nígbà iṣẹ́. Wo **Preferences** bí abuja bá bá ètò míì jà.
+2. Fún ohùn tàbí ìbéèrè nípa ìbojú, ṣí **Settings → Connection**. Yan àwòṣe tí ó ní **Voice** tàbí **Live audio + video**. Pẹ̀lú kọ́kọ́rọ́ Google AI Studio, Gemini 4 Live ni àkọ́kọ́. Punch tún lè rí ìwọlé ChatGPT nínú Codex. Yan **Continue → Check all permissions**. Lórí Mac, fún **Accessibility** àti **Screen Recording** láṣẹ, ṣí Punch padà tí a bá ní kí o ṣe bẹ́ẹ̀. Fún **Microphone** láṣẹ fún ohùn. Windows kò lè darí fèrèsé tí a ṣí bí alákóso. Linux máa ṣàyẹ̀wò irinṣẹ́ ojú iṣẹ́.
+3. Yan **Start listening** tàbí **Use text only**. Fún àwòṣe ọ̀rọ̀ kíkọ, tẹ **Save changes**. Olùpèsè àti àwòṣe yóò hàn lábẹ́ ibi tí o ti ń kọ. Ṣí igi pẹ̀lú <kbd>Ctrl</kbd> + <kbd>Space</kbd> tàbí **Show Punch** ní àgbègbè àmì ètò. Igi náà a fara pamọ́ nígbà iṣẹ́. Wo **Preferences** bí abuja bá bá ètò míì jà.
 
-Lórí Mac, yan **Settings → Permissions → Microphone → Allow**. Bí a kò bá fún un láṣẹ, gba TATA láàyè ní **Privacy & Security → Microphone** nínú macOS, jáde kúrò nínú ètò náà pátápátá, kí o sì ṣí i padà.
+Lórí Mac, yan **Settings → Permissions → Microphone → Allow**. Bí a kò bá fún un láṣẹ, gba Punch láàyè ní **Privacy & Security → Microphone** nínú macOS, jáde kúrò nínú ètò náà pátápátá, kí o sì ṣí i padà.
 
 ### Lo èdè rẹ
 
@@ -71,11 +71,11 @@ Lórí Mac, yan **Settings → Permissions → Microphone → Allow**. Bí a kò
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Tẹ **Stop** lórí igi tàbí ní àgbègbè àmì ètò láti parí pínpín kí o tó kọ àṣẹ. <kbd>Esc</kbd> dá iṣẹ́ dúró bí abuja bá ṣiṣẹ́. Tẹ̀ ẹ́ lẹ́ẹ̀kejì láàárín ìṣẹ́jú àáyá kan láti bo igi. Lórí Hyprland ṣètò [Super + Alt + Esc](../../packaging/omarchy/tata.lua) tàbí ṣiṣẹ́ `tata --stop`. Ìṣe tó ti ṣẹlẹ̀ kò padà sẹ́yìn.
+Tẹ **Stop** lórí igi tàbí ní àgbègbè àmì ètò láti parí pínpín kí o tó kọ àṣẹ. <kbd>Esc</kbd> dá iṣẹ́ dúró bí abuja bá ṣiṣẹ́. Tẹ̀ ẹ́ lẹ́ẹ̀kejì láàárín ìṣẹ́jú àáyá kan láti bo igi. Lórí Hyprland ṣètò [Super + Alt + Esc](../../packaging/omarchy/punch.lua) tàbí ṣiṣẹ́ `punch --stop`. Ìṣe tó ti ṣẹlẹ̀ kò padà sẹ́yìn.
 
 ## Rírà pẹ̀lú ohùn
 
-Nínú fídíò TATA rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, ó ṣí àyẹ̀wò àwọn oníbàárà, ó sì fi kámẹ́rà sínú agbọ̀n nígbà tí a ní kó ṣe bẹ́ẹ̀. Ìdánwò Linux pẹ̀lú GPT-6.3 Astra àti **Fast** gba ìṣẹ́jú àáyá 73. A gé ìdúró kúrò, a fi ohùn ìtàn àti orin kún un.
+Nínú fídíò Punch rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, ó ṣí àyẹ̀wò àwọn oníbàárà, ó sì fi kámẹ́rà sínú agbọ̀n nígbà tí a ní kó ṣe bẹ́ẹ̀. Ìdánwò Linux pẹ̀lú GPT-6.3 Astra àti **Fast** gba ìṣẹ́jú àáyá 73. A gé ìdúró kúrò, a fi ohùn ìtàn àti orin kún un.
 
 [![Rírà pẹ̀lú ohùn · 33 s](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -85,7 +85,7 @@ Nínú fídíò TATA rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, ó ṣ�
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → àwòrán ẹ̀yìn ojú iṣẹ́ tuntun**](https://jojoblock.github.io/TATA/#stargazing)
 
-### Àwọn fèrèsé TATA
+### Àwọn fèrèsé Punch
 
 | Àṣẹ | Voice |
 | --- | --- |
@@ -97,9 +97,9 @@ Nínú fídíò TATA rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, ó ṣ�
 
 <a id="compare"></a>
 
-## Ìfiwéra TATA àti OpenAI Skydive
+## Ìfiwéra Punch àti OpenAI Skydive
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Ìgbàsílẹ̀ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Yan ìsopọ̀ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +109,9 @@ Nínú fídíò TATA rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, ó ṣ�
 
 **Ṣé mo lè fi ohùn pàṣẹ láìsí íńtánẹ́ẹ̀tì?** Bẹ́ẹ̀ ni. Ṣe ìgbàsílẹ̀ àwòṣe tó lóye àwòrán àti Whisper tó gbọ́ ọ̀pọ̀ èdè. Lo méjèèjì lórí kọ̀ǹpútà rẹ kí o sì pa àwọn iṣẹ́ cloud inú Ollama. [Àwòṣe inú kọ̀ǹpútà](#local)
 
-**Kí ni mo lè ní kí TATA ṣe?** “Fi bọ́tìnì tó ń pa ohùn máìkì hàn mí.”
+**Kí ni mo lè ní kí Punch ṣe?** “Fi bọ́tìnì tó ń pa ohùn máìkì hàn mí.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -138,15 +138,15 @@ Lẹ́yìn ìgbàsílẹ̀ àwòṣe, wọ́n lè ṣiṣẹ́ láìsí ayéluj�
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 **MiniCPM Live** ń lo olupin MiniCPM-o 4.5 lórí kọ̀ǹpútà (nǹkan bí 6.8 GB). Ó ń gba ohùn àti àwòrán kan ní ìṣẹ́jú àáyá kọ̀ọ̀kan bí o tilẹ̀ dákẹ́. Ó ń dáhùn ní kíkọ. Fún títẹ bọ́tìnì tàbí kíkọ pẹ̀lú ohùn, lo àwòṣe àwòrán àti Whisper. Ṣiṣẹ́ àwọn àṣẹ tó tẹ̀lé nínú àpò fáìlì Studio.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper) · [MiniCPM Live](../local.md#minicpm-live)
@@ -173,13 +173,13 @@ Ní M3 Max tó ní 48 GB, Whisper tó ti ṣetán béèrè yíyí ojú ìwé l�
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[TATA](https://jojoblock.github.io/TATA/inside-tata/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Punch](https://jojoblock.github.io/TATA/inside-punch/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Iye owó
 
-TATA jẹ́ ọ̀fẹ́. Àṣẹ àti àwòṣe inú kọ̀ǹpútà kò ná owó API. ChatGPT ń lo ìpín Codex. Ìṣírò USD ní àṣẹ 30 tó gba ìṣẹ́jú àáyá mẹ́fà ní wákàtí kan, ìṣe àti ìtẹ̀lé fún àṣẹ kọ̀ọ̀kan, àti ìpàdé tuntun lẹ́yìn àṣẹ mẹ́ta. Ìlà Gemini Live méjì yàtọ̀ ní ìgbà pínpín.
+Punch jẹ́ ọ̀fẹ́. Àṣẹ àti àwòṣe inú kọ̀ǹpútà kò ná owó API. ChatGPT ń lo ìpín Codex. Ìṣírò USD ní àṣẹ 30 tó gba ìṣẹ́jú àáyá mẹ́fà ní wákàtí kan, ìṣe àti ìtẹ̀lé fún àṣẹ kọ̀ọ̀kan, àti ìpàdé tuntun lẹ́yìn àṣẹ mẹ́ta. Ìlà Gemini Live méjì yàtọ̀ ní ìgbà pínpín.
 
 | Ìsopọ̀ | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -206,7 +206,7 @@ Lo Node.js 24 àti npm. Lórí Linux, kọ́kọ́ fi [irinṣẹ́ ojú iṣẹ
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -217,4 +217,4 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-TATA jẹ́ iṣẹ́ olómìnira lábẹ́ ìwé àṣẹ MIT. O lè lò ó, yí i padà, tàbí ṣe ẹ̀dà tirẹ̀. Kò nílò àkọọ́lẹ̀ TATA tàbí olupin àdáni. Àwọn iṣẹ́ àti àwòṣe ẹlòmíràn ní òfin tiwọn. Ẹ̀tọ́ ẹ̀dà 2026 Saad Kamal àti àwọn olùkópa TATA.
+Punch jẹ́ iṣẹ́ olómìnira lábẹ́ ìwé àṣẹ MIT. O lè lò ó, yí i padà, tàbí ṣe ẹ̀dà tirẹ̀. Kò nílò àkọọ́lẹ̀ Punch tàbí olupin àdáni. Àwọn iṣẹ́ àti àwòṣe ẹlòmíràn ní òfin tiwọn. Ẹ̀tọ́ ẹ̀dà 2026 Saad Kamal àti àwọn olùkópa Punch.
