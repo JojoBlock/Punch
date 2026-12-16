@@ -20,9 +20,33 @@ function geminiTextModel(chosen) {
   return model;
 }
 
+const OFFLINE_MESSAGE =
+  "Internet/API unavailable right now. Offline commands like " +
+  "'open chrome', 'chrome kholo', 'volume up', 'awaz badhao', " +
+  "'screenshot', or 'find <file>' still work!";
+
+// Local Deep Learning fallback: Ollama on the user's own laptop.
+// No API key, no internet. Optional — install from ollama.com and
+// run: ollama pull qwen2.5:1.5b (~1 GB, runs on 8 GB RAM, CPU only).
+function ollamaRoute(models) {
+  const port = process.env.Punch_OLLAMA_PORT || "11434";
+  const model = models?.ollamaChat || "qwen2.5:1.5b";
+  return {
+    kind: "openai",
+    provider: "ollama",
+    key: "ollama",
+    model,
+    url: `http://127.0.0.1:${port}/v1/chat/completions`,
+    label: "Ollama (offline) · " + model,
+  };
+}
+
 // Pick a text-chat route from whichever key the user already saved.
-// Returns null when no usable key exists.
+// With no cloud key, fall back to local Ollama so chat still works
+// offline; if Ollama is not running either, chat() returns the
+// friendly offline message instead of crashing.
 function route(provider, keyFor, models, customBaseUrl) {
+  if (provider === "ollama") return ollamaRoute(models);
   const candidates = [provider, "gemini", "openrouter", "api", "deepseek", "vercel", "custom", "routerlive"];
   for (const id of [...new Set(candidates)]) {
     const key = keyFor(id);
@@ -42,7 +66,7 @@ function route(provider, keyFor, models, customBaseUrl) {
     if (id === "custom" && customBaseUrl)
       return { kind: "openai", key, model: models?.custom || "", url: customBaseUrl.replace(/\/$/, "") + "/chat/completions", label: "Custom API" };
   }
-  return null;
+  return ollamaRoute(models);
 }
 
 async function streamLines(response, onData) {
@@ -62,12 +86,12 @@ async function streamLines(response, onData) {
   }
 }
 
-async function chat(history, routeInfo, onChunk, request = fetch, extraSystem = "") {
+async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
   const systemText = extraSystem ? `${SYSTEM}\n\n${extraSystem}` : SYSTEM;
-  if (!routeInfo)
-    throw Error(
-      "No API key yet. Open Punch Settings, add your Gemini API key, save, then chat here.",
-    );
+  if (!routeInfo) {
+    onChunk?.(OFFLINE_MESSAGE);
+    return OFFLINE_MESSAGE;
+  }
   let full = "";
   const emit = (text) => {
     if (!text) return;
@@ -140,4 +164,47 @@ async function chat(history, routeInfo, onChunk, request = fetch, extraSystem = 
   return full;
 }
 
-module.exports = { chat, route, SYSTEM, geminiTextModel, GEMINI_TEXT_FALLBACKS };
+const isNetworkError = (error) =>
+  error instanceof TypeError ||
+  /fetch failed|ECONNREFUSED|ENOTFOUND|ETIMEDOUT|network/i.test(
+    String(error?.message || error),
+  );
+
+// Cloud first when a key exists; on offline/network failure retry once
+// against local Ollama; if that is not running either, friendly
+// offline message — Punch never crashes or blocks offline commands.
+async function chat(history, routeInfo, onChunk, request = fetch, extraSystem = "") {
+  try {
+    return await chatOnce(history, routeInfo, onChunk, request, extraSystem);
+  } catch (error) {
+    if (routeInfo?.provider === "ollama" || !isNetworkError(error)) {
+      if (routeInfo?.provider === "ollama" && isNetworkError(error)) {
+        onChunk?.(OFFLINE_MESSAGE);
+        return OFFLINE_MESSAGE;
+      }
+      throw error;
+    }
+    try {
+      return await chatOnce(
+        history,
+        ollamaRoute(),
+        onChunk,
+        request,
+        extraSystem,
+      );
+    } catch {
+      onChunk?.(OFFLINE_MESSAGE);
+      return OFFLINE_MESSAGE;
+    }
+  }
+}
+
+module.exports = {
+  chat,
+  route,
+  ollamaRoute,
+  OFFLINE_MESSAGE,
+  SYSTEM,
+  geminiTextModel,
+  GEMINI_TEXT_FALLBACKS,
+};

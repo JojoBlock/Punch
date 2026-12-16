@@ -95,6 +95,7 @@ const {
 const { language, translate } = require("./i18n");
 const chatBackend = require("./chat-backend");
 const { createMemoryStore } = require("./memory");
+const { createHabitML } = require("./habit-ml");
 let locale = "en";
 const tr = (text, values) => translate(locale, text, values);
 let visibility;
@@ -147,7 +148,12 @@ function setupHandler(name, fn) {
   if (!waylandOnly) ipcMain.handle(name, fn);
 }
 setupHandler("account", (_, login) => account(login));
-const shortcuts = new LocalCommands();
+// Offline habit ML (Hinglish intents + learned aliases), created in
+// whenReady once userData is known. Resolver reads it lazily.
+let habitML;
+const shortcuts = new LocalCommands(undefined, (text) =>
+  habitML?.matchHinglish(text),
+);
 // Keep overlay bounds and input transparency under XWayland. Hyprland handles
 // actual input and capture, including native Wayland clients.
 // GNOME does the same through its desktop portal.
@@ -786,6 +792,114 @@ async function openProgram(name) {
     });
   else await shell.openExternal(target);
 }
+// Offline-first actions (Problem 7): close / volume / screenshot /
+// find / search with no API key and no internet. Text is validated in
+// commands.js (safe names only), and every call uses execFile with an
+// argument array — never a shell string built from user input.
+async function offlineAction(text) {
+  const run = (file, args) =>
+    promisify(execFile)(file, args, { windowsHide: true }).then(
+      () => true,
+      () => false,
+    );
+  const win = process.platform === "win32";
+  if (text === "volume up" || text === "volume down" || text === "mute" || text === "unmute") {
+    if (win) {
+      // WScript.Shell media keys: 175 up, 174 down, 173 mute toggle.
+      const code = text === "volume up" ? 175 : text === "volume down" ? 174 : 173;
+      const ok = await run("powershell.exe", [
+        "-NoProfile",
+        "-Command",
+        `(New-Object -ComObject WScript.Shell).SendKeys([char]${code})`,
+      ]);
+      if (!ok) throw Error("Could not change the volume.");
+    } else if (mac) {
+      const script =
+        text === "mute"
+          ? "set volume output muted true"
+          : text === "unmute"
+            ? "set volume output muted false"
+            : `set volume output volume ((output volume of (get volume settings)) ${text === "volume up" ? "+" : "-"} 10)`;
+      if (!(await run("/usr/bin/osascript", ["-e", script])))
+        throw Error("Could not change the volume.");
+    } else {
+      const arg =
+        text === "mute"
+          ? "1"
+          : text === "unmute"
+            ? "0"
+            : text === "volume up"
+              ? "+10%"
+              : "-10%";
+      const ok =
+        text === "mute" || text === "unmute"
+          ? await run("pactl", ["set-sink-mute", "@DEFAULT_SINK@", arg])
+          : await run("pactl", ["set-sink-volume", "@DEFAULT_SINK@", arg]);
+      if (!ok) throw Error("Could not change the volume.");
+    }
+    return tr("Done");
+  }
+  if (text === "screenshot") {
+    if (win) {
+      // Windows Snipping Tool overlay (Win+Shift+S equivalent).
+      await shell.openExternal("ms-screenclip:");
+    } else if (mac) {
+      await run("/usr/sbin/screencapture", ["-i", "-c"]);
+    } else {
+      await driver.press("shift+printscreen").catch(() => {});
+    }
+    return tr("Done");
+  }
+  const [verb, ...rest] = text.split(" ");
+  const target = rest.join(" ");
+  if (verb === "close") {
+    if (win) {
+      const exe =
+        Object.hasOwn(programs, target) && programs[target][1].endsWith(".exe")
+          ? programs[target][1]
+          : target.replace(/\s+/g, "") + ".exe";
+      if (!(await run("taskkill.exe", ["/IM", exe, "/F"])))
+        throw Error("Could not close " + target + ". Is it running?");
+    } else if (mac) {
+      const appName = Object.hasOwn(programs, target)
+        ? programs[target][0]
+        : target;
+      if (
+        !(await run("/usr/bin/osascript", [
+          "-e",
+          `tell application "${appName.replace(/"/g, "")}" to quit`,
+        ]))
+      )
+        throw Error("Could not close " + target + ". Is it running?");
+    } else if (!(await run("pkill", ["-x", target]))) {
+      throw Error("Could not close " + target + ". Is it running?");
+    }
+    return tr("Done");
+  }
+  if (verb === "find") {
+    if (win) {
+      const ok = await run("explorer.exe", [
+        "search-ms:query=" + encodeURIComponent(target),
+      ]);
+      // Explorer returns non-zero even when the search window opens.
+      void ok;
+    } else if (mac) {
+      await run("/usr/bin/open", [
+        "x-apple-find://?query=" + encodeURIComponent(target),
+      ]);
+    } else {
+      await shell.openPath(app.getPath("home"));
+    }
+    return tr("Done");
+  }
+  if (verb === "search") {
+    await shell.openExternal(
+      "https://www.google.com/search?q=" + encodeURIComponent(target),
+    );
+    return tr("Done");
+  }
+  throw Error("Unsupported offline command");
+}
 let executing;
 async function act(steps, localOnly = false) {
   validate(steps);
@@ -845,7 +959,7 @@ async function execute(steps, localOnly, resolveStep) {
     if (token !== epoch) throw Error("Cancelled");
     const pointerInput = a.includes("click") || a === "scroll";
     let observed;
-    if (!["label", "line", "box", "open", "record"].includes(a))
+    if (!["label", "line", "box", "open", "offline", "record"].includes(a))
       observed = await check(false, a === "type" || a === "press");
     status(tr(a.replaceAll("_", " ") + "…"));
     // Approval may move the pointer. Preserve the original destination for
@@ -911,6 +1025,10 @@ async function execute(steps, localOnly, resolveStep) {
       if (!localOnly) await delay(220);
       await verify();
       if (guard.unverified) break;
+      continue;
+    }
+    if (a === "offline") {
+      result = await offlineAction(s.text);
       continue;
     }
     if (a === "wait") {
@@ -1184,7 +1302,13 @@ ipcMain.handle("chat", async (event, history) => {
         "Yes? Tell Punch what to do, for example: open calculator.",
       );
     const { local } = require("./commands");
-    if (local(command, config.language)) {
+    // Local/offline commands run even with no API key and no internet.
+    if (
+      local(command, config.language, process.platform, (text) =>
+        habitML?.matchHinglish(text),
+      )
+    ) {
+      habitML?.record(habitML.matchHinglish(command) || command);
       ipcMain.emit("command", { sender: bar?.webContents }, command);
       return saveTurn(
         "Working on it: " + command + ". Watch the Punch bar for progress.",
@@ -1481,6 +1605,10 @@ ipcMain.on("command", async (event, input) => {
     command === undefined
       ? shortcuts.match(input, config.language)
       : { action: "numbers", command };
+  // Learn habits from every local command; local steps below never
+  // require an API key or internet (only model requests do).
+  if (step && step.action !== "numbers")
+    habitML?.record(habitML.matchHinglish(input) || input);
   const target = !step && pointTarget(input, config.language);
   const saved = isWorkflow(input);
   if (!saved && !step && !configured() && !target) {
@@ -1610,6 +1738,7 @@ else
     locale = language(app.getPreferredSystemLanguages()[0] || app.getLocale());
     configPath = path.join(app.getPath("userData"), "preferences.json");
     memoryStore = createMemoryStore(app.getPath("userData"));
+    habitML = createHabitML(app.getPath("userData"));
     if (driver.gnome) {
       const file = path.join(app.getPath("userData"), "gnome-session");
       driver.portal.token = {

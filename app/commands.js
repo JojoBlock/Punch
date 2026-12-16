@@ -3,6 +3,7 @@ const path = require("node:path");
 const { spawn, execFile } = require("node:child_process");
 const { quickCommand } = require("./languages");
 const { shortcut } = require("./shortcuts");
+const { matchHinglish } = require("./habit-ml");
 const folders = ["desktop", "downloads", "documents", "pictures", "videos"];
 const programs = {
   calendar: ["Calendar", "outlookcal:"],
@@ -83,7 +84,33 @@ const chineseCommands = (language = "auto") =>
   ["auto", "zh", "zh-Hans", "zh-Hant"].includes(language);
 const arrows = { 左: "left", 右: "right", 上: "up", 下: "down" };
 
-function local(input, language, platform = process.platform) {
+// Close / volume / screenshot / find / search / copy / paste, offline.
+// Returns an "offline" step for main.js, or null. Safe names only, so
+// nothing here can inject shell commands.
+function offlineCommand(text, platform = process.platform) {
+  const close = /^close (?:(?:my|the) )?(.+?)$/.exec(text);
+  if (close) {
+    const name = appName(close[1]);
+    if (Object.hasOwn(programs, name) || safeAppName(name))
+      return { action: "offline", text: "close " + name };
+    return null;
+  }
+  if (/^volume (up|down)$/.test(text) || text === "mute" || text === "unmute")
+    return { action: "offline", text };
+  if (text === "screenshot" || text === "take screenshot")
+    return { action: "offline", text: "screenshot" };
+  if (text === "copy") return { action: "press", text: "primary+c" };
+  if (text === "paste") return { action: "press", text: "primary+v" };
+  const find = /^find (.+)$/.exec(text);
+  if (find && safeAppName(find[1]))
+    return { action: "offline", text: "find " + find[1] };
+  const search = /^search (.+)$/.exec(text);
+  if (search && search[1].length <= 200 && !/[<>]/.test(search[1]))
+    return { action: "offline", text: "search " + search[1] };
+  return null;
+}
+
+function local(input, language, platform = process.platform, hinglish) {
   const typed = /^type ([\s\S]+)$/i.exec(input.trimStart());
   if (typed && typed[1].trim()) return { action: "type", text: typed[1] };
   const label = /^label ([\s\S]+)$/i.exec(input.trim());
@@ -105,6 +132,10 @@ function local(input, language, platform = process.platform) {
     )
       return { action: "open", text: name };
   }
+  // Offline-first commands (Problem 7): no API key, no internet needed.
+  // They run through the "offline" action in main.js.
+  const offline = offlineCommand(text, platform);
+  if (offline) return offline;
   const step = shortcut(text, platform);
   if (step) return step;
   // Keep punctuation keys (press primary+.) intact.
@@ -114,14 +145,21 @@ function local(input, language, platform = process.platform) {
   if (text === "click") return { action: "click" };
   const record = /^record (\d+)(?: seconds?)?$/.exec(text);
   if (record) return { action: "record", seconds: +record[1] };
-  return quickCommand(input, language);
+  const quick = quickCommand(input, language);
+  if (quick) return quick;
+  // Hinglish offline ML: "chrome kholo" -> "open chrome", then re-run.
+  // Learned aliases (habitML) win when main.js passes its resolver.
+  const mapped = (hinglish || matchHinglish)(text);
+  if (mapped && mapped !== text) return local(mapped, language, platform);
+  return undefined;
 }
 
 // Resolve a short follow-up only after a successful local scroll. Never infer
 // clicks, target coordinates, or a direction from a model's previous actions.
 class LocalCommands {
-  constructor(now = () => performance.now()) {
+  constructor(now = () => performance.now(), hinglish) {
     this.now = now;
+    this.hinglish = hinglish;
   }
   reset() {
     this.previous = null;
@@ -141,7 +179,7 @@ class LocalCommands {
           )))
     )
       return { action: "scroll", dy: previous.direction * 200 };
-    return local(input, language);
+    return local(input, language, process.platform, this.hinglish);
   }
   completed(step) {
     if (step.action === "scroll" && step.dy)
@@ -229,6 +267,7 @@ async function launchWindowsApp(rawName) {
 
 const actions = [
   "open",
+  "offline",
   "move",
   "click",
   "double_click",
@@ -293,10 +332,17 @@ function validate(steps, platform = process.platform) {
     if (!s || !actions.includes(s.action)) throw Error("Unsupported action");
     const { action: a, x, y, w, h } = s;
     if (
-      ["open", "type", "press", "label"].includes(a) &&
+      ["open", "offline", "type", "press", "label"].includes(a) &&
       (typeof s.text !== "string" || !s.text || s.text.length > 5000)
     )
       throw Error("Invalid text");
+    if (
+      a === "offline" &&
+      !/^(close [\p{L}\p{N}][\p{L}\p{N} ._-]{0,60}|volume (up|down)|mute|unmute|screenshot|find [\p{L}\p{N}][\p{L}\p{N} ._-]{0,60}|search [^<>]{1,200})$/u.test(
+        s.text,
+      )
+    )
+      throw Error("Unsupported offline command");
     if (a === "open") {
       const name = appName(s.text);
       // Unknown but safe names are tried by the Windows app finder.
@@ -340,6 +386,7 @@ module.exports = {
   withoutCommandPrefix,
   wakeWord,
   local,
+  offlineCommand,
   LocalCommands,
   programs,
   folders,
