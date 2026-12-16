@@ -40,9 +40,12 @@ header small { color: #9a9a9a; font-size: 12px; }
 .row.user .avatar { background: #444; }
 .bubble {
   padding: 10px 14px; border-radius: 18px; white-space: pre-wrap;
-  word-break: break-word; max-width: 85%;
+  word-break: normal; overflow-wrap: break-word; max-width: 85%;
 }
-.row.user .bubble { background: #2f2f2f; border-bottom-right-radius: 6px; }
+.row.user .bubble {
+  background: #2f2f2f; border-bottom-right-radius: 6px;
+  min-width: 96px; max-width: min(85%, 560px);
+}
 .row.punch .bubble { background: transparent; padding-left: 2px; }
 .name { font-size: 12px; color: #9a9a9a; margin-bottom: 2px; }
 .row.user .name { text-align: right; }

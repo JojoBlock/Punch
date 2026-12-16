@@ -7,6 +7,19 @@ const SYSTEM =
   "on their computer, tell them to type the command directly, " +
   "for example: open calculator.";
 
+const GEMINI_TEXT_FALLBACKS = ["gemini-2.5-flash", "gemini-2.0-flash"];
+
+// Live/voice models (for example
+// gemini-2.5-flash-native-audio-preview-12-2025) cannot answer the
+// text streamGenerateContent API and return HTTP 400. Map any of them
+// to a working text model for chat.
+function geminiTextModel(chosen) {
+  const model = String(chosen || "").trim();
+  if (!model || /live|native-audio|audio|dialog/i.test(model))
+    return GEMINI_TEXT_FALLBACKS[0];
+  return model;
+}
+
 // Pick a text-chat route from whichever key the user already saved.
 // Returns null when no usable key exists.
 function route(provider, keyFor, models, customBaseUrl) {
@@ -15,8 +28,7 @@ function route(provider, keyFor, models, customBaseUrl) {
     const key = keyFor(id);
     if (!key) continue;
     if (id === "gemini" || id === "routerlive") {
-      const chosen = models?.gemini || "";
-      const model = /live/i.test(chosen) || !chosen ? "gemini-2.5-flash" : chosen;
+      const model = geminiTextModel(models?.gemini);
       return { kind: "gemini", key, model, label: "Gemini · " + model };
     }
     if (id === "openrouter")
@@ -63,30 +75,45 @@ async function chat(history, routeInfo, onChunk, request = fetch, extraSystem = 
     onChunk?.(text);
   };
   if (routeInfo.kind === "gemini") {
-    const url =
-      "https://generativelanguage.googleapis.com/v1beta/models/" +
-      encodeURIComponent(routeInfo.model) +
-      ":streamGenerateContent?alt=sse";
-    const response = await request(url, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": routeInfo.key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemText }] },
-        contents: history.map((m) => ({
-          role: m.role === "assistant" ? "model" : "user",
-          parts: [{ text: m.content }],
-        })),
-      }),
+    const body = JSON.stringify({
+      systemInstruction: { parts: [{ text: systemText }] },
+      contents: history.map((m) => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.content }],
+      })),
     });
-    if (!response.ok)
-      throw Error("Gemini chat failed (" + response.status + "). Check your API key in Settings.");
-    await streamLines(response, (data) => {
-      try {
-        const json = JSON.parse(data);
-        for (const part of json.candidates?.[0]?.content?.parts || [])
-          emit(part.text);
-      } catch {}
-    });
+    // Try the mapped text model first; on a model error (400/404)
+    // silently fall back to known working text models.
+    const models = [
+      ...new Set([geminiTextModel(routeInfo.model), ...GEMINI_TEXT_FALLBACKS]),
+    ];
+    let lastStatus = 0;
+    for (const model of models) {
+      const url =
+        "https://generativelanguage.googleapis.com/v1beta/models/" +
+        encodeURIComponent(model) +
+        ":streamGenerateContent?alt=sse";
+      const response = await request(url, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": routeInfo.key },
+        body,
+      });
+      if (!response.ok) {
+        lastStatus = response.status;
+        if (response.status === 400 || response.status === 404) continue;
+        throw Error("Gemini chat failed (" + response.status + "). Check your API key in Settings.");
+      }
+      await streamLines(response, (data) => {
+        try {
+          const json = JSON.parse(data);
+          for (const part of json.candidates?.[0]?.content?.parts || [])
+            emit(part.text);
+        } catch {}
+      });
+      break;
+    }
+    if (!full.trim() && lastStatus)
+      throw Error("Gemini chat failed (" + lastStatus + "). Check your API key in Settings.");
   } else {
     const response = await request(routeInfo.url, {
       method: "POST",
@@ -113,4 +140,4 @@ async function chat(history, routeInfo, onChunk, request = fetch, extraSystem = 
   return full;
 }
 
-module.exports = { chat, route, SYSTEM };
+module.exports = { chat, route, SYSTEM, geminiTextModel, GEMINI_TEXT_FALLBACKS };
