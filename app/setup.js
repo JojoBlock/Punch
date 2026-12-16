@@ -208,7 +208,7 @@ function updateCustomRoot() {
   $("key").placeholder = fromEnv
     ? tr("Using {variable}", { variable: "Punch_CUSTOM_API_KEY" })
     : saved
-      ? tr("Saved in your key store")
+      ? tr("•••••••• Saved — leave blank to keep it")
       : remove
         ? tr("Key will be removed on save")
         : tr("Leave blank if no key is required");
@@ -379,7 +379,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
     $("key").placeholder = cred.env
       ? tr("Using {variable}", { variable: cred.env })
       : cred.saved
-        ? tr("Saved in your key store")
+        ? tr("•••••••• Saved — leave blank to keep it")
         : id === "vercel"
           ? tr("Paste your AI Gateway key")
           : id === "gemini"

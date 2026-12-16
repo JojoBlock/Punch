@@ -186,6 +186,25 @@ let config = {},
   shortcut,
   barReady = false,
   startedAtLogin = false;
+// Write preferences atomically and keep a backup, so a crash or power loss
+// mid-write can never corrupt preferences.json and lose the saved API key.
+function writeConfig(next = config) {
+  if (!configPath) return;
+  const tmp = configPath + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(next), { mode: 0o600 });
+  fs.renameSync(tmp, configPath);
+  try {
+    fs.copyFileSync(configPath, configPath + ".bak");
+  } catch {}
+}
+function readConfigFile(file) {
+  try {
+    const saved = JSON.parse(fs.readFileSync(file, "utf8"));
+    return saved && typeof saved === "object" ? saved : null;
+  } catch {
+    return null;
+  }
+}
 const ui = (name, data) =>
   bar && !bar.isDestroyed() && bar.webContents.send("ui", name, data);
 const status = (text) => ui("status", text);
@@ -242,7 +261,7 @@ const guard = new Guard({
           [type]: true,
         };
         config = { ...config, allowedActions };
-        fs.writeFileSync(configPath, JSON.stringify(config), { mode: 0o600 });
+        writeConfig(config);
       }
     }
     if (allowed && keyboard && driver.waitForApprovalRelease) {
@@ -330,7 +349,7 @@ setupHandler("installUpdate", () => updates.installReady());
 setupHandler("pointerMode", (_, mode) => {
   if (mode !== pointerMode(mode)) throw Error("Unknown pointer tolerance.");
   const next = { ...config, pointerMode: mode };
-  fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
+  writeConfig(next);
   config = next;
 });
 setupHandler("startAtLogin", (_, enabled) => {
@@ -340,7 +359,7 @@ setupHandler("startAtLogin", (_, enabled) => {
 });
 setupHandler("automaticUpdates", (_, enabled) => {
   const next = { ...config, automaticUpdates: enabled === true };
-  fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
+  writeConfig(next);
   config = next;
   updates.schedule(next.automaticUpdates);
 });
@@ -575,9 +594,7 @@ function updateTrayMenu() {
           if (voice) {
             config = { ...config, autoListen: false };
             if (configPath)
-              fs.writeFileSync(configPath, JSON.stringify(config), {
-                mode: 0o600,
-              });
+              writeConfig(config);
             stop();
           } else {
             show();
@@ -1224,13 +1241,13 @@ setupHandler("getKey", (_, id) => {
 });
 setupHandler("resetAllowedActions", () => {
   const next = { ...config, allowedActions: {} };
-  fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
+  writeConfig(next);
   config = next;
   return settings();
 });
 setupHandler("setAutoListen", (_, enabled) => {
   const next = { ...config, autoListen: !!enabled };
-  fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
+  writeConfig(next);
   config = next;
   return !!config.autoListen;
 });
@@ -1241,7 +1258,7 @@ setupHandler("save", (_, prefs) => {
     next.routerAudio = entry?.audio ?? prefs.model === defaults.openrouter;
     if (!next.routerAudio) next.autoListen = false;
   }
-  fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
+  writeConfig(next);
   config = next;
   stop();
   return settings();
@@ -1330,7 +1347,7 @@ ipcMain.handle("voice", async (_, automatic = false) => {
   if (!automatic && !config.autoListen) {
     config = { ...config, autoListen: true };
     if (configPath)
-      fs.writeFileSync(configPath, JSON.stringify(config), { mode: 0o600 });
+      writeConfig(config);
   }
   updateTrayMenu();
   ui("busy", false);
@@ -1604,14 +1621,30 @@ else
         if (busy || voice) stop(message);
       };
     }
-    if (fs.existsSync(configPath)) {
-      try {
-        const saved = JSON.parse(fs.readFileSync(configPath, "utf8"));
-        if (saved && typeof saved === "object")
-          config = waylandOnly ? { language: saved.language } : saved;
-      } catch {
-        console.warn("Could not read preferences. Using defaults.");
+    // Renames (Opensky -> TATA -> Punch) change Electron's userData folder,
+    // which made a saved API key look deleted. Import the old preferences
+    // once when Punch has none of its own yet.
+    if (!fs.existsSync(configPath)) {
+      const appData = path.dirname(app.getPath("userData"));
+      for (const legacy of ["TATA", "tata", "Opensky", "opensky"]) {
+        const legacyFile = path.join(appData, legacy, "preferences.json");
+        const legacyConfig = readConfigFile(legacyFile);
+        if (legacyConfig) {
+          try {
+            fs.mkdirSync(path.dirname(configPath), { recursive: true });
+            fs.copyFileSync(legacyFile, configPath);
+          } catch {}
+          break;
+        }
       }
+    }
+    {
+      const saved =
+        readConfigFile(configPath) || readConfigFile(configPath + ".bak");
+      if (saved)
+        config = waylandOnly ? { language: saved.language } : saved;
+      else if (fs.existsSync(configPath))
+        console.warn("Could not read preferences. Using defaults.");
     }
     session.defaultSession.setDisplayMediaRequestHandler(
       async (req, callback) => {
