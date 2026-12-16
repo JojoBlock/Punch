@@ -1,20 +1,20 @@
 [← மொழிகள்](README.md) · தமிழ் · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — OpenAI Skydive-க்கான சிறந்த திறந்த மூல மாற்று
+# Punch — OpenAI Skydive-க்கான சிறந்த திறந்த மூல மாற்று
 
-**TATA என்பது macOS, Windows மற்றும் Linux கணினிகளுக்கான இலவச AI உதவியாளர்.** செயலிகளைத் திறக்கவும் வெவ்வேறு சாளரங்களில் கிளிக் செய்யவும் தட்டச்சு செய்யவும் குரல் அல்லது எழுத்து மூலம் கேட்கலாம். Codex வழியாக [ChatGPT](#connections)-ஐப் பயன்படுத்துங்கள் அல்லது [Gemini Live](#connections)-ஐத் தேர்ந்தெடுங்கள். இணையமின்றி வேலை செய்ய [Ollama](#local) மற்றும் [Whisper](#local)-ஐப் பயன்படுத்துங்கள்.
+**Punch என்பது macOS, Windows மற்றும் Linux கணினிகளுக்கான இலவச AI உதவியாளர்.** செயலிகளைத் திறக்கவும் வெவ்வேறு சாளரங்களில் கிளிக் செய்யவும் தட்டச்சு செய்யவும் குரல் அல்லது எழுத்து மூலம் கேட்கலாம். Codex வழியாக [ChatGPT](#connections)-ஐப் பயன்படுத்துங்கள் அல்லது [Gemini Live](#connections)-ஐத் தேர்ந்தெடுங்கள். இணையமின்றி வேலை செய்ய [Ollama](#local) மற்றும் [Whisper](#local)-ஐப் பயன்படுத்துங்கள்.
 
-**[பதிவிறக்கம்](#download)** · [குரல் மூலம் பொருள் வாங்குதல் · 33 s](https://jojoblock.github.io/TATA/#demo) · [விரைவாகத் தொடங்குங்கள்](#quick-start) · [TATA மற்றும் OpenAI Skydive ஒப்பீடு](#compare)
+**[பதிவிறக்கம்](#download)** · [குரல் மூலம் பொருள் வாங்குதல் · 33 s](https://jojoblock.github.io/TATA/#demo) · [விரைவாகத் தொடங்குங்கள்](#quick-start) · [Punch மற்றும் OpenAI Skydive ஒப்பீடு](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="குரல் மூலம் பொருள் வாங்குதல் · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="குரல் மூலம் பொருள் வாங்குதல் · 33 s"></a>
 </p>
 
-**“விமர்சனங்களைக் காட்ட முடியுமா?”** இளஞ்சிவப்பு கேமராவின் பக்கத்தில் உள்ள ஒரே விமர்சனம் வெள்ளை நிற மாடலைப் பற்றியது என்பதை TATA சுட்டிக்காட்டுகிறது.
+**“விமர்சனங்களைக் காட்ட முடியுமா?”** இளஞ்சிவப்பு கேமராவின் பக்கத்தில் உள்ள ஒரே விமர்சனம் வெள்ளை நிற மாடலைப் பற்றியது என்பதை Punch சுட்டிக்காட்டுகிறது.
 
 [இணைப்பும் மாதிரியும்](#connections) · [உங்கள் கணினியிலேயே இயக்குதல்](#local) · [பதில் வேகம்](#latency) · [செலவு](#costs) · [மூலக் குறியீட்டிலிருந்து உருவாக்குதல்](#build-from-source)
 
@@ -22,7 +22,7 @@
 
 ## பதிவிறக்கம்
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
@@ -30,9 +30,9 @@
 
 | OS | பதிவிறக்கம் | நிறுவுதல் |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | DMG கோப்பைத் திறந்து TATA ஐ **Applications** கோப்புறைக்கு இழுக்கவும். |
-| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | நிறுவியை இயக்கவும். ZIP என்றால் முழுக் கோப்புறையையும் பிரித்த பின் `TATA.exe` இயக்கவும். |
-| Linux · x64 · 0.7.0 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | AppImage இயக்க `chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`. **tar.gz** · [டெஸ்க்டாப் கருவிகளை](../linux.md) நிறுவி, கோப்புகளைப் பிரித்து `./tata` இயக்கவும். |
+| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | DMG கோப்பைத் திறந்து Punch ஐ **Applications** கோப்புறைக்கு இழுக்கவும். |
+| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | நிறுவியை இயக்கவும். ZIP என்றால் முழுக் கோப்புறையையும் பிரித்த பின் `Punch.exe` இயக்கவும். |
+| Linux · x64 · 0.7.0 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | AppImage இயக்க `chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`. **tar.gz** · [டெஸ்க்டாப் கருவிகளை](../linux.md) நிறுவி, கோப்புகளைப் பிரித்து `./punch` இயக்கவும். |
 
 Mac மற்றும் Windows கோப்புகள் மின்னணுக் கையொப்பம் பெற்றவை. Mac செயலியையும் வட்டு படிமத்தையும் Apple சான்றளித்துள்ளது. Omarchy / Hyprland பயன்படுத்தும்போது ஒரே ஒரு திரையை மட்டும் இயக்கவும். X11 இல் `xdotool` பயன்படுகிறது.
 
@@ -56,14 +56,14 @@ JB Hi-Fi தளத்தில் இளஞ்சிவப்பு Instax Mini 
 
 1. பேச அல்லது திரையைப் பற்றிக் கேட்க **Connection** திறக்கவும். Google AI Studio விசை இருந்தால் முதலில் **Gemini 4 Live** கிடைக்கும். ஏற்கெனவே அமைத்த சேவை அல்லது Codex இல் ChatGPT உள்நுழைவையும் செயலி கண்டுபிடிக்கும். குரலுக்கு **Voice** அல்லது **Live audio + video** உள்ள மாதிரி வேண்டும்.
 2. **Continue → Check all permissions** தேர்வு செய்யவும். Mac இல் **Accessibility**, **Screen Recording** அனுமதித்து, கேட்டால் செயலியை மீண்டும் திறக்கவும். Windows இல் நிர்வாகி அனுமதியுடன் இயங்கும் சாளரங்களைக் கட்டுப்படுத்த இயலாது. Linux இல் டெஸ்க்டாப் கருவிகள் சரிபார்க்கப்படும். குரலுக்கு **Microphone** அனுமதி கொடுக்கவும்.
-3. **Start listening** அல்லது **Use text only** தேர்வு செய்யவும். எழுத்து மாதிரியில் **Save changes** அழுத்தவும். மாதிரி உள்ளீட்டுக் கட்டத்துக்குக் கீழே தெரியும், அதை **Settings → Connection** இல் மாற்றலாம். <kbd>Ctrl</kbd> + <kbd>Space</kbd> அழுத்தவும் அல்லது கணினித் தட்டில் **Show TATA** தேர்வு செய்யவும். செயல்படும்போது பட்டை விலகும். குறுக்குவிசை வேறு செயலியில் இருந்தால் **Preferences** பார்க்கவும்.
+3. **Start listening** அல்லது **Use text only** தேர்வு செய்யவும். எழுத்து மாதிரியில் **Save changes** அழுத்தவும். மாதிரி உள்ளீட்டுக் கட்டத்துக்குக் கீழே தெரியும், அதை **Settings → Connection** இல் மாற்றலாம். <kbd>Ctrl</kbd> + <kbd>Space</kbd> அழுத்தவும் அல்லது கணினித் தட்டில் **Show Punch** தேர்வு செய்யவும். செயல்படும்போது பட்டை விலகும். குறுக்குவிசை வேறு செயலியில் இருந்தால் **Preferences** பார்க்கவும்.
 
-Mac இல் **Settings → Permissions → Microphone → Allow** தேர்வு செய்யவும். முன்னர் அனுமதி மறுக்கப்பட்டிருந்தால் macOS இன் **Privacy & Security → Microphone** பகுதியில் TATA ஐ அனுமதிக்கவும். பிறகு செயலியை முழுமையாக மூடித் திறக்கவும்.
+Mac இல் **Settings → Permissions → Microphone → Allow** தேர்வு செய்யவும். முன்னர் அனுமதி மறுக்கப்பட்டிருந்தால் macOS இன் **Privacy & Security → Microphone** பகுதியில் Punch ஐ அனுமதிக்கவும். பிறகு செயலியை முழுமையாக மூடித் திறக்கவும்.
 
 > [!IMPORTANT]
-> பட்டை அல்லது கணினித் தட்டில் **Stop** அமர்வை முடிக்கும். கணினி முழுவதும் குறுக்குவிசை இயங்கினால் <kbd>Esc</kbd> வேலை நிறுத்தும், ஒரு வினாடிக்குள் மீண்டும் அழுத்தினால் பட்டை மறையும். Hyprland இல் <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> உடன் `tata --stop` இணைக்கலாம். **பேசாத நேரத்திலும் Gemini Live மற்றும் MiniCPM Live மைக்ரோஃபோனையும் முதன்மைத் திரையையும் பகிரும்.** MiniCPM இதே கணினியில் செயலாக்கும். **Listen automatically on launch** இருந்தால் செயலியைத் திறந்ததுமே பகிர்வு தொடங்கும். தனிப்பட்ட சாளரங்களை மூடி ஒவ்வொரு செயலையும் கவனிக்கவும். ஏற்கெனவே நடந்த செயலை **Stop** திரும்பப் பெறாது.
+> பட்டை அல்லது கணினித் தட்டில் **Stop** அமர்வை முடிக்கும். கணினி முழுவதும் குறுக்குவிசை இயங்கினால் <kbd>Esc</kbd> வேலை நிறுத்தும், ஒரு வினாடிக்குள் மீண்டும் அழுத்தினால் பட்டை மறையும். Hyprland இல் <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> உடன் `punch --stop` இணைக்கலாம். **பேசாத நேரத்திலும் Gemini Live மற்றும் MiniCPM Live மைக்ரோஃபோனையும் முதன்மைத் திரையையும் பகிரும்.** MiniCPM இதே கணினியில் செயலாக்கும். **Listen automatically on launch** இருந்தால் செயலியைத் திறந்ததுமே பகிர்வு தொடங்கும். தனிப்பட்ட சாளரங்களை மூடி ஒவ்வொரு செயலையும் கவனிக்கவும். ஏற்கெனவே நடந்த செயலை **Stop** திரும்பப் பெறாது.
 
-[TATA · Security](../../SECURITY.md)
+[Punch · Security](../../SECURITY.md)
 
 ### தமிழில் பயன்படுத்துதல்
 
@@ -77,16 +77,16 @@ macOS படங்களில் மாதிரித் தரவு உள�
 
 | விரைவாகத் தொடங்குங்கள் | **Settings → Connection** |
 | --- | --- |
-| ![TATA](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
+| ![Punch](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
 <a id="compare"></a>
 
-## TATA மற்றும் OpenAI Skydive ஒப்பீடு
+## Punch மற்றும் OpenAI Skydive ஒப்பீடு
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | பதிவிறக்கம் | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | இணைப்பும் மாதிரியும் | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -96,9 +96,9 @@ macOS படங்களில் மாதிரித் தரவு உள�
 
 **இணையம் இல்லாமல் குரல் மூலம் இயக்க முடியுமா?** முடியும். படங்களைப் புரிந்துகொள்ளும் மாடலையும் Whisper இன் பன்மொழிப் பதிப்பையும் பதிவிறக்குங்கள். இரண்டையும் உங்கள் கணினியில் இயக்கி, Ollama இன் கிளவுட் வசதிகளை முடக்குங்கள். [உங்கள் கணினியிலேயே இயக்குதல்](#local)
 
-**TATA-யிடம் என்ன கேட்கலாம்?** “மைக்ரோஃபோனை முடக்கும் பொத்தானைக் காட்டு.”
+**Punch-யிடம் என்ன கேட்கலாம்?** “மைக்ரோஃபோனை முடக்கும் பொத்தானைக் காட்டு.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -116,28 +116,28 @@ macOS படங்களில் மாதிரித் தரவு உள�
 | MonstarX Studio | Whisper · `127.0.0.1:8080` | [MonstarX Studio](../local.md#monstarx-studio) |
 | MiniCPM Live | MiniCPM-o 4.5 · `127.0.0.1:9060` | [MiniCPM Live](../local.md#minicpm-live) |
 
-ChatGPT க்கு **Sign in** அல்லது `codex login` பயன்படுத்தவும். TATA Codex ஐத் தயாராக வைக்கும். ஆதரிக்கும் மாதிரிகளில் **Fast**, **Ultrafast** கட்டளை முடியும் இடைவெளியை 360 இலிருந்து 260 ms ஆகக் குறைக்கும், அதிக ஒதுக்கீடு தேவைப்படலாம். வாக்கியத்தின் நடுவில் நிறுத்தினால் **Use Codex settings** வைக்கவும். தோல்வியான கோரிக்கை API கட்டணத்திற்கு மாறாது. அமைப்பில் விசையை இடவும் அல்லது திறக்குமுன் `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `AI_GATEWAY_API_KEY`, `OPENAI_API_KEY` அமைக்கவும். OpenRouter இரண்டு இணைப்புகளுக்கும் ஒரே விசை. சேவையை மாற்றும்போது தானாகக் கேட்பது நிற்கும்.
+ChatGPT க்கு **Sign in** அல்லது `codex login` பயன்படுத்தவும். Punch Codex ஐத் தயாராக வைக்கும். ஆதரிக்கும் மாதிரிகளில் **Fast**, **Ultrafast** கட்டளை முடியும் இடைவெளியை 360 இலிருந்து 260 ms ஆகக் குறைக்கும், அதிக ஒதுக்கீடு தேவைப்படலாம். வாக்கியத்தின் நடுவில் நிறுத்தினால் **Use Codex settings** வைக்கவும். தோல்வியான கோரிக்கை API கட்டணத்திற்கு மாறாது. அமைப்பில் விசையை இடவும் அல்லது திறக்குமுன் `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `AI_GATEWAY_API_KEY`, `OPENAI_API_KEY` அமைக்கவும். OpenRouter இரண்டு இணைப்புகளுக்கும் ஒரே விசை. சேவையை மாற்றும்போது தானாகக் கேட்பது நிற்கும்.
 
 <a id="local"></a>
 
 ## உங்கள் கணினியிலேயே இயக்குதல்
 
 - **Ollama.** Ollama தொடங்கி `ollama pull qwen3-vl:2b-instruct` இயக்கி, **Settings → Connection** இல் மாதிரியைத் தேர்வு செய்யவும். இயல்புநிலை முகவரி `127.0.0.1:11434`. இணைப்பில்லாமல் பயன்படுத்த Ollama கிளவுட் அம்சங்களை நிறுத்தவும்.
-- **MonstarX Studio.** Mac அல்லது Windows இல் Studio வில் படம் ஏற்கும் மாதிரியை ஏற்றவும். பிணையப் பகிர்வை நிறுத்தி உள்ளூர் API யை `8080` இல் வைக்கவும். TATA இல் **MonstarX Studio**, **Refresh** தேர்ந்தெடுத்து சேமிக்கவும். Studio 0.6.0 இல் படங்களைப் படிக்க **Memory Saver** நிறுத்தவும்.
+- **MonstarX Studio.** Mac அல்லது Windows இல் Studio வில் படம் ஏற்கும் மாதிரியை ஏற்றவும். பிணையப் பகிர்வை நிறுத்தி உள்ளூர் API யை `8080` இல் வைக்கவும். Punch இல் **MonstarX Studio**, **Refresh** தேர்ந்தெடுத்து சேமிக்கவும். Studio 0.6.0 இல் படங்களைப் படிக்க **Memory Saver** நிறுத்தவும்.
 - **Whisper.** கீழுள்ள கட்டளைகளுக்கு Node.js 22.18+ அல்லது 24, CMake, C++ கருவிகள், curl, tar தேவை. பன்மொழி `base` 148 MB. நிறுவும்போது `--small` சேர்த்தால் 488 MB மாதிரி வரும். சேவையகத்தை இயக்கி **Refresh** அழுத்தி **Whisper ready** பார்க்கவும். உரை உள்ளமைக்கப்பட்ட கட்டளையோடு பொருந்தினால் படமும் பார்வை மாதிரியும் தேவையில்லை. Whisper தவறாகக் கேட்கலாம், **Stop** அழுத்தத் தயாராக இருங்கள்.
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 - **MiniCPM Live.** Studio மூலக் கோப்புறையில் கீழுள்ள கட்டளைகளை இயக்கவும். மாதிரி சுமார் 6.8 GB. **MiniCPM Live** தேர்வு செய்து திரையைப் பற்றிக் கேட்டு எழுத்துப் பதில் பெறலாம். அமைதியிலும் ஒவ்வொரு வினாடிக்கும் ஒலியும் ஒரு JPEG உம் உள்ளூர் சேவையகத்திற்குச் செல்கிறது. டெஸ்க்டாப் இயக்க பார்வை மாதிரியுடன் Whisper பயன்படுத்தவும். **Stop** அமர்வை நிறுத்தும், `--memory-saver` பயன்படுத்தினால் மாதிரி நினைவகத்திலிருந்து விடுவிக்கப்படும். சேவையகத்தை <kbd>Ctrl</kbd> + <kbd>C</kbd> மூலம் நிறுத்தவும்.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama / Studio / Whisper / MiniCPM](../local.md) · [Whisper](../benchmarks/whisper.md)
@@ -146,9 +146,9 @@ npm run tata -- minicpm --memory-saver
 
 ## பதில் வேகம்
 
-செயலி எப்போது திரையைப் படம் எடுக்கிறது, பல மாதிரிகள் ஏன் ஒரே தேர்வுப்பெட்டியைத் தவறவிட்டன, நேரலை ஒலி மற்றும் காணொளிச் சோதனையில் என்ன தெரிந்தது என்பவற்றை எழுதியுள்ளேன். [தொழில்நுட்பக் கட்டுரை](https://jojoblock.github.io/TATA/inside-tata/)
+செயலி எப்போது திரையைப் படம் எடுக்கிறது, பல மாதிரிகள் ஏன் ஒரே தேர்வுப்பெட்டியைத் தவறவிட்டன, நேரலை ஒலி மற்றும் காணொளிச் சோதனையில் என்ன தெரிந்தது என்பவற்றை எழுதியுள்ளேன். [தொழில்நுட்பக் கட்டுரை](https://jojoblock.github.io/TATA/inside-punch/)
 
-Skydive வேலை செய்யும் போதே பார்க்கும், கேட்கும். முழு டெஸ்க்டாப் அமர்வுக்கான பொதுவான OpenAI API எனக்குக் கிடைக்கவில்லை. Gemini Live செயல் நடக்கும்போதே புதுப்பிக்கும், ஆனால் காணொளி ஒரு வினாடிக்கு ஒரு சட்டகம். TATA முதலில் உள்ளமைக்கப்பட்ட கட்டளைகளைப் பார்க்கிறது, தேவைக்கேற்ப திரையைப் படம் எடுக்கிறது.
+Skydive வேலை செய்யும் போதே பார்க்கும், கேட்கும். முழு டெஸ்க்டாப் அமர்வுக்கான பொதுவான OpenAI API எனக்குக் கிடைக்கவில்லை. Gemini Live செயல் நடக்கும்போதே புதுப்பிக்கும், ஆனால் காணொளி ஒரு வினாடிக்கு ஒரு சட்டகம். Punch முதலில் உள்ளமைக்கப்பட்ட கட்டளைகளைப் பார்க்கிறது, தேவைக்கேற்ப திரையைப் படம் எடுக்கிறது.
 
 பேச்சின் நடுவே போலித் திரையை நீலத்திலிருந்து சிவப்பாக மாற்றினேன். எட்டு முயற்சியிலும் சிவப்பு எனத் தெரிவித்தது. Gemini 4 Live, Gemini 3.8 Live இணைப்பு நடுநிலை 0.83, 3.47 வினாடிகள். பேச்சு முடிவிலிருந்து முதல் செயல் கோரிக்கை 1.31, 1.16 வினாடிகள். செயற்கைக் குரலும் உண்மை API யும் பயன்படுத்தப்பட்டன. கிளிக் அல்லது தட்டச்சு முன்பே அளவீடு முடிந்தது.
 
@@ -170,7 +170,7 @@ MiniCPM Live தயார் நிலையில் ஆறு சோதனை�
 
 ## செலவு
 
-TATA இலவசம். உள்ளமைக்கப்பட்ட கட்டளைகள், உள்ளூர் மாதிரிகளுக்கு API கட்டணம் இல்லை. ChatGPT Codex ஒதுக்கீட்டைப் பயன்படுத்துகிறது. USD செலவு மதிப்பீடு ஒரு மணி நேரத்திற்கு 6 வினாடி வீதம் 30 கட்டளைகள், ஒவ்வொன்றுக்கும் ஒரு செயலும் தொடர் பதிலும், மூன்று கட்டளைக்கு ஒரு புதிய அமர்வு என்று கணக்கிடப்பட்டது. Gemini Live இரு கணக்கிலும் கட்டளைகள் ஒரே எண்ணிக்கை, பகிர்வு நேரம் வேறு.
+Punch இலவசம். உள்ளமைக்கப்பட்ட கட்டளைகள், உள்ளூர் மாதிரிகளுக்கு API கட்டணம் இல்லை. ChatGPT Codex ஒதுக்கீட்டைப் பயன்படுத்துகிறது. USD செலவு மதிப்பீடு ஒரு மணி நேரத்திற்கு 6 வினாடி வீதம் 30 கட்டளைகள், ஒவ்வொன்றுக்கும் ஒரு செயலும் தொடர் பதிலும், மூன்று கட்டளைக்கு ஒரு புதிய அமர்வு என்று கணக்கிடப்பட்டது. Gemini Live இரு கணக்கிலும் கட்டளைகள் ஒரே எண்ணிக்கை, பகிர்வு நேரம் வேறு.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -197,7 +197,7 @@ TATA இலவசம். உள்ளமைக்கப்பட்ட கட்
 
 கிளிக் இடம் தவறினால் வெற்று ஆவணத்தில் காட்சி அளவையும் செயல் சாளரத்தையும் பார்க்கவும். Hyprland க்கு XWayland, `grim`, `wtype`, `wlrctl` தேவை. பிற Wayland டெஸ்க்டாப்பைக் கட்டுப்படுத்த முடியாது. Linux தட்டுக்கு நிலை அறிவிப்புச் சேவையும் விசை சேமிக்க Secret Service அல்லது KWallet உம் தேவை. மாதிரிப் பட்டியல் வெறுமையாக இருந்தால் சேவையகத்தைத் தொடங்கி **Refresh** அழுத்தவும். **Text only** வந்தால் Whisper பார்க்கவும். Omarchy நிறுத்தும் குறுக்குவிசையைச் சோதித்து வழக்கமான பயனராக இயக்கவும்.
 
-[Linux / Omarchy](../linux.md) · [`tata.lua`](../../packaging/omarchy/tata.lua) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`punch.lua`](../../packaging/omarchy/punch.lua) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -209,7 +209,7 @@ Node.js 24 மற்றும் npm தேவை. Linux இல் முதல�
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -218,6 +218,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-TATA தனித்த திட்டம். [MIT உரிமத்தின்](../../LICENSE) கீழ் பயன்படுத்தலாம், மாற்றலாம், கிளை உருவாக்கலாம். TATA கணக்கோ தனிச் சேவையகமோ தேவையில்லை. மூன்றாம் தரப்புச் சேவைகளுக்கும் மாதிரிகளுக்கும் தனி விதிகள் உண்டு. [சோதனைகளுக்குப் பங்களித்தவர்கள்](../../demo/README.md#credits).
+Punch தனித்த திட்டம். [MIT உரிமத்தின்](../../LICENSE) கீழ் பயன்படுத்தலாம், மாற்றலாம், கிளை உருவாக்கலாம். Punch கணக்கோ தனிச் சேவையகமோ தேவையில்லை. மூன்றாம் தரப்புச் சேவைகளுக்கும் மாதிரிகளுக்கும் தனி விதிகள் உண்டு. [சோதனைகளுக்குப் பங்களித்தவர்கள்](../../demo/README.md#credits).
 
 © 2026 Saad Kamal
