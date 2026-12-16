@@ -25,6 +25,33 @@ const GEMINI_CHAT_PRIORITY = [
   "gemini-4-carbon",
 ];
 const GEMINI_CHAT_TIMEOUT_MS = 12000;
+const GEMINI_HARD_TIMEOUT_MS = 25000;
+
+// Smart model router: hard coding/logic/design-system work goes to the
+// strongest models first (carbon, then neon); casual chat and humour
+// stay fast on hydrogen so slow Wi-Fi never hangs a simple hello.
+// Fallbacks after the routed list keep chat alive on 403/404/429/503.
+const HARD_TASK =
+  /\b(code|coding|debug|debugging|error|bug|algorithm|architecture|logic|solve|proof|design system|refactor|python|javascript|function|script)\b/i;
+function isHardTask(text) {
+  return HARD_TASK.test(String(text || ""));
+}
+function pickModelsForQuery(text) {
+  if (isHardTask(text)) {
+    return [
+      "gemini-4-carbon",
+      "gemini-4-neon",
+      "gemini-4-hydrogen",
+      "gemini-3.8-flash",
+    ];
+  }
+  return [
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-4-neon",
+  ];
+}
 const GEMINI_TEXT_FALLBACKS = [
   ...GEMINI_CHAT_PRIORITY,
   "gemini-2.5-flash",
@@ -168,16 +195,30 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
         parts: [{ text: m.content }],
       })),
     });
-    // Cached working model first, then the chosen/default model, then
-    // the priority list. On 400/403/404/429/503 silently try the next
-    // model — a busy server or missing model never ends chat.
+    // Smart router on the last user message: hard tasks start on
+    // carbon/neon, casual chat on hydrogen. Casual chat may start on
+    // the cached working model; hard tasks ignore the cache so a fast
+    // model never answers a coding question first. On
+    // 400/403/404/429/503 silently try the next model.
+    const lastUser = [...history].reverse().find((m) => m.role === "user");
+    const hard = isHardTask(lastUser?.content);
     const preferred = cachedWorkingGeminiModel || geminiTextModel(routeInfo.model);
     let models = [
       ...new Set([
-        ...(preferred && preferred !== "gemini-2.5-flash" ? [preferred] : []),
+        ...pickModelsForQuery(lastUser?.content),
+        ...(!hard && preferred && preferred !== "gemini-2.5-flash"
+          ? [preferred]
+          : []),
         ...GEMINI_TEXT_FALLBACKS,
       ]),
     ];
+    // Casual: cached model first for speed. Hard: routed order stands.
+    if (!hard && cachedWorkingGeminiModel && models.includes(cachedWorkingGeminiModel)) {
+      models = [
+        cachedWorkingGeminiModel,
+        ...models.filter((m) => m !== cachedWorkingGeminiModel),
+      ];
+    }
     let lastStatus = 0;
     for (let i = 0; i < models.length; i++) {
       const model = models[i];
@@ -191,9 +232,11 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
         response = await request(url, {
           method: "POST",
           headers: { "content-type": "application/json", "x-goog-api-key": routeInfo.key },
-          // Never hang forever on "…" over slow Wi-Fi: 12s, then the
-          // next (faster/available) model gets its turn.
-          signal: AbortSignal.timeout(GEMINI_CHAT_TIMEOUT_MS),
+          // Never hang forever on "…" over slow Wi-Fi: 12s casual,
+          // 25s for hard tasks on heavy models, then next model.
+          signal: AbortSignal.timeout(
+            hard ? GEMINI_HARD_TIMEOUT_MS : GEMINI_CHAT_TIMEOUT_MS,
+          ),
           body,
         });
       } catch (error) {
@@ -321,6 +364,9 @@ module.exports = {
   geminiTextModel,
   GEMINI_CHAT_PRIORITY,
   GEMINI_CHAT_TIMEOUT_MS,
+  GEMINI_HARD_TIMEOUT_MS,
+  isHardTask,
+  pickModelsForQuery,
   GEMINI_TEXT_FALLBACKS,
   listGeminiTextModels,
 };
