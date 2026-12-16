@@ -19,7 +19,7 @@ test("Gemini 4 defaults respect explicit model choices and provider credentials"
   assert.equal(availableKey({}, {}), undefined);
   assert.equal(availableKey({ geminiSecret: "saved" }, {}), "gemini");
   const models = modelSettings({}, {});
-  assert.equal(models.gemini, "gemini-2.5-flash-native-audio-preview-12-2025");
+  assert.equal(models.gemini, "gemini-4-live");
   assert.equal(models.vercel, "google/gemini-4-neon-fast");
   assert.equal(models.openrouter, "google/gemini-4-neon");
   const saved = {

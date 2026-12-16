@@ -47,6 +47,7 @@ const {
   programs,
   validate,
   sanitizeSteps,
+  isPausedError,
   isActionValidationError,
   FRIENDLY_ACTION_ERROR,
   wakeWord,
@@ -692,6 +693,13 @@ function finish(message) {
     }, 90000);
   }
 }
+// A paused action stops only that action. Voice/mic keep running, so
+// the user never has to press the mic again after a click pause.
+function pauseAction(message) {
+  busy = false;
+  ui("busy", false);
+  status(message);
+}
 // Chat and voice run together: while Punch is only listening or the
 // model is deciding, normal mouse movement, clicking in the Punch
 // bar/chat, focusing those windows and typing must never pause voice.
@@ -925,6 +933,13 @@ async function offlineAction(text) {
   }
   throw Error("Unsupported offline command");
 }
+// Punch's own synthetic mouse move/click must never look like the
+// user took control. For 500ms after Punch moves/clicks/scrolls, the
+// pointer-takeover check is ignored.
+let ignorePointerUntil = 0;
+function markSyntheticMouse() {
+  ignorePointerUntil = Date.now() + 500;
+}
 let executing;
 async function act(steps, localOnly = false) {
   const clean = sanitizeSteps(steps);
@@ -963,6 +978,7 @@ async function execute(steps, localOnly, resolveStep) {
     // type/press step cannot run while the user is typing or a Punch
     // window has keyboard focus, or Punch's keys would land in chat.
     const tookPointer =
+      Date.now() >= ignorePointerUntil &&
       movedDuringAction(mode, last, current) &&
       !punchWindowFocused() &&
       !cursorInPunchWindow(current);
@@ -1080,9 +1096,11 @@ async function execute(steps, localOnly, resolveStep) {
           x: Math.round(start.x + ((p.x - start.x) * i) / frames),
           y: Math.round(start.y + ((p.y - start.y) * i) / frames),
         };
+        markSyntheticMouse();
         await driver.move(
           mac || compositor ? last : screen.dipToScreenPoint(last),
         );
+        markSyntheticMouse();
         if (frames > 1) await delay(12);
       }
       if (a.includes("click")) await delay(15);
@@ -1097,25 +1115,36 @@ async function execute(steps, localOnly, resolveStep) {
         await delay(35);
         observed = await check();
       }
-      if (process.platform === "win32")
+      if (process.platform === "win32") {
+        markSyntheticMouse();
         alignWindowsPointer(last, observed, screen, driver.move, mode);
+        markSyntheticMouse();
+      }
     }
     if (a.includes("click")) {
       if (!localOnly) {
         await guard.recheck(before, s);
         const current = await check();
-        if (process.platform === "win32")
+        if (process.platform === "win32") {
+          markSyntheticMouse();
           alignWindowsPointer(last, current, screen, driver.move, mode);
+          markSyntheticMouse();
+        }
       }
+      markSyntheticMouse();
       await driver.click(
         last,
         a === "right_click" ? "right" : "left",
         a === "double_click" ? 2 : 1,
       );
+      markSyntheticMouse();
+      last = await cursor();
     }
     if (a === "scroll") {
       await check();
+      markSyntheticMouse();
       await driver.scroll(s.dy);
+      markSyntheticMouse();
     }
     if (a === "press") {
       // Otherwise our global stop shortcut intercepts Escape before it
@@ -1246,6 +1275,7 @@ function connect() {
     done: finish,
     preview: () => visibility?.restore(),
     error: (message) => {
+      if (isPausedError(message)) return pauseAction(message);
       stop(message);
       if (
         mode === "chatgpt" &&
@@ -1589,7 +1619,10 @@ async function waylandCommand(event, input) {
     shortcuts.completed(step);
     finish(tr(step.action === "copy_region" ? "Screenshot copied" : "Done"));
   } catch (e) {
-    if (token === epoch) stop(tr(e.message));
+    if (token === epoch) {
+      if (isPausedError(e.message)) pauseAction(tr(e.message));
+      else stop(tr(e.message));
+    }
   }
 }
 async function waitInputRelease(token) {
@@ -1702,14 +1735,16 @@ ipcMain.on("command", async (event, input) => {
       const requestEpoch = epoch;
       await request.catch((e) => {
         if (requestEpoch !== epoch) return;
-        if (isActionValidationError(e.message)) finish(FRIENDLY_ACTION_ERROR);
+        if (isPausedError(e.message)) pauseAction(e.message);
+        else if (isActionValidationError(e.message)) finish(FRIENDLY_ACTION_ERROR);
         else client.fail(e.message);
       });
     }
   } catch (e) {
     if (token !== epoch) return;
-    // A bad action batch must never kill the microphone.
-    if (isActionValidationError(e.message)) finish(FRIENDLY_ACTION_ERROR);
+    // A bad action batch or a pause must never kill the microphone.
+    if (isPausedError(e.message)) pauseAction(e.message);
+    else if (isActionValidationError(e.message)) finish(FRIENDLY_ACTION_ERROR);
     else stop(e.message);
   }
 });

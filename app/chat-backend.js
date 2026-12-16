@@ -7,15 +7,27 @@ const SYSTEM =
   "typed in chat (like open chrome) are run by Punch itself before " +
   "reaching you, so just help with everything else.";
 
-// Order matters: some keys/regions 404 on 2.5-flash and 2.0-flash is
-// retired for newer keys, so keep walking to the rolling alias and
-// 1.5-flash, then ask ListModels what this key can actually use.
+// Top Gemini chat models first (Gemini's order). A 403/404/429/503 on
+// one silently moves to the next, so a busy server (503) or a model
+// missing on this key never ends chat. The older flash models stay as
+// extra fallbacks after the priority list, then ListModels discovery.
+const GEMINI_CHAT_PRIORITY = [
+  "gemini-4-carbon",
+  "gemini-4-neon",
+  "gemini-4-hydrogen",
+  "gemini-3.8-flash",
+  "gemini-3.5-flash-lite",
+];
 const GEMINI_TEXT_FALLBACKS = [
+  ...GEMINI_CHAT_PRIORITY,
   "gemini-2.5-flash",
   "gemini-2.0-flash",
   "gemini-flash-latest",
   "gemini-1.5-flash",
 ];
+// Remember the model that last answered so the next chat starts there
+// instead of re-walking busy/missing models on slow internet.
+let cachedWorkingGeminiModel = null;
 
 // Live/voice models (for example
 // gemini-2.5-flash-native-audio-preview-12-2025) cannot answer the
@@ -24,7 +36,7 @@ const GEMINI_TEXT_FALLBACKS = [
 function geminiTextModel(chosen) {
   const model = String(chosen || "").trim();
   if (!model || /live|native-audio|audio|dialog/i.test(model))
-    return GEMINI_TEXT_FALLBACKS[0];
+    return "gemini-4-hydrogen";
   return model;
 }
 
@@ -149,10 +161,15 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
         parts: [{ text: m.content }],
       })),
     });
-    // Try the mapped text model first; on a model error (400/404)
-    // silently fall back to known working text models.
+    // Cached working model first, then the chosen/default model, then
+    // the priority list. On 400/403/404/429/503 silently try the next
+    // model — a busy server or missing model never ends chat.
+    const preferred = cachedWorkingGeminiModel || geminiTextModel(routeInfo.model);
     let models = [
-      ...new Set([geminiTextModel(routeInfo.model), ...GEMINI_TEXT_FALLBACKS]),
+      ...new Set([
+        ...(preferred && preferred !== "gemini-2.5-flash" ? [preferred] : []),
+        ...GEMINI_TEXT_FALLBACKS,
+      ]),
     ];
     let lastStatus = 0;
     for (let i = 0; i < models.length; i++) {
@@ -160,7 +177,8 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
       const url =
         "https://generativelanguage.googleapis.com/v1beta/models/" +
         encodeURIComponent(model) +
-        ":streamGenerateContent?alt=sse";
+        ":streamGenerateContent?alt=sse&key=" +
+        encodeURIComponent(routeInfo.key);
       const response = await request(url, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": routeInfo.key },
@@ -168,16 +186,20 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
       });
       if (!response.ok) {
         lastStatus = response.status;
-        if (response.status === 400 || response.status === 404) {
+        if ([400, 403, 404, 429, 503].includes(lastStatus)) {
+          cachedWorkingGeminiModel = null;
           // Static list exhausted: discover what this key can use.
           if (i === models.length - 1) {
             const found = await listGeminiTextModels(routeInfo.key, request);
             models = [...new Set([...models, ...found])];
           }
+          if (i < models.length - 1)
+            await new Promise((r) => setTimeout(r, 400));
           continue;
         }
         throw Error("Gemini chat failed (" + response.status + "). Check your API key in Settings.");
       }
+      cachedWorkingGeminiModel = model;
       await streamLines(response, (data) => {
         try {
           const json = JSON.parse(data);
@@ -189,8 +211,10 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
     }
     if (!full.trim() && lastStatus)
       throw Error(
-        "Gemini chat failed (" + lastStatus + "). Koi text model is key par nahi mila. " +
-          "Settings me API key check karo, ya offline command bolo: open chrome.",
+        lastStatus === 503
+          ? "Gemini servers are busy right now (503). Please try again in a few seconds."
+          : "Gemini chat failed (" + lastStatus + "). Koi text model is key par nahi mila. " +
+            "Settings me API key check karo, ya offline command bolo: open chrome.",
       );
   } else {
     const response = await request(routeInfo.url, {
@@ -260,6 +284,7 @@ module.exports = {
   OFFLINE_MESSAGE,
   SYSTEM,
   geminiTextModel,
+  GEMINI_CHAT_PRIORITY,
   GEMINI_TEXT_FALLBACKS,
   listGeminiTextModels,
 };

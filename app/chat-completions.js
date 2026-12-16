@@ -2,7 +2,7 @@ const { conversation } = require("./conversation");
 const { Speech } = require("./speech");
 const { readMessage } = require("./chat-stream");
 const { instructions } = require("./realtime");
-const { tool, validate, sanitizeSteps, isActionValidationError, FRIENDLY_ACTION_ERROR, LocalCommands } = require("./commands");
+const { tool, validate, sanitizeSteps, isPausedError, isActionValidationError, FRIENDLY_ACTION_ERROR, LocalCommands } = require("./commands");
 
 // This check only adds a hint to the displayed answer. Some gateways leave
 // a closing tool tag and an extra brace after the JSON. Never dispatch it.
@@ -218,8 +218,9 @@ class ChatCompletions {
       throw Error("Paused after 20 steps.");
     } catch (e) {
       if (turn.signal.aborted) return;
-      // Bad model actions never kill voice/mic.
-      if (isActionValidationError(e.message)) this.done(FRIENDLY_ACTION_ERROR);
+      // Bad model actions and pauses never kill voice/mic.
+      if (isPausedError(e.message)) this.done(e.message);
+      else if (isActionValidationError(e.message)) this.done(FRIENDLY_ACTION_ERROR);
       else this.fail(e.message);
     }
   }
@@ -236,6 +237,7 @@ class ChatCompletions {
   }
   fail(message) {
     if (this.closed) return;
+    if (isPausedError(message)) return this.done(message);
     this.close();
     this.error(message);
   }

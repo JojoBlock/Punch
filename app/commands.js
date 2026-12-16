@@ -473,6 +473,11 @@ function sanitizeSteps(steps, platform = process.platform) {
 }
 const FRIENDLY_ACTION_ERROR =
   "Samajh nahi aaya. Chhota sa command bolo, jaise: open chrome, close this tab.";
+// A paused action (user took control, duplicate, step limit) ends only
+// that action/turn — it must never stop voice or the microphone.
+function isPausedError(message) {
+  return /^Paused\b/.test(String(message || "").trim());
+}
 function isActionValidationError(message) {
   return /Expected 1|Unsupported action|Unsupported app|Unsupported offline|Unsupported shortcut|Invalid text|Invalid position|Invalid region|Invalid scroll|Record 1|Invalid .*tool|Action did not match|pointing request/i.test(
     String(message || ""),
@@ -495,6 +500,7 @@ module.exports = {
   openWindowsApp,
   validate,
   sanitizeSteps,
+  isPausedError,
   isActionValidationError,
   FRIENDLY_ACTION_ERROR,
   tool,

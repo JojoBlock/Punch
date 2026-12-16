@@ -45,14 +45,16 @@ function takeProviderEnvironment(env) {
   return settings;
 }
 const liveModels = {
-  // Working models first: gemini-4-live fails on many AI Studio keys, so it
-  // stays only as a last fallback. Punch tries the next model automatically.
+  // Gemini's order: top Live models first. Punch tries the next model
+  // automatically when one is missing/busy on this key, and the older
+  // working models stay at the end so voice never ends with no model.
   gemini: [
+    "gemini-4-live",
+    "gemini-3.8-live",
+    "gemini-3.1-flash-live-preview",
     "gemini-2.5-flash-native-audio-preview-12-2025",
     "gemini-2.0-flash-live-001",
     "gemini-2.5-flash-preview-native-audio-dialog",
-    "gemini-4-live",
-    "gemini-3.8-live",
   ],
   routerlive: ["google/gemini-3.8-live"],
 };

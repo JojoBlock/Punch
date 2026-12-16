@@ -1,7 +1,7 @@
 const WebSocket = require("ws");
 const { isDeepStrictEqual } = require("node:util");
 const { setTimeout: delay } = require("node:timers/promises");
-const { validate, sanitizeSteps, isActionValidationError, FRIENDLY_ACTION_ERROR, local } = require("./commands");
+const { validate, sanitizeSteps, isPausedError, isActionValidationError, FRIENDLY_ACTION_ERROR, local } = require("./commands");
 const { matchLabel, readWords } = require("./pointing");
 const { isLoud } = require("./speech");
 const { google, router } = require("./gemini-wire");
@@ -250,9 +250,11 @@ class Gemini {
         }
         if (this.ready)
           this.receive(event).catch((e) =>
-            isActionValidationError(e.message)
-              ? this.recover()
-              : fail(e.message),
+            isPausedError(e.message)
+              ? this.recover(e.message)
+              : isActionValidationError(e.message)
+                ? this.recover()
+                : fail(e.message),
           );
       });
     });
@@ -577,14 +579,15 @@ class Gemini {
       if (this.turn === turn) throw e;
     }
   }
-  // A bad model action batch ends only this turn. Voice/mic stay alive.
-  recover() {
+  // A bad model action batch or a paused action ends only this turn.
+  // Voice/mic stay alive — no need to press the mic again.
+  recover(message = FRIENDLY_ACTION_ERROR) {
     if (this.turn) {
       this.turn.controller.abort();
       this.turn = null;
     }
     clearTimeout(this.timer);
-    this.done(FRIENDLY_ACTION_ERROR);
+    this.done(message);
     this.renewIfIdle();
   }
   barge() {
@@ -666,6 +669,7 @@ class Gemini {
   }
   fail(message) {
     if (this.closed) return;
+    if (isPausedError(message)) return this.recover(message);
     if (isActionValidationError(message)) return this.recover();
     if (
       this.streaming &&
