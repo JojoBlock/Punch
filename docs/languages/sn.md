@@ -1,20 +1,20 @@
 [← Mitauro](README.md) · chiShona · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Chirongwa chakanakisisa chine kodhi yakavhurika chinotsiva OpenAI Skydive
+# Punch — Chirongwa chakanakisisa chine kodhi yakavhurika chinotsiva OpenAI Skydive
 
-**TATA mubatsiri weAI wepachena pa macOS, Windows neLinux.** Muudze nezwi kana kunyora kuti avhure mapurogiramu, adzvanye mabhatani uye anyore mumahwindo akasiyana. Shandisa [ChatGPT](#connections) kuburikidza neCodex kana sarudza [Gemini Live](#connections). Kana usina indaneti, shandisa [Ollama](#local) ne[Whisper](#local).
+**Punch mubatsiri weAI wepachena pa macOS, Windows neLinux.** Muudze nezwi kana kunyora kuti avhure mapurogiramu, adzvanye mabhatani uye anyore mumahwindo akasiyana. Shandisa [ChatGPT](#connections) kuburikidza neCodex kana sarudza [Gemini Live](#connections). Kana usina indaneti, shandisa [Ollama](#local) ne[Whisper](#local).
 
-**[Dhaunirodha](#download)** · [Kutenga nezwi · 33 s](https://jojoblock.github.io/TATA/#demo) · [Kutanga kushandisa](#quick-start) · [Kuenzanisa TATA neOpenAI Skydive](#compare)
+**[Dhaunirodha](#download)** · [Kutenga nezwi · 33 s](https://jojoblock.github.io/TATA/#demo) · [Kutanga kushandisa](#quick-start) · [Kuenzanisa Punch neOpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Kutenga nezwi · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Kutenga nezwi · 33 s"></a>
 </p>
 
-**“Ungandiratidza zvakataurwa nevatengi here?”** TATA inoona kuti mashoko emutengi mumwe chete ari papeji yekamera yepingi anotaura nezvekamera chena.
+**“Ungandiratidza zvakataurwa nevatengi here?”** Punch inoona kuti mashoko emutengi mumwe chete ari papeji yekamera yepingi anotaura nezvekamera chena.
 
 [Mirayiro yemukombiyuta](#commands) · [Sarudza chinobatanidza](#connections) · [Modhi dzemukombiyuta](#local) · [Kukurumidza kupindura](#latency) · [Mari](#costs) · [Kuvaka nekodhi](#build-from-source)
 
@@ -22,13 +22,13 @@
 
 ## Dhaunirodha
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sisitimu | Dhaunirodha | Kuisa |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | Vhura DMG wokwevera TATA mu **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | Mhanyisa `Setup.exe`. PaZIP buritsa forodha yose wovhura `TATA.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | Isa [maturusi edesktop](../linux.md), buritsa mafaira womhanyisa `./tata`. Kumhanyisa AppImage (`chmod +x TATA-0.7.0-linux-x64.AppImage && ./TATA-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | Vhura DMG wokwevera Punch mu **Applications**. |
+| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | Mhanyisa `Setup.exe`. PaZIP buritsa forodha yose wovhura `Punch.exe`. |
+| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | Isa [maturusi edesktop](../linux.md), buritsa mafaira womhanyisa `./punch`. Kumhanyisa AppImage (`chmod +x Punch-0.7.0-linux-x64.AppImage && ./Punch-0.7.0-linux-x64.AppImage`). |
 
 Mapakeji eMac neWindows ane siginicha yedhijitari. Apple yakasimbisa app yeMac nemufananidzo wedhisiki. X11 inoshandisa `xdotool`. PaOmarchy tevera gwara reHyprland kuti bha riyangarare uye uise mapfupiso. Hyprland inoda chidzitiro chimwe chinoshanda.
 
@@ -43,10 +43,10 @@ Tarisa zvitsva mu **Settings → Preferences → Check for Updates** kana mutire
 ## Kutanga kushandisa
 
 1. Kuyedza usina akaundi, sarudza **Skip for now**. Nyora `label Mhoro` wodzvanya <kbd>Enter</kbd>. “Mhoro” ichaonekwa pachidzitiro. Nyora `open downloads` kuti uvhure folda yeDownloads.
-2. Kuti utaure kana kubvunza nezvechidzitiro, vhura **Settings → Connection** wosarudza **Voice** kana **Live audio + video**. Nekiyi yeGoogle AI Studio sarudzo yokutanga iGemini 4 Live. TATA inogona kuona kupinda muChatGPT kweCodex. Sarudza **Continue → Check all permissions**. PaMac bvumira **Accessibility** ne **Screen Recording** wovhurazve pazvinodiwa. Bvumira **Microphone** yezwi. Windows haigoni kudzora hwindo rine mvumo yakakwirira. Linux inoongorora maturusi.
-3. Sarudza **Start listening** kana **Use text only**. Pamodhi yemashoko dzvanya **Save changes**. Mupi nemodhi zvinoonekwa pasi pekunyora. Vhura bha ne <kbd>Ctrl</kbd> + <kbd>Space</kbd> kana **Show TATA** mutireyi. Rinovanda parinoshanda. Tarisa **Preferences** kana chidimburiso chichishandiswa neimwe app.
+2. Kuti utaure kana kubvunza nezvechidzitiro, vhura **Settings → Connection** wosarudza **Voice** kana **Live audio + video**. Nekiyi yeGoogle AI Studio sarudzo yokutanga iGemini 4 Live. Punch inogona kuona kupinda muChatGPT kweCodex. Sarudza **Continue → Check all permissions**. PaMac bvumira **Accessibility** ne **Screen Recording** wovhurazve pazvinodiwa. Bvumira **Microphone** yezwi. Windows haigoni kudzora hwindo rine mvumo yakakwirira. Linux inoongorora maturusi.
+3. Sarudza **Start listening** kana **Use text only**. Pamodhi yemashoko dzvanya **Save changes**. Mupi nemodhi zvinoonekwa pasi pekunyora. Vhura bha ne <kbd>Ctrl</kbd> + <kbd>Space</kbd> kana **Show Punch** mutireyi. Rinovanda parinoshanda. Tarisa **Preferences** kana chidimburiso chichishandiswa neimwe app.
 
-PaMac, sarudza **Settings → Permissions → Microphone → Allow**. Kana mvumo yarambwa, bvumira TATA mu **Privacy & Security → Microphone** ye macOS, vhara chirongwa chose wochivhurazve.
+PaMac, sarudza **Settings → Permissions → Microphone → Allow**. Kana mvumo yarambwa, bvumira Punch mu **Privacy & Security → Microphone** ye macOS, vhara chirongwa chose wochivhurazve.
 
 ### Shandisa mutauro wako
 
@@ -71,11 +71,11 @@ Vhura **Settings → Connection → Language**. Shandisa **Automatic** kuchinja 
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Dzvanya **Stop** mubha kana mutireyi kuti upedze kugovera usati wanyora murayiro. <kbd>Esc</kbd> inomisa basa kana chidimburiso chichishanda. Kudzvanya kechipiri musekondi imwe kunovanza bha. PaHyprland ronga [Super + Alt + Esc](../../packaging/omarchy/tata.lua) kana mhanyisa `tata --stop`. Zvakatotumirwa zvinoramba zviripo.
+Dzvanya **Stop** mubha kana mutireyi kuti upedze kugovera usati wanyora murayiro. <kbd>Esc</kbd> inomisa basa kana chidimburiso chichishanda. Kudzvanya kechipiri musekondi imwe kunovanza bha. PaHyprland ronga [Super + Alt + Esc](../../packaging/omarchy/punch.lua) kana mhanyisa `punch --stop`. Zvakatotumirwa zvinoramba zviripo.
 
 ## Kutenga nezwi
 
-Muvhidhiyo TATA yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongororo, ikawedzera kamera mudengu payakakumbirwa. Muedzo weLinux neGPT-6.3 Astra mu **Fast** wakatora masekonzi 73. Kumirira kwakapfupiswa uye kwakawedzerwa rondedzero nemimhanzi.
+Muvhidhiyo Punch yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongororo, ikawedzera kamera mudengu payakakumbirwa. Muedzo weLinux neGPT-6.3 Astra mu **Fast** wakatora masekonzi 73. Kumirira kwakapfupiswa uye kwakawedzerwa rondedzero nemimhanzi.
 
 [![Kutenga nezwi · 33 s](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -85,7 +85,7 @@ Muvhidhiyo TATA yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongororo,
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → mufananidzo mutsva wedesktop**](https://jojoblock.github.io/TATA/#stargazing)
 
-### Mahwindo eTATA
+### Mahwindo ePunch
 
 | Murayiro | Voice |
 | --- | --- |
@@ -97,9 +97,9 @@ Muvhidhiyo TATA yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongororo,
 
 <a id="compare"></a>
 
-## Kuenzanisa TATA neOpenAI Skydive
+## Kuenzanisa Punch neOpenAI Skydive
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Dhaunirodha | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Sarudza chinobatanidza | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +109,9 @@ Muvhidhiyo TATA yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongororo,
 
 **Ndingapa mirayiro nezwi pasina indaneti here?** Hongu. Dhaunirodha modhi inonzwisisa mifananidzo neWhisper inonzwisisa mitauro yakawanda. Shandisa zvose pakombiyuta yako wodzima mabasa ecloud eOllama. [Modhi dzemukombiyuta](#local)
 
-**Chii chandingakumbira TATA kuti iite?** “Ndiratidze bhatani rekudzima maikorofoni.”
+**Chii chandingakumbira Punch kuti iite?** “Ndiratidze bhatani rekudzima maikorofoni.”
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -138,15 +138,15 @@ Kana modhi dzatorwa, dzinogona kushanda pasina indaneti. Wedzera izwi muOllama, 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 **MiniCPM Live** inoshandisa MiniCPM-o 4.5 yemukombiyuta (inenge 6.8 GB). Inogamuchira mufananidzo nenzwi kwesekondi yoga yoga, kunyange mukunyarara, ichipindura nemashoko. Kudzvanya nekunyora nezwi zvinoda modhi yemifananidzo neWhisper. Mhanyisa mirayiro iyi muforodha yeStudio.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper) · [MiniCPM Live](../local.md#minicpm-live)
@@ -173,13 +173,13 @@ PaM3 Max ine 48 GB, Whisper yakagadzirira yakakumbira kufambisa peji pa369 ms ku
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[TATA](https://jojoblock.github.io/TATA/inside-tata/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Punch](https://jojoblock.github.io/TATA/inside-punch/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Mari
 
-TATA ndeyemahara. Mirayiro nemodhi dzemukombiyuta hazvina muripo weAPI. ChatGPT inoshandisa mugove weCodex. Fungidziro yeUSD inoti mirayiro 30 ine masekonzi matanhatu paawa, chiito nekutevera pamurayiro, nechikamu chitsva pamirayiro mitatu. Mitsara miviri yeGemini Live inosiyana nenguva yokugovera.
+Punch ndeyemahara. Mirayiro nemodhi dzemukombiyuta hazvina muripo weAPI. ChatGPT inoshandisa mugove weCodex. Fungidziro yeUSD inoti mirayiro 30 ine masekonzi matanhatu paawa, chiito nekutevera pamurayiro, nechikamu chitsva pamirayiro mitatu. Mitsara miviri yeGemini Live inosiyana nenguva yokugovera.
 
 | Chinobatanidza | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -206,7 +206,7 @@ Shandisa Node.js 24 nenpm. PaLinux tanga ne [maturusi edesktop](../linux.md).
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -217,4 +217,4 @@ Shandisa `npm run check` kuongorora fomati nemiedzo isina indaneti, `npm run smo
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-TATA ipurojekiti yakazvimirira ine rezinesi reMIT. Unogona kuishandisa, kuichinja kana kuita kopi yako. Hapadiwi akaundi yeTATA kana sevha yakavanzika. Mamwe mamodhi nemasevhisi ane mitemo yawo. Kodzero dzekutsikisa 2026 Saad Kamal nevabatsiri veTATA.
+Punch ipurojekiti yakazvimirira ine rezinesi reMIT. Unogona kuishandisa, kuichinja kana kuita kopi yako. Hapadiwi akaundi yePunch kana sevha yakavanzika. Mamwe mamodhi nemasevhisi ane mitemo yawo. Kodzero dzekutsikisa 2026 Saad Kamal nevabatsiri vePunch.

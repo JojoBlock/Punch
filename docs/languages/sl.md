@@ -1,20 +1,20 @@
 [← Jeziki](README.md) · slovenščina · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — Najboljša odprtokodna alternativa za OpenAI Skydive
+# Punch — Najboljša odprtokodna alternativa za OpenAI Skydive
 
-**TATA je brezplačen pomočnik z umetno inteligenco za macOS, Windows in Linux.** Povej mu ali napiši, katere programe naj odpre, kam naj klikne in kaj naj vnese v različna okna. Uporabi [ChatGPT](#connections) prek Codexa ali izberi [Gemini Live](#connections). Z orodjema [Ollama](#local) in [Whisper](#local) lahko delaš brez internetne povezave.
+**Punch je brezplačen pomočnik z umetno inteligenco za macOS, Windows in Linux.** Povej mu ali napiši, katere programe naj odpre, kam naj klikne in kaj naj vnese v različna okna. Uporabi [ChatGPT](#connections) prek Codexa ali izberi [Gemini Live](#connections). Z orodjema [Ollama](#local) in [Whisper](#local) lahko delaš brez internetne povezave.
 
-**[Prenos in namestitev](#download)** · [Predstavitev · 33 s](https://jojoblock.github.io/TATA/#demo) · [Prvi zagon](#quick-start) · [Primerjava med TATA in OpenAI Skydive](#compare)
+**[Prenos in namestitev](#download)** · [Predstavitev · 33 s](https://jojoblock.github.io/TATA/#demo) · [Prvi zagon](#quick-start) · [Primerjava med Punch in OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Predstavitev · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Predstavitev · 33 s"></a>
 </p>
 
-**„Mi lahko pokažeš ocene?“** TATA opazi, da se edina ocena na strani rožnatega fotoaparata nanaša na beli model.
+**„Mi lahko pokažeš ocene?“** Punch opazi, da se edina ocena na strani rožnatega fotoaparata nanaša na beli model.
 
 [Izbira povezave](#connections) · [Lokalni modeli](#local) · [Zakasnitev in arhitektura](#latency) · [Stroški](#costs) · [Gradnja iz izvorne kode](#build-from-source)
 
@@ -22,13 +22,13 @@
 
 ## Prenos in namestitev
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Gradnja iz izvorne kode](#build-from-source)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Gradnja iz izvorne kode](#build-from-source)
 
 | Platforma | Prenesite | Vgradnja |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | Na Macu povleci TATA iz datoteke DMG v mapo **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | V sistemu Windows zaženi `Setup.exe`. Za prenosni ZIP, izvleči celoten map in zagnati `TATA.exe`. |
-| Linux · x64 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x TATA-0.7.0-linux-x64.AppImage` → `./TATA-0.7.0-linux-x64.AppImage`. **tar.gz** — V Linuxu namesti orodja, razširi arhiv in zaženi `./tata`. [Vodnik za Linux](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | Na Macu povleci Punch iz datoteke DMG v mapo **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | V sistemu Windows zaženi `Setup.exe`. Za prenosni ZIP, izvleči celoten map in zagnati `Punch.exe`. |
+| Linux · x64 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Punch-0.7.0-linux-x64.AppImage` → `./Punch-0.7.0-linux-x64.AppImage`. **tar.gz** — V Linuxu namesti orodja, razširi arhiv in zaženi `./punch`. [Vodnik za Linux](../linux.md) |
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
@@ -40,9 +40,9 @@ Datoteke za macOS in Windows so digitalno podpisane. Apple je preveril aplikacij
 
 ## Predstavitev
 
-[![TATA nakupovanje z glasom na Linuxu](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
+[![Punch nakupovanje z glasom na Linuxu](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
-V predstavitvi TATA v trgovini JB Hi-Fi najde rožnati Instax Mini 13, odpre oceno in na zahtevo doda fotoaparat v košarico. Posnetek je nastal v Linuxu s ChatGPT in GPT-6.3 Astra v načinu Fast. Izvajanje je trajalo 73 sekund. Iz 33-sekundnega posnetka so izrezani premori, dodana pa sta sintetični glas in glasba. [Ogled s podnapisi](https://jojoblock.github.io/TATA/#demo) · [MP4](https://jojoblock.github.io/TATA/demo/shopping.mp4)
+V predstavitvi Punch v trgovini JB Hi-Fi najde rožnati Instax Mini 13, odpre oceno in na zahtevo doda fotoaparat v košarico. Posnetek je nastal v Linuxu s ChatGPT in GPT-6.3 Astra v načinu Fast. Izvajanje je trajalo 73 sekund. Iz 33-sekundnega posnetka so izrezani premori, dodana pa sta sintetični glas in glasba. [Ogled s podnapisi](https://jojoblock.github.io/TATA/#demo) · [MP4](https://jojoblock.github.io/TATA/demo/shopping.mp4)
 
 [![Druga predstavitev · 3:40 · 2048 → LibreOffice → Excalidraw → ozadje namizja](../demo/stargazing-preview.jpg)](https://jojoblock.github.io/TATA/#stargazing)
 
@@ -54,18 +54,18 @@ V predstavitvi TATA v trgovini JB Hi-Fi najde rožnati Instax Mini 13, odpre oce
 
 Brez računa izberi **Skip for now**, vpiši `label Živjo` in pritisni <kbd>Enter</kbd>. Prikaže se pozdrav. Vnesi `open downloads`, da odpreš mapo s prenosi.
 
-1. **Connection** — Izberi ponudnika in model med nastavitvijo ali v **Settings**. TATA lahko prepozna že nastavljenega ponudnika ali prijavo v ChatGPT prek Codexa. Brez nastavitev najprej ponudi Gemini 4 Live. Za govor poišči **Voice** ali **Live audio + video**.
-2. **Continue → Check all permissions** — Na Macu dovoli **Accessibility** in **Screen Recording**. Če sistem zahteva, znova odpri TATA. Za govor dovoli **Microphone**. V Windowsu aplikacija ne more upravljati oken s povišanimi pravicami. V Linuxu preveri potrebna orodja.
+1. **Connection** — Izberi ponudnika in model med nastavitvijo ali v **Settings**. Punch lahko prepozna že nastavljenega ponudnika ali prijavo v ChatGPT prek Codexa. Brez nastavitev najprej ponudi Gemini 4 Live. Za govor poišči **Voice** ali **Live audio + video**.
+2. **Continue → Check all permissions** — Na Macu dovoli **Accessibility** in **Screen Recording**. Če sistem zahteva, znova odpri Punch. Za govor dovoli **Microphone**. V Windowsu aplikacija ne more upravljati oken s povišanimi pravicami. V Linuxu preveri potrebna orodja.
 3. **Start listening** / **Use text only** — Izberi glas ali besedilo. Nastavitve besedilnega modela shrani z **Save changes**. Ponudnik in model sta prikazana pod vnosnim poljem in ju lahko spremeniš v **Settings → Connection**.
 
-Na Macu izberi **Settings → Permissions → Microphone → Allow**. Če si zavrnil dostop, dovoli TATA v nastavitvah macOS pod **Privacy & Security → Microphone**. Zapri celotno aplikacijo in jo znova odpri.
+Na Macu izberi **Settings → Permissions → Microphone → Allow**. Če si zavrnil dostop, dovoli Punch v nastavitvah macOS pod **Privacy & Security → Microphone**. Zapri celotno aplikacijo in jo znova odpri.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show TATA** — Prikaži vrstico z bližnjico ali iz menija sistemske vrstice. Med delom se vrstica umakne. Če je bližnjica že zasedena, jo zamenjaj v **Preferences**.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show Punch** — Prikaži vrstico z bližnjico ali iz menija sistemske vrstice. Med delom se vrstica umakne. Če je bližnjica že zasedena, jo zamenjaj v **Preferences**.
 
 > [!IMPORTANT]
-> **Stop** — Končaj sejo v vrstici ali meniju sistemske vrstice. Gemini Live in MiniCPM Live delita zvok mikrofona in sliko glavnega zaslona tudi med tišino. MiniCPM obdeluje tok lokalno. **Listen automatically on launch** — Ko je ta možnost vklopljena, se deljenje začne takoj, ko odpreš TATA. Zapri zasebna okna in spremljaj dejanja. [Zasebnost in tokovi podatkov](../../SECURITY.md)
+> **Stop** — Končaj sejo v vrstici ali meniju sistemske vrstice. Gemini Live in MiniCPM Live delita zvok mikrofona in sliko glavnega zaslona tudi med tišino. MiniCPM obdeluje tok lokalno. **Listen automatically on launch** — Ko je ta možnost vklopljena, se deljenje začne takoj, ko odpreš Punch. Zapri zasebna okna in spremljaj dejanja. [Zasebnost in tokovi podatkov](../../SECURITY.md)
 
-<kbd>Esc</kbd> — Med opravilom pritisni enkrat za ustavitev in še enkrat v eni sekundi za skrivanje vrstice. V Omarchyju uporabi pravila za plavajoče okno in bližnjice iz vodnika. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `tata --stop` · [Hyprland](../../packaging/omarchy/tata.lua)
+<kbd>Esc</kbd> — Med opravilom pritisni enkrat za ustavitev in še enkrat v eni sekundi za skrivanje vrstice. V Omarchyju uporabi pravila za plavajoče okno in bližnjice iz vodnika. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `punch --stop` · [Hyprland](../../packaging/omarchy/punch.lua)
 
 ### Jezik in lokalni ukazi
 
@@ -91,9 +91,9 @@ Vpišite ukaz neposredno v vrstico, da preskočite model. Najprej prekinite živ
 Daljše zahteve so odvisne od modela. Za govor offline uporabite večjezični šeput, ko podpira jezik. Šepkanje lahko napačno sliši govor in prepoznana ukaz lahko deluje takoj, zato ostani pri tipkovnici. [Whisper](../benchmarks/whisper.md)
 
 <table>
-<tr><td width="50%"><img src="../screenshots/command.png" alt="TATA · command"></td><td width="50%"><img src="../screenshots/listening.png" alt="TATA · listening"></td></tr>
+<tr><td width="50%"><img src="../screenshots/command.png" alt="Punch · command"></td><td width="50%"><img src="../screenshots/listening.png" alt="Punch · listening"></td></tr>
 <tr><td>Vnesite zahtevo</td><td>Vprašaj glasno.</td></tr>
-<tr><td><img src="../screenshots/connect.png" alt="TATA · Connection"></td><td><img src="../screenshots/permissions.png" alt="TATA · Permissions"></td></tr>
+<tr><td><img src="../screenshots/connect.png" alt="Punch · Connection"></td><td><img src="../screenshots/permissions.png" alt="Punch · Permissions"></td></tr>
 <tr><td>Izberite povezavo in model</td><td>Preverite dovoljenja za računalnik in mikrofon</td></tr>
 </table>
 
@@ -101,9 +101,9 @@ Ti zasloni prikazujejo primerne podatke o sistemu macOS. Preverjanje dovoljenj s
 
 <a id="compare"></a>
 
-## Primerjava med TATA in OpenAI Skydive
+## Primerjava med Punch in OpenAI Skydive
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Prenos in namestitev | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Izbira povezave | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -113,9 +113,9 @@ Ti zasloni prikazujejo primerne podatke o sistemu macOS. Preverjanje dovoljenj s
 
 **Ali lahko računalnik upravljam z glasom brez interneta?** Da. Prenesi model za prepoznavanje slik in večjezično različico Whisperja. Oba zaženi v svojem računalniku in izklopi funkcije v oblaku v programu Ollama. [Lokalni modeli](#local)
 
-**Kaj lahko naročim programu TATA?** „Pokaži mi gumb za izklop mikrofona.“
+**Kaj lahko naročim programu Punch?** „Pokaži mi gumb za izklop mikrofona.“
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -135,9 +135,9 @@ Ti zasloni prikazujejo primerne podatke o sistemu macOS. Preverjanje dovoljenj s
 | MonstarX Studio | Uporablja model videnja, naložen v aplikaciji Studio na tem računalniku. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | Zvok mikrofona in sliko zaslona obdeluje lokalno. Odgovarja z besedilom brez drugega modela ali ključa API. [MiniCPM Live](../local.md#minicpm-live) |
 
-- **ChatGPT** — TATA drži Codex pripravljen med prošnjami. Z podprtimi modeli, kot je GPT-6.3 Astra, hitrejše nastavitve skrajšajo pauzo, ki konča ukaz, od 360 do 260 ms in lahko uporabite več od vašega dovoljenja. Za daljše pauze v stališčih uporabite privzete nastavitve Kodeksa. Neuspešna prošnja ne prehaja na plačano računovodsko opremo API. **Fast** · **Ultrafast** · **Use Codex settings**
+- **ChatGPT** — Punch drži Codex pripravljen med prošnjami. Z podprtimi modeli, kot je GPT-6.3 Astra, hitrejše nastavitve skrajšajo pauzo, ki konča ukaz, od 360 do 260 ms in lahko uporabite več od vašega dovoljenja. Za daljše pauze v stališčih uporabite privzete nastavitve Kodeksa. Neuspešna prošnja ne prehaja na plačano računovodsko opremo API. **Fast** · **Ultrafast** · **Use Codex settings**
 - **Gemini Live** — Začnite deliti z nadzorom mikrofona. Stop konča oba potoka. V načinu besedila se pošljejo slike na zahtevo in odgovori se prikazujejo v vrstici.
-- **OpenAI Realtime** — Izberite ali vnesite identifikacijsko številko. Prihranjeni model ima prednost pred spremenljivko okolja. `TATA_MODEL`
+- **OpenAI Realtime** — Izberite ali vnesite identifikacijsko številko. Prihranjeni model ima prednost pred spremenljivko okolja. `Punch_MODEL`
 - **Vercel AI Gateway** — V **Settings → Connection** prilepi ključ API in izberi model s podporo za slike in klice orodij. Za govor zaženi Whisper in klikni **Refresh**. Zvok ostane v računalniku. Vercel in izbrani ponudnik prejmeta prepis in posnetke zaslona, ko je potreben model. `provider/model` · **Refresh** · [Gemini 4 Neon Fast](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast)
 - Prilepi ključ API v **Settings** ali pred zagonom nastavi okoljsko spremenljivko. Obe povezavi z OpenRouter uporabljata isti ključ. Menjava ponudnika izklopi samodejno poslušanje. `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
@@ -145,33 +145,33 @@ Ti zasloni prikazujejo primerne podatke o sistemu macOS. Preverjanje dovoljenj s
 
 ## Lokalni modeli
 
-Najprej prenesite datoteke. Lokalne storitve delujejo ločeno od TATA in lahko delujejo brez internetnih ali API pristojbin po nastavitvi. TATA se povezuje z lokalnim računalnikom in ne preide na ponudnika oblaka, če lokalni strežnik ne uspe. [Popoln lokalni vodnik za nastavitve](../local.md)
+Najprej prenesite datoteke. Lokalne storitve delujejo ločeno od Punch in lahko delujejo brez internetnih ali API pristojbin po nastavitvi. Punch se povezuje z lokalnim računalnikom in ne preide na ponudnika oblaka, če lokalni strežnik ne uspe. [Popoln lokalni vodnik za nastavitve](../local.md)
 
 - **Ollama** — Zaženi Ollama in izklopi funkcije v oblaku. Prenesi model, ki sprejema slike. Izberi ga v **Settings → Connection → Ollama** in shrani. `ollama pull qwen3-vl:2b-instruct` · `127.0.0.1:11434`
-- **MonstarX Studio** — V MonstarX Studio na Macu ali Windowsu naloži model, ki sprejema slike, na primer 4-bitni Qwen4 35B-A3B. Pusti skupno rabo v omrežju izklopljeno. Po menjavi modela v TATAju klikni **Refresh**. V Studiu 0.6.0 za slike izklopi **Memory Saver**. `127.0.0.1:8080`
+- **MonstarX Studio** — V MonstarX Studio na Macu ali Windowsu naloži model, ki sprejema slike, na primer 4-bitni Qwen4 35B-A3B. Pusti skupno rabo v omrežju izklopljeno. Po menjavi modela v Punchju klikni **Refresh**. V Studiu 0.6.0 za slike izklopi **Memory Saver**. `127.0.0.1:8080`
 - **Whisper** — Spodnji ukazi zgradijo whisper.cpp in prenesejo večjezični model `base` (148 MB). Model `small` zavzame 488 MB. Potrebuješ Node.js 22.18 ali novejši, CMake, orodja C++, curl in tar. Strežnik je bil preizkušen na Apple Siliconu. Pomožne strežnike za Windows in Linux je treba še preizkusiti. `127.0.0.1:8178`
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
-Pusti strežnik delovati. V **Settings → Connection** izberi Ollama, MonstarX Studio ali Vercel AI Gateway in klikni **Refresh**. Preveri, ali piše **Whisper ready**. Dovoli mikrofon in poskusi ukaz za pomik. Če se prepis ujema z vgrajenim ukazom, TATA preskoči posnetek zaslona in slikovni model. `npm run setup:tata -- whisper --small`
+Pusti strežnik delovati. V **Settings → Connection** izberi Ollama, MonstarX Studio ali Vercel AI Gateway in klikni **Refresh**. Preveri, ali piše **Whisper ready**. Dovoli mikrofon in poskusi ukaz za pomik. Če se prepis ujema z vgrajenim ukazom, Punch preskoči posnetek zaslona in slikovni model. `npm run setup:punch -- whisper --small`
 
 - **MiniCPM Live** — Zaženi spodnje ukaze v kloniranem repozitoriju Studio. Datoteke modela zavzamejo približno 6,8 GB. Izberi **MiniCPM Live** in pritisni **Start listening**. Strežnik prejema po eno sekundo zvoka in eno sliko JPEG, tudi med tišino. Odgovarja v besedilu. **Stop** konča sejo in v načinu **Memory Saver** sprosti pomnilnik modela. Ustavi strežnik v terminalu s tipkama <kbd>Ctrl</kbd> + <kbd>C</kbd>. `127.0.0.1:9060`
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 <a id="latency"></a>
 
 ## Zakasnitev in arhitektura
 
-TATA se neposredno ukvarja z lokalnimi ukazi. Za druge zahteve zajema zaslon, ko izbrana povezava potrebuje sliko. Inženirski članek pojasnjuje odločitev o zaslonu, zakaj se je zdelo, da je več modelov pogrešalo isto potrditveno škatlo in kako so se izvajali tekoči zvočni in video testi. [V notranjosti TATAja](https://jojoblock.github.io/TATA/inside-tata/)
+Punch se neposredno ukvarja z lokalnimi ukazi. Za druge zahteve zajema zaslon, ko izbrana povezava potrebuje sliko. Inženirski članek pojasnjuje odločitev o zaslonu, zakaj se je zdelo, da je več modelov pogrešalo isto potrditveno škatlo in kako so se izvajali tekoči zvočni in video testi. [V notranjosti Punchja](https://jojoblock.github.io/TATA/inside-punch/)
 
 V simuliranem namizju se je ozadje sredi glasovnega posnetka spremenilo iz modrega v rdeče. Gemini Live je v vseh osmih poskusih odgovoril »rdeče«, po štiri poskuse na model. Časi so mediane resničnih klicev API s sintetičnim govorom. Povezava se vzpostavi enkrat na sejo. Drugi čas meri od konca govora do prve zahteve za dejanje, pred klikom ali pritiskom tipke.
 
@@ -184,7 +184,7 @@ Google omejuje video Gemini Live na eno sličico na sekundo. V preizkusih je prv
 
 Z že naloženim Whisperjem na M3 Maxu z 48 GB pomnilnika je bilo od konca govora do zahteve za pomik 369 ms in ob ponovitvi 309 ms. Posnetek zaslona ni bil potreben. V 20 poskusih z `label` na Apple Siliconu in odprto vrstico je bila mediana 7,7 ms in 95. percentil 10,1 ms do posodobitve prekrivnega sloja pred osvežitvijo zaslona.
 
-V spodnjih preizkusih so modelih videnja zahtevali, da kažejo na sedem kontrolnih ovir. Časovanje se začne s sliko v spomini in se konča, ko TATA preveri predlagano znamko. V rezultatih so zajeti tudi zgrešeni poskusi.
+V spodnjih preizkusih so modelih videnja zahtevali, da kažejo na sedem kontrolnih ovir. Časovanje se začne s sliko v spomini in se konča, ko Punch preveri predlagano znamko. V rezultatih so zajeti tudi zgrešeni poskusi.
 
 | Model videnja | Mediana v sekundah | Znaki znotraj cilja |
 | --- | ---: | ---: |
@@ -200,7 +200,7 @@ V drugem preizkusu je MiniCPM Live prepoznal novo barvo v vseh šestih poskusih 
 
 ## Stroški
 
-TATA je brezplačen. Vgrajeni ukazi in lokalni modeli nimajo stroškov API. ChatGPT porablja tvojo kvoto za Codex. Ocene v ameriških dolarjih predpostavljajo 30 šestsekundnih glasovnih ukazov na uro, eno dejanje in nadaljnjo zahtevo na ukaz ter novo sejo vsake tri ukaze.
+Punch je brezplačen. Vgrajeni ukazi in lokalni modeli nimajo stroškov API. ChatGPT porablja tvojo kvoto za Codex. Ocene v ameriških dolarjih predpostavljajo 30 šestsekundnih glasovnih ukazov na uro, eno dejanje in nadaljnjo zahtevo na ukaz ter novo sejo vsake tri ukaze.
 
 | Povezava | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -216,7 +216,7 @@ Obe vrstici za Gemini Live vključujeta istih 30 ukazov. Strošek je odvisen od 
 ## Odpravljanje težav in zasebnost
 
 - Če se traka ne odpre, preverite bližnjico tipkovnice z menijem na posodišču. Hyprland lahko preskrbi privzete ključe. Sledite vodniku Omarchyja in preizkusite bližnjico zaustavitev, preden delegirate dejanja na delovnem mestu. [Vodnik za Linux](../linux.md)
-- Če klik, vpis ali snemanje ne uspejo, preverite dovoljenja v sistemu macOS in potrebnih orodjih za računalnik v sistemu Linux. Preskusite proti praznemu dokumentu in preverite uskladitev kazalnika, če uporabljate merjenje prikaza. Na Linuxu lahko TATA opazi gibanje pokazatelja med opravljanjem naloge, vendar ne more zanesljivo opaziti, ko začnete vpisati.
+- Če klik, vpis ali snemanje ne uspejo, preverite dovoljenja v sistemu macOS in potrebnih orodjih za računalnik v sistemu Linux. Preskusite proti praznemu dokumentu in preverite uskladitev kazalnika, če uporabljate merjenje prikaza. Na Linuxu lahko Punch opazi gibanje pokazatelja med opravljanjem naloge, vendar ne more zanesljivo opaziti, ko začnete vpisati.
 - Če je seznam modelov prazen, zaženi lokalni strežnik in klikni **Refresh**. Če vidiš **Text only**, preveri Whisper in dovoljenje za mikrofon. Za MiniCPM sprosti pomnilnik drugih velikih modelov in počakaj na prvo nalaganje.
 - Ponudniki v oblaku lahko prejmejo zaslone, zvoke ali transkripte, odvisno od povezave. Lokalne storitve uporabljajo naslove za vračanje. Druga programska oprema na računalniku bi lahko pretvarjala lokalni strežnik, ustavljen proces MiniCPM pa bi lahko zapustil začasne medijske datoteke. [Varnost in zasebnost](../../SECURITY.md)
 
@@ -232,7 +232,7 @@ Uporabite Node.js 24 in npm. Na Linuxu najprej namestite orodja. [Vodnik za Linu
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -250,6 +250,6 @@ Pri poročanju o napaki vključite operacijski sistem, vnos, ki ste ga poskusili
 
 ## Licenca
 
-Licenca MIT dovoljuje uporabo, spreminjanje in izdelavo lastnih različic TATAja. Ne potrebuješ računa TATA ali zasebnega strežnika. Storitve in modeli drugih ponudnikov imajo lastne pogoje. [MIT](../../LICENSE) · [Referenčne kredite](../../demo/README.md#credits)
+Licenca MIT dovoljuje uporabo, spreminjanje in izdelavo lastnih različic Punchja. Ne potrebuješ računa Punch ali zasebnega strežnika. Storitve in modeli drugih ponudnikov imajo lastne pogoje. [MIT](../../LICENSE) · [Referenčne kredite](../../demo/README.md#credits)
 
-Copyright 2026 Saad Kamal and TATA contributors.
+Copyright 2026 Saad Kamal and Punch contributors.
