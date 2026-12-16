@@ -52,6 +52,7 @@ class Guard {
     showLabel,
     delay = wait,
     reviewMode = () => "all",
+    isAllowed = () => false,
   }) {
     Object.assign(this, {
       access,
@@ -62,6 +63,7 @@ class Guard {
       showLabel,
       delay,
       reviewMode,
+      isAllowed,
     });
     this.reset();
   }
@@ -69,6 +71,7 @@ class Guard {
     // A numbered selection is chosen locally from a badge, so it always gets
     // the preview and one-time approval promised in SECURITY.md.
     if (item?.number != null) return true;
+    if (this.isAllowed?.(step)) return false;
     const mode = this.reviewMode();
     if (mode === "never") return false;
     if (mode === "clicks") return step.action.includes("click");

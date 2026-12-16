@@ -11,6 +11,7 @@ ipcRenderer.once("proposal", async (_, data) => {
     "details",
     "shortcut",
     "allow",
+    "always",
     "cancel",
     "note",
   ])
@@ -39,14 +40,18 @@ ipcRenderer.once("proposal", async (_, data) => {
         await image.decode();
       }
     } catch {
-      ipcRenderer.send("punch:review", false);
+      ipcRenderer.send("punch:review", "cancel");
       return;
     }
   }
   ipcRenderer.send("punch:painted");
-  for (const id of ["allow", "cancel"]) {
+  for (const [id, decision] of [
+    ["cancel", "cancel"],
+    ["always", "always"],
+    ["allow", "once"],
+  ]) {
     document.getElementById(id).onclick = (event) => {
-      if (event.isTrusted) ipcRenderer.send("punch:review", id === "allow");
+      if (event.isTrusted) ipcRenderer.send("punch:review", decision);
     };
   }
 });

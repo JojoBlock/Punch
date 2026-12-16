@@ -153,6 +153,10 @@ function saveConfig(config, prefs, storage, env = process.env) {
       : reviewModes.includes(config.reviewMode)
         ? config.reviewMode
         : "all",
+    allowedActions:
+      config.allowedActions && typeof config.allowedActions === "object"
+        ? { ...config.allowedActions }
+        : {},
     shareControls: id !== "minicpm" && prefs.shareControls === true,
     localVoice:
       id === "chatgpt" && typeof prefs.localVoice === "boolean"
@@ -169,7 +173,10 @@ function saveConfig(config, prefs, storage, env = process.env) {
     onboarded: true,
     autoListen: !!prefs.autoListen,
   };
-  if (connectionChanged) next.reviewMode = "all";
+  if (connectionChanged) {
+    next.reviewMode = "all";
+    next.allowedActions = {};
+  }
   if (id === "custom") {
     next.customBaseUrl = customRoot;
     if (config.customBaseUrl !== next.customBaseUrl) {

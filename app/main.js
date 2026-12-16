@@ -185,6 +185,10 @@ const shared = () => {
   return display;
 };
 const apiKey = () => readKey(provider(), config, safeStorage, providerEnv);
+function actionCategory(step) {
+  if (step?.action?.includes("click")) return "click";
+  return step?.action || "";
+}
 const guard = new Guard({
   access: platformAccess(),
   bounds: () => {
@@ -204,7 +208,7 @@ const guard = new Guard({
   read: () => media("frame"),
   approve: async (proposal) => {
     let keyboard = false;
-    const allowed = await approve(proposal, tr, {
+    const result = await approve(proposal, tr, {
       locale,
       display: shared(),
       globalKeys: !driver.gnome,
@@ -216,6 +220,18 @@ const guard = new Guard({
         keyboard = true;
       },
     });
+    const allowed = !!result?.allow;
+    if (allowed && result.always) {
+      const type = actionCategory(proposal.step);
+      if (type) {
+        const allowedActions = {
+          ...(config.allowedActions || {}),
+          [type]: true,
+        };
+        config = { ...config, allowedActions };
+        fs.writeFileSync(configPath, JSON.stringify(config), { mode: 0o600 });
+      }
+    }
     if (allowed && keyboard && driver.waitForApprovalRelease) {
       const origin = screen.getCursorScreenPoint();
       const window = driver.active();
@@ -239,6 +255,7 @@ const guard = new Guard({
     return allowed;
   },
   reviewMode: () => config.reviewMode || "all",
+  isAllowed: (step) => !!config.allowedActions?.[actionCategory(step)],
   patchMatches,
 });
 const numbers = new Numbers({
@@ -334,6 +351,7 @@ function settings() {
     preferences: config.preferences || "",
     slow: !!config.slow,
     reviewMode: config.reviewMode || "all",
+    allowedActions: config.allowedActions || {},
     shareControls: config.shareControls === true,
     pointerMode: pointerMode(config.pointerMode),
     speed: config.speed || "",
@@ -1078,6 +1096,12 @@ setupHandler("getKey", (_, id) => {
     return shell.openExternal("https://openrouter.ai/settings/keys");
   if (id === "api")
     return shell.openExternal("https://platform.openai.com/api-keys");
+});
+setupHandler("resetAllowedActions", () => {
+  const next = { ...config, allowedActions: {} };
+  fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
+  config = next;
+  return settings();
 });
 setupHandler("save", (_, prefs) => {
   const next = saveConfig(config, prefs, safeStorage, providerEnv);

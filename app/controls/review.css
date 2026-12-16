@@ -73,6 +73,9 @@ button {
 kbd {
   margin-left: auto;
 }
+#always {
+  background: #1f4b3a;
+}
 #allow {
   background: #245ed5;
 }

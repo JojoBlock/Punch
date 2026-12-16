@@ -40,6 +40,7 @@ contextBridge.exposeInMainWorld("sky", {
         "testScreen",
         "getKey",
         "chat",
+        "resetAllowedActions",
       ].includes(name)
     )
       return ipc.invoke(name, ...args);

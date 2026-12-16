@@ -667,6 +667,13 @@ function closeSettings() {
   resizeBar();
   input.focus();
 }
+function renderAllowedActions() {
+  const count = Object.keys(prefs?.allowedActions || {}).length;
+  $("allowedActionsStatus").textContent = count
+    ? tr("{count} action type(s) always allowed", { count })
+    : tr("No remembered permissions");
+  $("resetAllowedActions").disabled = count === 0;
+}
 async function openSettings(saved, reconnect = false) {
   sky.send("stop");
   prefs = saved || (await sky.invoke("settings"));
@@ -698,11 +705,17 @@ async function openSettings(saved, reconnect = false) {
   $("preferences").value = prefs.preferences;
   $("slow").checked = prefs.slow;
   $("reviewMode").value = prefs.reviewMode;
+  renderAllowedActions();
   $("autoListen").checked = prefs.autoListen;
   tabs("Connection");
   resizeBar();
   await loadProvider(false, first || reconnect);
 }
+$("resetAllowedActions").onclick = async () => {
+  $("resetAllowedActions").disabled = true;
+  prefs = await sky.invoke("resetAllowedActions");
+  renderAllowedActions();
+};
 $("back").onclick = closeSettings;
 $("quit").onclick = () => sky.send("quit");
 $("gear").onclick = () => openSettings();

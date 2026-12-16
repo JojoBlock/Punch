@@ -65,7 +65,8 @@ function approve(
   tr,
   { locale = "en", display, globalKeys = true, onShortcut, onVisible } = {},
 ) {
-  if (signal.aborted || pending) return Promise.resolve(false);
+  if (signal.aborted || pending)
+    return Promise.resolve({ allow: false, always: false });
   const click = step.action.includes("click");
   const details = click
     ? (item?.number ? "#" + item.number + " · " : "") +
@@ -117,9 +118,9 @@ function approve(
       show: false,
       skipTaskbar: true,
       alwaysOnTop: true,
-      width: 398,
+      width: 460,
       height: 284,
-      x: Math.round(x + width / 2 - 199),
+      x: Math.round(x + width / 2 - 230),
       y: Math.round(y + height / 2 - 142),
       backgroundColor: "#151b28",
       webPreferences: {
@@ -134,8 +135,11 @@ function approve(
       !panel.isDestroyed() &&
       event.sender === panel.webContents &&
       event.senderFrame === panel.webContents.mainFrame;
-    const respond = (event, allow) => {
-      if (trusted(event)) finish(allow === true);
+    const respond = (event, decision) => {
+      if (!trusted(event)) return;
+      if (decision === "always") finish(true, true);
+      else if (decision === "once" || decision === true) finish(true, false);
+      else finish(false, false);
     };
     const painted = (event) => {
       if (!trusted(event) || ready || pending !== panel) return;
@@ -147,7 +151,7 @@ function approve(
         globalShortcut.register(shortcut, () => {
           if (pending !== panel || signal.aborted) return;
           onShortcut?.();
-          finish(true);
+          finish(true, false);
         });
       if (registered)
         panel.webContents.send(
@@ -157,7 +161,7 @@ function approve(
     };
     let registered = false,
       ready = false;
-    const finish = (answer = false) => {
+    const finish = (answer = false, always = false) => {
       if (pending !== panel) return;
       pending = null;
       clearTimeout(timer);
@@ -167,7 +171,8 @@ function approve(
       if (registered) globalShortcut.unregister(shortcut);
       if (!panel.isDestroyed()) panel.destroy();
       if (ready) onVisible?.(false);
-      resolve(answer && ready && !signal.aborted);
+      const ok = !!(answer && ready && !signal.aborted);
+      resolve({ allow: ok, always: ok && !!always });
     };
     const cancel = () => finish(false);
     pending = panel;
@@ -198,6 +203,7 @@ function approve(
           title: tr("Review this action"),
           cancel: tr("Cancel"),
           allow: tr("Allow once"),
+          always: tr("Always allow"),
           note: globalKeys
             ? tr("Check the active app before continuing. Esc cancels.")
             : tr("Check the active app before continuing."),
