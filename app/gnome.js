@@ -67,7 +67,7 @@ class Portal {
     this.allowed = false;
     // Replaced by the app so a later launch can skip the GNOME dialog.
     this.token = { load: () => null, save: () => {} };
-    // Called if sharing ends without TATA asking for it.
+    // Called if sharing ends without Punch asking for it.
     this.ended = () => {};
   }
   open() {
@@ -207,7 +207,7 @@ class Portal {
     this.bounds = monitor;
     this.rest();
   }
-  // Stop sharing when TATA has nothing to do. A voice session that is still
+  // Stop sharing when Punch has nothing to do. A voice session that is still
   // listening can resume with its next request.
   rest() {
     clearTimeout(this.timer);
@@ -264,7 +264,7 @@ function gnome(options) {
   return {
     gnome: true,
     portal,
-    // Updated by cursor(), which TATA reads right before this.
+    // Updated by cursor(), which Punch reads right before this.
     typing: () => portal.touched,
     open: () => portal.open(),
     ready: () => Boolean(portal.bounds),
