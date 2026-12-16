@@ -90,7 +90,6 @@ const { Login, LOGIN_FLAG } = require("./login");
 const {
   pointerMode,
   movedDuringAction,
-  watchMovement,
   alignWindowsPointer,
 } = require("./input-guard");
 const { language, translate } = require("./i18n");
@@ -661,7 +660,11 @@ function finish(message) {
     }, 90000);
   }
 }
-// Only monitor physical input while a model is deciding what to do.
+// Chat and voice run together: while Punch is only listening or the
+// model is deciding, normal mouse movement, clicking in the Punch
+// bar/chat, focusing those windows and typing must never pause voice.
+// A deliberate takeover is only checked while a desktop action is
+// actually executing (see check() in execute()).
 const cursor = () =>
   compositor ? driver.cursor() : screen.getCursorScreenPoint();
 let monitor;
@@ -671,30 +674,26 @@ function disarm() {
 }
 function arm() {
   disarm();
-  const moved = watchMovement(config.pointerMode);
-  let reading = false;
-  const id = (monitor = setInterval(
-    async () => {
-      if (reading) return;
-      reading = true;
-      let current;
-      try {
-        current = await cursor();
-      } catch (e) {
-        if (id === monitor) stop(e.message);
-        return;
-      } finally {
-        reading = false;
-      }
-      if (id !== monitor) return;
-      if (bar.isDestroyed()) return disarm();
-      if (moved(current) || driver.typing() || bar.isFocused()) {
-        live?.interrupt();
-        finish(tr("Paused · You took control"));
-      }
-    },
-    driver.hypr ? 140 : 45,
-  ));
+}
+function punchWindowFocused() {
+  return (
+    (bar && !bar.isDestroyed() && bar.isFocused()) ||
+    (chatWindow && !chatWindow.isDestroyed() && chatWindow.isFocused())
+  );
+}
+function cursorInPunchWindow(point) {
+  for (const win of [bar, chatWindow]) {
+    if (!win || win.isDestroyed() || !win.isVisible()) continue;
+    const b = win.getBounds();
+    if (
+      point.x >= b.x &&
+      point.x < b.x + b.width &&
+      point.y >= b.y &&
+      point.y < b.y + b.height
+    )
+      return true;
+  }
+  return false;
 }
 let requestId = 0;
 const requests = new Map();
@@ -813,16 +812,23 @@ async function execute(steps, localOnly, resolveStep) {
   const mode = pointerMode(config.pointerMode);
   let last = await cursor(),
     result = "";
-  const check = async (reviewed = false) => {
+  const check = async (reviewed = false, keyboard = false) => {
     if (token !== epoch) throw Error("Cancelled");
     const current = await cursor();
     if (reviewed) last = current;
     if (token !== epoch) throw Error("Cancelled");
-    if (
-      movedDuringAction(mode, last, current) ||
-      bar.isFocused() ||
-      driver.typing()
-    )
+    // Only a large deliberate takeover during an executing action
+    // pauses. Moving/clicking/typing in the Punch bar or chat (so
+    // chat and voice can run together) never pauses, except that a
+    // type/press step cannot run while the user is typing or a Punch
+    // window has keyboard focus, or Punch's keys would land in chat.
+    const tookPointer =
+      movedDuringAction(mode, last, current) &&
+      !punchWindowFocused() &&
+      !cursorInPunchWindow(current);
+    const keyboardConflict =
+      keyboard && (punchWindowFocused() || driver.typing());
+    if (tookPointer || keyboardConflict)
       throw Error("Paused · You took control");
     return current;
   };
@@ -840,7 +846,7 @@ async function execute(steps, localOnly, resolveStep) {
     const pointerInput = a.includes("click") || a === "scroll";
     let observed;
     if (!["label", "line", "box", "open", "record"].includes(a))
-      observed = await check();
+      observed = await check(false, a === "type" || a === "press");
     status(tr(a.replaceAll("_", " ") + "…"));
     // Approval may move the pointer. Preserve the original destination for
     // model clicks that omitted a position. Explicit built-in commands keep
@@ -988,7 +994,7 @@ async function execute(steps, localOnly, resolveStep) {
         signal,
         beforeSend: async () => {
           await delay(60);
-          await check();
+          await check(false, true);
         },
         send: async () => {
           await driver.paste();
@@ -999,7 +1005,7 @@ async function execute(steps, localOnly, resolveStep) {
       for (const chunk of linux && !driver.gnome
         ? [s.text]
         : s.text.match(/.{1,60}/gsu)) {
-        await check();
+        await check(false, true);
         await driver.type(chunk);
         await delay(12);
       }

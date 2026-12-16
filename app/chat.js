@@ -16,7 +16,7 @@ function add(role, text) {
   avatar.className = "avatar";
   if (role === "punch") {
     const img = document.createElement("img");
-    img.src = "../assets/icon.svg";
+    img.src = "../assets/icon.png";
     img.alt = "";
     avatar.append(img);
   } else avatar.textContent = "You";
