@@ -36,6 +36,7 @@ jobs:
           name: Punch ${{ inputs.tag || github.ref_name }}
           files: |
             dist/Punch-*-win-x64-Setup.exe
+            dist/latest.yml
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
