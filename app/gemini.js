@@ -5,10 +5,18 @@ const { validate, local } = require("./commands");
 const { matchLabel, readWords } = require("./pointing");
 const { isLoud } = require("./speech");
 const { google, router } = require("./gemini-wire");
-const { liveModels } = require("./providers");
+const { liveModels, fallbackLiveModels } = require("./providers");
 
 const jpeg = "data:image/jpeg;base64,";
 const frameInterval = 1000;
+// Slow internet: skip frames while the socket buffer is busy instead of
+// piling screenshots up until "Gemini Live upload stalled".
+const MAX_BUFFER_BYTES = 64 * 1024;
+const STALL_TIMEOUT_MS = 25000;
+const MAX_RECONNECTS = 4;
+function canSendFrame(ws) {
+  return !!ws && ws.readyState === 1 && (ws.bufferedAmount || 0) < MAX_BUFFER_BYTES;
+}
 
 // One capture at a time. Skip unchanged background frames.
 // A tool result must never be paired with a frame taken before the action.
@@ -87,6 +95,10 @@ class Gemini {
           ? "Add a Google Gemini API key in Settings."
           : "Add an OpenRouter API key in Settings.",
       );
+    this.key = key;
+    this.models = fallbackLiveModels(this.provider, this.model);
+    this.modelIndex = 0;
+    this.reconnectAttempt = 0;
     this.wire = (this.direct ? google : router)(
       key,
       this.model,
@@ -108,11 +120,21 @@ class Gemini {
       const ws = (this.ws = new this.Socket(url, {
         headers,
         perMessageDeflate: false,
-        handshakeTimeout: 10000,
+        handshakeTimeout: STALL_TIMEOUT_MS,
       }));
       const current = () => !this.closed && ws === this.ws;
-      const fail = (message) => {
+      const fail = (message, { modelAccess = false } = {}) => {
         if (!current()) return;
+        // Model not available on this key: silently try the next model
+        // instead of showing "Check your API key and access to ...".
+        if (!this.ready && modelAccess && this.tryNextModel()) {
+          this.finishConnect = null;
+          this.disconnect({ keepDeadline: true });
+          const next = this.open(retry);
+          this.connection = next;
+          resolve(next);
+          return;
+        }
         if (this.ready) this.fail(message);
         else {
           reject(Error(message));
@@ -123,7 +145,7 @@ class Gemini {
       this.finishConnect = resolve;
       this.timeout = setTimeout(
         () => fail("Gemini Live connection timed out."),
-        15000,
+        STALL_TIMEOUT_MS,
       );
       const retryHandshake = () => {
         // No session was established, so no input or action is replayed.
@@ -182,6 +204,7 @@ class Gemini {
             503: "Gemini Live is temporarily unavailable. Try again shortly.",
           }[res.statusCode] ||
             "Gemini Live refused the connection (" + res.statusCode + ").",
+          { modelAccess: res.statusCode === 403 },
         );
       });
       ws.on("close", (code) =>
@@ -189,6 +212,7 @@ class Gemini {
           code === 1008 || code === 1007
             ? "Check your API key and access to " + this.model + "."
             : "Gemini Live disconnected. Start again to reconnect.",
+          { modelAccess: code === 1008 || code === 1007 },
         ),
       );
       ws.on("message", (data) => {
@@ -202,15 +226,20 @@ class Gemini {
         if (event.error)
           return fail(
             "Gemini Live request failed. Check model access and quota.",
+            { modelAccess: !this.ready },
           );
         if (event.setup) return setup();
         if (event.ready && !this.ready) {
           clearTimeout(this.timeout);
           this.ready = true;
+          this.reconnectAttempt = 0;
+          this.stalledSince = null;
           this.finishConnect = null;
           this.screen = new ScreenStream(
             this.frame,
-            (data) => this.send(this.wire.image(data)),
+            (data) => {
+              if (canSendFrame(this.ws)) this.send(this.wire.image(data));
+            },
             (e) => fail(e.message),
           );
           if (this.streaming) this.startVideo();
@@ -239,9 +268,15 @@ class Gemini {
       this.streaming = true;
       this.startVideo();
     }
-    // Bound the backlog on a slow uplink. Acting on seconds-old input is unsafe.
-    if (this.ws.bufferedAmount > 1024 * 1024)
-      return this.fail("Gemini Live upload stalled. Check your connection.");
+    // Slow uplink: skip this audio frame while the buffer is busy.
+    // Only a buffer stuck full for the whole stall timeout reconnects.
+    if (!canSendFrame(this.ws)) {
+      this.stalledSince ??= performance.now();
+      if (performance.now() - this.stalledSince > STALL_TIMEOUT_MS)
+        return this.fail("Gemini Live upload stalled. Check your connection.");
+      return;
+    }
+    this.stalledSince = null;
     this.send(this.wire.audio(data.toString("base64")));
     // OpenRouter can deliver speech_stopped without a speech_started event.
     // Cancel a running batch locally while the provider detects the new turn.
@@ -530,10 +565,56 @@ class Gemini {
     this.disconnect();
     this.handle = null;
   }
+  tryNextModel() {
+    if (this.modelIndex + 1 >= this.models.length) return false;
+    this.modelIndex += 1;
+    this.model = this.models[this.modelIndex];
+    this.wire = (this.direct ? google : router)(
+      this.key,
+      this.model,
+      this.preferences,
+    );
+    this.rate = this.wire.rate;
+    this.status?.("Trying another Gemini Live model…");
+    return true;
+  }
+  // Established voice session dropped/stalled: reconnect up to 4 times
+  // with backoff instead of shutting voice down.
+  scheduleReconnect() {
+    if (this.closed || this.reconnectAttempt >= MAX_RECONNECTS) return false;
+    this.reconnectAttempt += 1;
+    const attempt = this.reconnectAttempt;
+    const delayMs = Math.min(1000 * 2 ** (attempt - 1), 8000);
+    this.status?.(`Reconnecting (${attempt}/${MAX_RECONNECTS})…`);
+    this.turn?.controller.abort();
+    this.turn = null;
+    clearTimeout(this.timer);
+    this.disconnect();
+    const reconnecting = delay(delayMs).then(() =>
+      this.closed ? undefined : this.open(),
+    );
+    this.connection = reconnecting;
+    reconnecting.catch((err) => {
+      if (this.closed) return;
+      if (!this.scheduleReconnect()) {
+        this.close();
+        this.error(err.message);
+      }
+    });
+    return true;
+  }
   fail(message) {
     if (this.closed) return;
+    if (
+      this.streaming &&
+      /disconnected|connection was reset|upload stalled|connection failed|temporarily unavailable/i.test(
+        message,
+      ) &&
+      this.scheduleReconnect()
+    )
+      return;
     this.close();
     this.error(message);
   }
 }
-module.exports = { Gemini };
+module.exports = { Gemini, canSendFrame, MAX_BUFFER_BYTES, STALL_TIMEOUT_MS, MAX_RECONNECTS };

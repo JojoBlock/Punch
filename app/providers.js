@@ -45,9 +45,25 @@ function takeProviderEnvironment(env) {
   return settings;
 }
 const liveModels = {
-  gemini: ["gemini-4-live", "gemini-3.8-live"],
+  // Working models first: gemini-4-live fails on many AI Studio keys, so it
+  // stays only as a last fallback. Punch tries the next model automatically.
+  gemini: [
+    "gemini-2.5-flash-native-audio-preview-12-2025",
+    "gemini-2.0-flash-live-001",
+    "gemini-2.5-flash-preview-native-audio-dialog",
+    "gemini-4-live",
+    "gemini-3.8-live",
+  ],
   routerlive: ["google/gemini-3.8-live"],
 };
+// Selected model first, then the rest of the provider's list as fallbacks.
+function fallbackLiveModels(providerId, selectedModel) {
+  const list = liveModels[providerId] || [];
+  return [
+    ...(selectedModel ? [selectedModel] : []),
+    ...list.filter((m) => m !== selectedModel),
+  ];
+}
 const defaults = {
   api: "gpt-realtime-2.1",
   vercel: "google/gemini-4-neon-fast",
@@ -267,6 +283,7 @@ module.exports = {
   codexModels,
   routerModels,
   liveModels,
+  fallbackLiveModels,
   defaults,
   reviewModes,
 };

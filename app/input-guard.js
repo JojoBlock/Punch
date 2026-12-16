@@ -1,5 +1,7 @@
 // Distances use the logical screen coordinates reported by the desktop.
-const limits = { sensitive: 5, standard: 10, controller: 16 };
+// Standard (normal) tolerates 32px so tiny mouse/trackpad jiggles do not
+// trigger "Paused · You took control".
+const limits = { sensitive: 12, standard: 32, controller: 64 };
 function pointerMode(value, platform = process.platform) {
   if (typeof value === "string" && Object.hasOwn(limits, value)) return value;
   return platform === "win32" ? "standard" : "sensitive";
@@ -17,7 +19,7 @@ function movedDuringAction(mode, expected, current) {
 // Compare before following, and cap both the per-sample and total allowance
 // so a long event-loop stall or a series of small moves can't hide a takeover.
 function watchMovement(mode) {
-  const limit = Math.max(6, limits[pointerMode(mode)]);
+  const limit = limits[pointerMode(mode)];
   let origin, anchor, previous;
   return (point, now = performance.now()) => {
     if (!origin) {
@@ -28,7 +30,7 @@ function watchMovement(mode) {
     const offset = distance(anchor, point);
     if (offset > limit) return true;
     if (mode === "controller") {
-      if (distance(origin, point) > 64) return true;
+      if (distance(origin, point) > 192) return true;
       // Allow up to 25 logical pixels per second of slow stick drift.
       const allowance = Math.min(150, Math.max(0, now - previous)) / 40;
       previous = now;
@@ -110,6 +112,7 @@ function waitForEnterRelease(held, options) {
 }
 
 module.exports = {
+  limits,
   pointerMode,
   movedDuringAction,
   watchMovement,

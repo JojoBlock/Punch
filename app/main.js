@@ -41,7 +41,14 @@ const {
   languageInstructions,
   whisperLanguage,
 } = require("./languages");
-const { LocalCommands, folders, programs, validate, wakeWord } = require("./commands");
+const {
+  LocalCommands,
+  folders,
+  programs,
+  validate,
+  wakeWord,
+  launchWindowsApp,
+} = require("./commands");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
@@ -720,6 +727,15 @@ async function openProgram(name) {
     return;
   }
   if (linux) return driver.launch(name);
+  if (process.platform === "win32") {
+    // Finder checks standard install folders (no PATH needed), then
+    // cmd start. Friendly message instead of Unsupported app / ENOENT.
+    if (!(await launchWindowsApp(name)))
+      throw Error("Could not open " + name + ". Is it installed?");
+    return;
+  }
+  if (!Object.hasOwn(programs, name))
+    throw Error("Could not open " + name + ". Is it installed?");
   const target = programs[name][mac ? 0 : 1];
   if (mac) await promisify(execFile)("/usr/bin/open", ["-a", target]);
   else if (target.endsWith(".exe"))

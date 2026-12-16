@@ -1,3 +1,6 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawn, execFile } = require("node:child_process");
 const { quickCommand } = require("./languages");
 const { shortcut } = require("./shortcuts");
 const folders = ["desktop", "downloads", "documents", "pictures", "videos"];
@@ -13,6 +16,10 @@ const programs = {
   camera: ["Photo Booth", "microsoft.windows.camera:"],
   spotify: ["Spotify", "spotify:"],
   chrome: ["Google Chrome", "chrome.exe"],
+  brave: ["Brave", "brave.exe"],
+  edge: ["Microsoft Edge", "msedge.exe"],
+  cursor: ["Cursor", "Cursor.exe"],
+  vscode: ["Visual Studio Code", "Code.exe"],
   slack: ["Slack", "slack:"],
   textedit: ["TextEdit", "notepad.exe"],
   notepad: ["TextEdit", "notepad.exe"],
@@ -30,6 +37,9 @@ const aliases = {
   "system preferences": "settings",
   "photo booth": "camera",
   "apple music": "music",
+  "microsoft edge": "edge",
+  "visual studio code": "vscode",
+  code: "vscode",
 };
 // "Chrome", "Google Chrome.app" and "Safari" mean listed programs.
 function appName(text) {
@@ -83,13 +93,18 @@ function local(input, language, platform = process.platform) {
     if (arrow) return { action: "press", text: arrows[arrow[1]] };
   }
   const text = spoken(input);
-  const open = /^open (?:(?:my|the) )?([a-z]+)( folder)?$/.exec(text);
-  if (
-    open &&
-    (folders.includes(open[1]) ||
-      (!open[2] && Object.hasOwn(programs, open[1])))
-  )
-    return { action: "open", text: open[1] };
+  const open = /^open (?:(?:my|the) )?(.+?)( folder)?$/.exec(text);
+  if (open) {
+    const name = appName(open[1]);
+    if (
+      folders.includes(name) ||
+      (!open[2] && Object.hasOwn(programs, name)) ||
+      // On Windows any safe app name can be tried via the app finder,
+      // so "open brave" / "open notepad" never dies as Unsupported app.
+      (!open[2] && platform === "win32" && safeAppName(name))
+    )
+      return { action: "open", text: name };
+  }
   const step = shortcut(text, platform);
   if (step) return step;
   // Keep punctuation keys (press primary+.) intact.
@@ -133,6 +148,85 @@ class LocalCommands {
       this.previous = { at: this.now(), direction: Math.sign(step.dy) };
   }
 }
+// Safe app names only: no shell metacharacters, so cmd start cannot inject.
+function safeAppName(name) {
+  return /^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,60}$/u.test(String(name || ""));
+}
+// Standard Windows install folders, so Chrome etc. are found without PATH.
+function windowsAppPaths(env = process.env) {
+  const local = env.LOCALAPPDATA || "";
+  const pf = env.ProgramFiles || "C:\\Program Files";
+  const pf86 = env["ProgramFiles(x86)"] || "C:\\Program Files (x86)";
+  return {
+    chrome: [
+      path.win32.join(pf, "Google\\Chrome\\Application\\chrome.exe"),
+      path.win32.join(pf86, "Google\\Chrome\\Application\\chrome.exe"),
+      path.win32.join(local, "Google\\Chrome\\Application\\chrome.exe"),
+    ],
+    brave: [
+      path.win32.join(pf, "BraveSoftware\\Brave-Browser\\Application\\brave.exe"),
+      path.win32.join(local, "BraveSoftware\\Brave-Browser\\Application\\brave.exe"),
+    ],
+    edge: [
+      path.win32.join(pf86, "Microsoft\\Edge\\Application\\msedge.exe"),
+      path.win32.join(pf, "Microsoft\\Edge\\Application\\msedge.exe"),
+    ],
+    cursor: [path.win32.join(local, "Programs\\cursor\\Cursor.exe")],
+    vscode: [
+      path.win32.join(local, "Programs\\Microsoft VS Code\\Code.exe"),
+      path.win32.join(pf, "Microsoft VS Code\\Code.exe"),
+    ],
+  };
+}
+function spawnDetached(file) {
+  return new Promise((resolve) => {
+    try {
+      const child = spawn(file, [], { detached: true, stdio: "ignore" });
+      child.once("error", () => resolve(false));
+      child.once("spawn", () => {
+        child.unref();
+        resolve(true);
+      });
+    } catch {
+      resolve(false);
+    }
+  });
+}
+// Launch a Windows app by known path, known target, then cmd start
+// (Start Menu / UWP / PATH apps). Resolves false instead of throwing,
+// so voice chat stays alive on an unknown app.
+async function launchWindowsApp(rawName) {
+  const name = appName(String(rawName || ""));
+  const known = windowsAppPaths();
+  if (Object.hasOwn(known, name)) {
+    const hit = known[name].find((p) => fs.existsSync(p));
+    if (hit) return spawnDetached(hit);
+  }
+  const target = Object.hasOwn(programs, name) ? programs[name][1] : name;
+  if (!safeAppName(name) && target === name) return false;
+  if (/\.exe$/i.test(target) && !target.includes("\\"))
+    return spawnDetached(target).then(
+      (ok) =>
+        ok ||
+        new Promise((resolve) =>
+          execFile(
+            "cmd.exe",
+            ["/c", "start", "", target],
+            { windowsHide: true },
+            (err) => resolve(!err),
+          ),
+        ),
+    );
+  return new Promise((resolve) =>
+    execFile(
+      "cmd.exe",
+      ["/c", "start", "", target],
+      { windowsHide: true },
+      (err) => resolve(!err),
+    ),
+  );
+}
+
 const actions = [
   "open",
   "move",
@@ -192,7 +286,7 @@ const tool = {
     },
   },
 };
-function validate(steps) {
+function validate(steps, platform = process.platform) {
   if (!Array.isArray(steps) || !steps.length || steps.length > maxSteps)
     throw Error(`Expected 1–${maxSteps} actions`);
   for (const s of steps) {
@@ -205,7 +299,13 @@ function validate(steps) {
       throw Error("Invalid text");
     if (a === "open") {
       const name = appName(s.text);
-      if (!appNames.includes(name)) throw Error("Unsupported app");
+      // Unknown but safe names are tried by the Windows app finder.
+      // Elsewhere the strict allowlist stays.
+      if (
+        !appNames.includes(name) &&
+        !(platform === "win32" && safeAppName(name))
+      )
+        throw Error("Unsupported app");
       s.text = name;
     }
     if (a === "press" && !chordOnly.test(s.text.trim()))
@@ -243,6 +343,9 @@ module.exports = {
   LocalCommands,
   programs,
   folders,
+  safeAppName,
+  windowsAppPaths,
+  launchWindowsApp,
   validate,
   tool,
   maxSteps,

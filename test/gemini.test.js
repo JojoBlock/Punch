@@ -91,7 +91,7 @@ test("Google setup blocks media until handshake and typed input starts no backgr
   assert.equal(ws.headers, undefined);
   assert.equal(new URL(ws.url).hostname, "generativelanguage.googleapis.com");
   const config = ws.sent[0].setup;
-  assert.equal(config.model, "models/gemini-4-live");
+  assert.equal(config.model, "models/gemini-2.5-flash-native-audio-preview-12-2025");
   assert.equal(
     config.tools[0].functionDeclarations[0].behavior,
     "NON_BLOCKING",

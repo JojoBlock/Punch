@@ -126,9 +126,9 @@ test("pointer modes have bounded defaults even with malformed preferences", () =
 
 test("action drift is relative to the target, including diagonal movement", () => {
   for (const [mode, limit] of [
-    ["sensitive", 5],
-    ["standard", 10],
-    ["controller", 16],
+    ["sensitive", 12],
+    ["standard", 32],
+    ["controller", 64],
   ]) {
     const target = point(-20, 80);
     for (let x = 0; x <= limit; x++)
@@ -138,10 +138,10 @@ test("action drift is relative to the target, including diagonal movement", () =
   }
 });
 
-test("standard tolerates seven pixels of stick drift, sensitive keeps the old thresholds", () => {
+test("standard tolerates 32 pixels of drift, sensitive 12", () => {
   for (const [mode, limit] of [
-    ["standard", 10],
-    ["sensitive", 6],
+    ["standard", 32],
+    ["sensitive", 12],
   ]) {
     const moved = watchMovement(mode);
     for (let i = 0; i <= limit; i++)
@@ -153,25 +153,25 @@ test("standard tolerates seven pixels of stick drift, sensitive keeps the old th
 
 test("Controller tolerates slow drift while waiting but stops at the outer limit", () => {
   const moved = watchMovement("controller");
-  for (let i = 0; i <= 64; i++) assert.equal(moved(point(i), 45 * i), false);
-  assert.equal(moved(point(65), 45 * 65), true);
+  for (let i = 0; i <= 192; i++) assert.equal(moved(point(i), 45 * i), false);
+  assert.equal(moved(point(193), 45 * 193), true);
 });
 
 test("Controller still catches deliberate jumps and sustained movement", () => {
   const jump = watchMovement("controller");
   jump(point(0), 0);
-  assert.equal(jump(point(17), 10000), true);
+  assert.equal(jump(point(65), 10000), true);
 
   const sustained = watchMovement("controller");
   sustained(point(0), 0);
-  assert.equal(sustained(point(8), 45), false);
-  assert.equal(sustained(point(16), 90), false);
-  assert.equal(sustained(point(24), 135), true);
+  assert.equal(sustained(point(32), 45), false);
+  assert.equal(sustained(point(64), 90), false);
+  assert.equal(sustained(point(96), 135), true);
 
   const stalled = watchMovement("controller");
   stalled(point(0), 0);
-  assert.equal(stalled(point(16), 10000), false);
-  assert.equal(stalled(point(20), 10045), true);
+  assert.equal(stalled(point(64), 10000), false);
+  assert.equal(stalled(point(68), 10045), true);
 });
 
 test("Windows realigns tolerated drift in physical coordinates and fails closed on a miss", () => {
@@ -197,12 +197,12 @@ test("Windows retries transient stick drift once and requires an exact final cur
   const target = point(-500, 300);
   for (const [mode, offset, finalOffset, attempts, ok] of [
     ["controller", 1, 0, 2, true],
-    ["controller", 16, 0, 2, true],
-    ["controller", 16, 1, 2, false],
-    ["controller", 17, 0, 1, false],
-    ["standard", 10, 0, 2, true],
-    ["standard", 11, 0, 1, false],
-    ["sensitive", 6, 0, 1, false],
+    ["controller", 64, 0, 2, true],
+    ["controller", 64, 1, 2, false],
+    ["controller", 65, 0, 1, false],
+    ["standard", 32, 0, 2, true],
+    ["standard", 33, 0, 1, false],
+    ["sensitive", 13, 0, 1, false],
   ]) {
     const moves = [];
     const screen = {
