@@ -46,6 +46,9 @@ const {
   folders,
   programs,
   validate,
+  sanitizeSteps,
+  isActionValidationError,
+  FRIENDLY_ACTION_ERROR,
   wakeWord,
   launchWindowsApp,
 } = require("./commands");
@@ -920,8 +923,9 @@ async function offlineAction(text) {
 }
 let executing;
 async function act(steps, localOnly = false) {
-  validate(steps);
-  return runBatch(steps, localOnly);
+  const clean = sanitizeSteps(steps);
+  if (!clean.length) return FRIENDLY_ACTION_ERROR;
+  return runBatch(clean, localOnly);
 }
 // A workflow resolves names as the desktop changes. Keep ownership of the
 // desktop and the expected pointer for the entire sequence, including waits.
@@ -1690,11 +1694,16 @@ ipcMain.on("command", async (event, input) => {
       // Realtime starts its own epoch synchronously inside ask().
       const requestEpoch = epoch;
       await request.catch((e) => {
-        if (requestEpoch === epoch) client.fail(e.message);
+        if (requestEpoch !== epoch) return;
+        if (isActionValidationError(e.message)) finish(FRIENDLY_ACTION_ERROR);
+        else client.fail(e.message);
       });
     }
   } catch (e) {
-    if (token === epoch) stop(e.message);
+    if (token !== epoch) return;
+    // A bad action batch must never kill the microphone.
+    if (isActionValidationError(e.message)) finish(FRIENDLY_ACTION_ERROR);
+    else stop(e.message);
   }
 });
 function windowFor(file, options) {

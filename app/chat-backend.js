@@ -7,7 +7,15 @@ const SYSTEM =
   "on their computer, tell them to type the command directly, " +
   "for example: open calculator.";
 
-const GEMINI_TEXT_FALLBACKS = ["gemini-2.5-flash", "gemini-2.0-flash"];
+// Order matters: some keys/regions 404 on 2.5-flash and 2.0-flash is
+// retired for newer keys, so keep walking to the rolling alias and
+// 1.5-flash, then ask ListModels what this key can actually use.
+const GEMINI_TEXT_FALLBACKS = [
+  "gemini-2.5-flash",
+  "gemini-2.0-flash",
+  "gemini-flash-latest",
+  "gemini-1.5-flash",
+];
 
 // Live/voice models (for example
 // gemini-2.5-flash-native-audio-preview-12-2025) cannot answer the
@@ -86,6 +94,41 @@ async function streamLines(response, onData) {
   }
 }
 
+let discoveredModels = null;
+// Ask Google which models this key can use for generateContent, so a
+// retired/region-blocked name never ends chat with a bare 404.
+async function listGeminiTextModels(key, request) {
+  if (discoveredModels) return discoveredModels;
+  try {
+    const response = await request(
+      "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",
+      { headers: { "x-goog-api-key": key } },
+    );
+    if (!response.ok) return [];
+    const json = await response.json();
+    const names = (json.models || [])
+      .filter((m) =>
+        (m.supportedGenerationMethods || []).includes("generateContent"),
+      )
+      .map((m) => String(m.name || "").replace(/^models\//, ""))
+      .filter(
+        (name) =>
+          /flash/i.test(name) &&
+          !/live|native-audio|audio|dialog|image|tts|embedding/i.test(name),
+      );
+    // Prefer plain flash models over lite/preview variants.
+    names.sort(
+      (a, b) =>
+        (/lite|preview|exp/i.test(a) ? 1 : 0) -
+        (/lite|preview|exp/i.test(b) ? 1 : 0),
+    );
+    discoveredModels = names;
+    return names;
+  } catch {
+    return [];
+  }
+}
+
 async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
   const systemText = extraSystem ? `${SYSTEM}\n\n${extraSystem}` : SYSTEM;
   if (!routeInfo) {
@@ -108,11 +151,12 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
     });
     // Try the mapped text model first; on a model error (400/404)
     // silently fall back to known working text models.
-    const models = [
+    let models = [
       ...new Set([geminiTextModel(routeInfo.model), ...GEMINI_TEXT_FALLBACKS]),
     ];
     let lastStatus = 0;
-    for (const model of models) {
+    for (let i = 0; i < models.length; i++) {
+      const model = models[i];
       const url =
         "https://generativelanguage.googleapis.com/v1beta/models/" +
         encodeURIComponent(model) +
@@ -124,7 +168,14 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
       });
       if (!response.ok) {
         lastStatus = response.status;
-        if (response.status === 400 || response.status === 404) continue;
+        if (response.status === 400 || response.status === 404) {
+          // Static list exhausted: discover what this key can use.
+          if (i === models.length - 1) {
+            const found = await listGeminiTextModels(routeInfo.key, request);
+            models = [...new Set([...models, ...found])];
+          }
+          continue;
+        }
         throw Error("Gemini chat failed (" + response.status + "). Check your API key in Settings.");
       }
       await streamLines(response, (data) => {
@@ -137,7 +188,10 @@ async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
       break;
     }
     if (!full.trim() && lastStatus)
-      throw Error("Gemini chat failed (" + lastStatus + "). Check your API key in Settings.");
+      throw Error(
+        "Gemini chat failed (" + lastStatus + "). Koi text model is key par nahi mila. " +
+          "Settings me API key check karo, ya offline command bolo: open chrome.",
+      );
   } else {
     const response = await request(routeInfo.url, {
       method: "POST",
@@ -207,4 +261,5 @@ module.exports = {
   SYSTEM,
   geminiTextModel,
   GEMINI_TEXT_FALLBACKS,
+  listGeminiTextModels,
 };

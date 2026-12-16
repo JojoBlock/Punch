@@ -88,6 +88,16 @@ const arrows = { 左: "left", 右: "right", 上: "up", 下: "down" };
 // Returns an "offline" step for main.js, or null. Safe names only, so
 // nothing here can inject shell commands.
 function offlineCommand(text, platform = process.platform) {
+  // Browser tabs are local shortcuts, never an app to kill or a model task:
+  // "close this tab" must work offline and instantly (Ctrl/Cmd+W).
+  if (/^(close|band karo) (this |the |ye |yeh )?(tab|page)$/.test(text) ||
+      /^(ye |yeh )?(tab|page) band karo$/.test(text) ||
+      text === "close tab" || text === "tab band karo")
+    return { action: "press", text: "primary+w" };
+  if (/^(new|naya) tab( kholo)?$/.test(text) || text === "tab kholo")
+    return { action: "press", text: "primary+t" };
+  if (/^(reopen|wapas kholo) (closed )?tab$/.test(text))
+    return { action: "press", text: "primary+shift+t" };
   const close = /^close (?:(?:my|the) )?(.+?)$/.exec(text);
   if (close) {
     const name = appName(close[1]);
@@ -428,6 +438,28 @@ function validate(steps, platform = process.platform) {
   }
   return steps;
 }
+// Model output is untrusted and often imperfect: an empty batch, more
+// than maxSteps actions, or one bad step must never kill voice/mic with
+// "Expected 1-8 actions". Keep the valid steps (first maxSteps), drop
+// the rest, and let the caller reply/retry when nothing valid remains.
+function sanitizeSteps(steps, platform = process.platform) {
+  if (!Array.isArray(steps)) return [];
+  const clean = [];
+  for (const step of steps) {
+    if (clean.length >= maxSteps) break;
+    try {
+      clean.push(validate([{ ...step }], platform)[0]);
+    } catch {}
+  }
+  return clean;
+}
+const FRIENDLY_ACTION_ERROR =
+  "Samajh nahi aaya. Chhota sa command bolo, jaise: open chrome, close this tab.";
+function isActionValidationError(message) {
+  return /Expected 1|Unsupported action|Unsupported app|Unsupported offline|Unsupported shortcut|Invalid text|Invalid position|Invalid region|Invalid scroll|Record 1|Invalid .*tool|Action did not match|pointing request/i.test(
+    String(message || ""),
+  );
+}
 module.exports = {
   spoken,
   withoutCommandPrefix,
@@ -443,6 +475,9 @@ module.exports = {
   findWindowsShortcut,
   launchWindowsApp,
   validate,
+  sanitizeSteps,
+  isActionValidationError,
+  FRIENDLY_ACTION_ERROR,
   tool,
   maxSteps,
 };

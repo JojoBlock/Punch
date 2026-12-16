@@ -1,7 +1,7 @@
 const WebSocket = require("ws");
 const { isDeepStrictEqual } = require("node:util");
 const { setTimeout: delay } = require("node:timers/promises");
-const { validate, local } = require("./commands");
+const { validate, sanitizeSteps, isActionValidationError, FRIENDLY_ACTION_ERROR, local } = require("./commands");
 const { matchLabel, readWords } = require("./pointing");
 const { isLoud } = require("./speech");
 const { google, router } = require("./gemini-wire");
@@ -246,7 +246,12 @@ class Gemini {
           resolve();
           return;
         }
-        if (this.ready) this.receive(event).catch((e) => fail(e.message));
+        if (this.ready)
+          this.receive(event).catch((e) =>
+            isActionValidationError(e.message)
+              ? this.recover()
+              : fail(e.message),
+          );
       });
     });
   }
@@ -437,20 +442,21 @@ class Gemini {
         ids.has(c.id) ||
         this.seen.has(c.id)
       )
-        throw Error("Invalid Gemini Live tool call.");
+        return [];
       ids.add(c.id);
-      return validate(c.args?.steps);
+      // Empty / >8 / partly-invalid model batches are simplified, never
+      // thrown: throwing here used to show "Expected 1-8 actions" and
+      // stop() killed the microphone.
+      return sanitizeSteps(c.args?.steps);
     });
     if (!this.screen.previous)
       throw Error("Waiting for a screen image. Retry your request.");
     if (single) {
       const first = batches[0][0];
       if (turn.builtin) {
-        if (first.action !== turn.builtin.action)
-          throw Error("Action did not match the spoken command.");
         batches[0] = validate([turn.builtin]);
-      } else if (!["label", "box"].includes(first.action)) {
-        throw Error("A pointing request can only draw a marker.");
+      } else if (!first || !["label", "box"].includes(first.action)) {
+        batches[0] = [];
       } else batches[0] = [first];
     }
     // Live providers can retry an action with a new call ID before the
@@ -490,9 +496,24 @@ class Gemini {
               { action: "label", text: turn.target, ...point },
             ]);
         }
-        const output = skip
-          ? "This action already ran. The duplicate was skipped. Stop and wait for a new request."
-          : await this.act(input);
+        let output;
+        if (!input.length)
+          output =
+            "No valid desktop action was given, so nothing ran. " +
+            "Reply to the user in words, or call desktop again with " +
+            "1-8 simple valid actions. Do not send an empty steps list.";
+        else if (skip)
+          output =
+            "This action already ran. The duplicate was skipped. Stop and wait for a new request.";
+        else
+          try {
+            output = await this.act(input);
+          } catch (e) {
+            if (!isActionValidationError(e.message)) throw e;
+            output =
+              "That action could not run (" + e.message + "). Nothing " +
+              "changed. Try one simpler valid action, or reply in words.";
+          }
         if (this.turn !== turn) return;
         results.push({
           id: calls[i].id,
@@ -525,6 +546,16 @@ class Gemini {
     } catch (e) {
       if (this.turn === turn) throw e;
     }
+  }
+  // A bad model action batch ends only this turn. Voice/mic stay alive.
+  recover() {
+    if (this.turn) {
+      this.turn.controller.abort();
+      this.turn = null;
+    }
+    clearTimeout(this.timer);
+    this.done(FRIENDLY_ACTION_ERROR);
+    this.renewIfIdle();
   }
   barge() {
     if (!this.turn) return;
@@ -605,6 +636,7 @@ class Gemini {
   }
   fail(message) {
     if (this.closed) return;
+    if (isActionValidationError(message)) return this.recover();
     if (
       this.streaming &&
       /disconnected|connection was reset|upload stalled|connection failed|temporarily unavailable/i.test(

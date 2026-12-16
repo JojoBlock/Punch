@@ -2,7 +2,7 @@ const { conversation } = require("./conversation");
 const { Speech } = require("./speech");
 const { readMessage } = require("./chat-stream");
 const { instructions } = require("./realtime");
-const { tool, validate, LocalCommands } = require("./commands");
+const { tool, validate, sanitizeSteps, isActionValidationError, FRIENDLY_ACTION_ERROR, LocalCommands } = require("./commands");
 
 // This check only adds a hint to the displayed answer. Some gateways leave
 // a closing tool tag and an extra brace after the JSON. Never dispatch it.
@@ -200,7 +200,13 @@ class ChatCompletions {
         } catch {
           throw Error("Invalid tool arguments from " + label + ".");
         }
-        const result = await this.act(validate(parsed?.steps));
+        const steps = sanitizeSteps(parsed?.steps);
+        const result = steps.length
+          ? await this.act(steps).catch((e) => {
+              if (!isActionValidationError(e.message)) throw e;
+              return "That action could not run. Try one simpler valid action, or reply in words.";
+            })
+          : "No valid desktop action was given, so nothing ran. Reply in words, or call desktop again with 1-8 simple valid actions.";
         if (turn.signal.aborted) return;
         messages.at(-1).content.splice(1);
         messages.push(message, {
@@ -211,7 +217,10 @@ class ChatCompletions {
       }
       throw Error("Paused after 20 steps.");
     } catch (e) {
-      if (!turn.signal.aborted) this.fail(e.message);
+      if (turn.signal.aborted) return;
+      // Bad model actions never kill voice/mic.
+      if (isActionValidationError(e.message)) this.done(FRIENDLY_ACTION_ERROR);
+      else this.fail(e.message);
     }
   }
   interrupt() {
