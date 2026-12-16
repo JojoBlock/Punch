@@ -3,8 +3,8 @@
   "productName": "Punch",
   "version": "0.7.0",
   "private": true,
-  "description": "Punch - control your desktop by voice or text. Say Punch first.",
-  "author": "Areef (Punch, based on Opensky by Saad Kamal and contributors)",
+  "description": "Punch",
+  "author": "Areef",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
@@ -31,6 +31,7 @@
   },
   "build": {
     "appId": "app.punch.desktop",
+    "copyright": "Copyright-2026-Areef",
     "files": [
       "app/**",
       "assets/**",
