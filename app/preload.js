@@ -1,7 +1,7 @@
 const { contextBridge, ipcRenderer: ipc } = require("electron");
 contextBridge.exposeInMainWorld("sky", {
   on: (name, fn) => {
-    if (["ui", "mark", "clear"].includes(name))
+    if (["ui", "mark", "clear", "chat-chunk", "chat-model"].includes(name))
       ipc.on(name, (_, ...args) => fn(...args));
   },
   send: (name, ...args) => {
@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld("sky", {
         "audio",
         "command",
         "warm",
+        "openChat",
       ].includes(name)
     )
       ipc.send(name, ...args);
@@ -38,6 +39,7 @@ contextBridge.exposeInMainWorld("sky", {
         "permissions",
         "testScreen",
         "getKey",
+        "chat",
       ].includes(name)
     )
       return ipc.invoke(name, ...args);

@@ -22,6 +22,14 @@ How the wake word is enforced:
 - **Local voice transcription** (Whisper) is gated the same way: speech that does not start with TATA is ignored.
 - **Live streaming voice** (Gemini Live, OpenAI Realtime) sends audio directly to the model, so TATA instructs the model to stay silent and call no tools unless you say TATA first. This is model-enforced, so it is strong but not a hard local gate like typed commands.
 
+## TATA Chat
+
+TATA also has a ChatGPT-style chat window. Open it from the chat button in the TATA bar or **TATA Chat** in the tray menu.
+
+- Chat normally, with no wake word: ask questions, get help writing, and keep the conversation going. Replies stream in as they are written.
+- Chat uses the API key you already saved in **Settings → Connection** (Gemini, OpenRouter, OpenAI, DeepSeek, Vercel or a custom API). No screen or microphone is shared in chat.
+- Desktop actions still need the wake word: start a chat message with **TATA**, for example `TATA open calculator`, and TATA runs it as a command instead of chatting.
+
 ## Setup
 
 Same setup as the original project:

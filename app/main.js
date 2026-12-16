@@ -87,6 +87,7 @@ const {
   alignWindowsPointer,
 } = require("./input-guard");
 const { language, translate } = require("./i18n");
+const chatBackend = require("./chat-backend");
 let locale = "en";
 const tr = (text, values) => translate(locale, text, values);
 let visibility;
@@ -154,6 +155,7 @@ const relaunch =
 const providerEnv = relaunch ? {} : takeProviderEnvironment(process.env);
 const mac = process.platform === "darwin";
 let bar,
+  chatWindow,
   overlay,
   tray,
   live,
@@ -1001,6 +1003,58 @@ function connect() {
   }));
 }
 ipcMain.handle("settings", settings);
+function openChat() {
+  if (chatWindow && !chatWindow.isDestroyed()) {
+    chatWindow.show();
+    chatWindow.focus();
+    return;
+  }
+  chatWindow = new BrowserWindow({
+    width: 920,
+    height: 760,
+    minWidth: 420,
+    minHeight: 480,
+    title: "TATA Chat",
+    backgroundColor: "#171717",
+    autoHideMenuBar: true,
+    webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
+      sandbox: true,
+      contextIsolation: true,
+    },
+  });
+  chatWindow.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+  chatWindow.webContents.on("will-navigate", (e) => e.preventDefault());
+  chatWindow.on("closed", () => { chatWindow = null; });
+  chatWindow.loadFile(path.join(__dirname, "chat.html"));
+}
+ipcMain.on("openChat", () => openChat());
+ipcMain.handle("chat", async (event, history) => {
+  const clean = (Array.isArray(history) ? history : [])
+    .filter((m) => m && ["user", "assistant"].includes(m.role) && typeof m.content === "string")
+    .slice(-30)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, 8000) }));
+  const last = clean[clean.length - 1];
+  // Desktop actions from chat still need the TATA wake word.
+  if (last?.role === "user" && wakeWord(last.content)) {
+    const command = wakeWord(last.content).trim();
+    if (command) {
+      ipcMain.emit("command", { sender: bar?.webContents }, last.content);
+      return "Working on it: " + command + ". Watch the TATA bar for progress.";
+    }
+    return "Yes? Tell TATA what to do, for example: TATA open calculator.";
+  }
+  const info = chatBackend.route(
+    provider(),
+    (id) => readKey(id, config, safeStorage, providerEnv),
+    modelSettings(config, providerEnv),
+    config.customBaseUrl || "",
+  );
+  event.sender.send("chat-model", info?.label || "Chat");
+  return chatBackend.chat(clean, info, (text) =>
+    event.sender.send("chat-chunk", text),
+  );
+});
 setupHandler("localModels", (_, id) => discover(id));
 setupHandler("localSetup", () => localSetup());
 setupHandler("localGuide", () =>
@@ -1470,6 +1524,7 @@ else
     tray.setContextMenu(
       Menu.buildFromTemplate([
         { label: tr("Show TATA"), click: show },
+        { label: "TATA Chat", click: () => openChat() },
         { label: tr("Stop"), click: () => stop() },
         {
           label: tr("Check for Updates…"),

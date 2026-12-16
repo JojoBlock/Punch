@@ -329,3 +329,5 @@ sky.on("ui", async (name, data) => {
   }
 });
 input.focus();
+
+$("chat").onclick = () => sky.send("openChat");
