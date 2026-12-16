@@ -68,7 +68,7 @@ class Speech {
       signal.throwIfAborted();
     }
     if (!text) text = await this.recognize(audio, signal);
-    // TATA wake word: ignore speech that does not start with "TATA".
+    // No wake word needed; strip an optional "Punch" prefix if spoken.
     const { wakeWord } = require("./commands");
     const gated = wakeWord(text || "");
     return gated && gated.trim() ? gated : "";

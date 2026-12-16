@@ -50,7 +50,7 @@ function findUpdate(releases, current, platform, arch) {
       ],
     }[platform];
     if (!target) continue;
-    const prefix = "TATA-" + version + "-";
+    const prefix = "Punch-" + version + "-";
     const file = prefix + target[0];
     const manual =
       platform === "linux"
@@ -129,7 +129,7 @@ class Updates {
     const response = await this.request(catalog, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "TATA-update-check",
+        "User-Agent": "Punch-update-check",
       },
       redirect: "error",
       signal: AbortSignal.timeout(12000),
@@ -145,7 +145,7 @@ class Updates {
   async confirm(message, detail, action) {
     const result = await this.dialog.showMessageBox({
       type: "info",
-      title: this.tr("TATA updates"),
+      title: this.tr("Punch updates"),
       message,
       detail,
       buttons: action ? [this.tr(action), this.tr("Later")] : [this.tr("OK")],
@@ -163,7 +163,7 @@ class Updates {
       if (!update) {
         if (manual)
           await this.confirm(
-            this.tr("TATA is up to date"),
+            this.tr("Punch is up to date"),
             this.tr(
               "You’re running {version}. No newer compatible download is available.",
               { version: this.current },
@@ -171,7 +171,7 @@ class Updates {
           );
         return;
       }
-      const available = this.tr("TATA {version} is available", {
+      const available = this.tr("Punch {version} is available", {
         version: update.version,
       });
       if (!manual) {
@@ -222,7 +222,7 @@ class Updates {
         );
       if (
         await this.confirm(
-          this.tr("TATA {version} is ready", { version: update.version }),
+          this.tr("Punch {version} is ready", { version: update.version }),
           this.tr(
             "Restart to install the update. Your preferences will be preserved.",
           ),
@@ -290,7 +290,7 @@ class Updates {
     if (!check?.isUpdateAvailable) throw Error("Update unavailable");
     verifyManifest(check.updateInfo, update);
     this.progress(
-      this.tr("Downloading TATA {version}…", { version: update.version }),
+      this.tr("Downloading Punch {version}…", { version: update.version }),
     );
     await engine.downloadUpdate();
     this.progress("");

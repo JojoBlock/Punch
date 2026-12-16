@@ -187,7 +187,7 @@ let customRoot = "";
 function updateCustomRoot() {
   const cred = prefs.credentials.custom;
   let root = "";
-  let hint = tr("Use HTTPS or a local server. TATA adds /chat/completions.");
+  let hint = tr("Use HTTPS or a local server. Punch adds /chat/completions.");
   try {
     root = normalizeBaseUrl($("baseUrl").value);
   } catch (error) {
@@ -206,7 +206,7 @@ function updateCustomRoot() {
   $("baseHint").textContent = hint;
   $("key").disabled = !root || fromEnv;
   $("key").placeholder = fromEnv
-    ? tr("Using {variable}", { variable: "TATA_CUSTOM_API_KEY" })
+    ? tr("Using {variable}", { variable: "Punch_CUSTOM_API_KEY" })
     : saved
       ? tr("Saved in your key store")
       : remove
@@ -241,7 +241,7 @@ function refreshVoice() {
       )
     : selected() === "minicpm"
       ? tr(
-          "Starts streaming mic audio and screen images to the local MiniCPM server when TATA opens.",
+          "Starts streaming mic audio and screen images to the local MiniCPM server when Punch opens.",
         )
       : usesWhisper()
         ? tr(
@@ -249,7 +249,7 @@ function refreshVoice() {
           )
         : live
           ? tr(
-              "Opening TATA will stream your mic and primary screen to {provider} until you stop. API charges may apply.",
+              "Opening Punch will stream your mic and primary screen to {provider} until you stop. API charges may apply.",
               {
                 provider:
                   selected() === "gemini"
@@ -259,10 +259,10 @@ function refreshVoice() {
             )
           : selected() === "api"
             ? tr(
-                "Starts streaming microphone audio to OpenAI when TATA opens.",
+                "Starts streaming microphone audio to OpenAI when Punch opens.",
               )
             : tr(
-                "Starts the microphone when TATA opens. Spoken commands and screen images go to {provider}.",
+                "Starts the microphone when Punch opens. Spoken commands and screen images go to {provider}.",
                 { provider: names[selected()] },
               );
   buttons();
@@ -604,7 +604,7 @@ async function checkPermission(name) {
         error: message(e),
       }) +
         (prefs.platform === "darwin"
-          ? tr(" After granting access, quit and reopen TATA.")
+          ? tr(" After granting access, quit and reopen Punch.")
           : ""),
     );
   }
@@ -673,14 +673,14 @@ async function openSettings(saved, reconnect = false) {
   tested.clear();
   first = !prefs.onboarded;
   $("title").textContent = first
-    ? tr("Welcome to TATA")
-    : tr("TATA settings");
+    ? tr("Welcome to Punch")
+    : tr("Punch settings");
   $("subtitle").textContent = first
     ? tr("Choose a connection, then check access.")
     : tr("Manage your connection and desktop access.");
   $("command").hidden = $("identity").hidden = true;
   $("settings").hidden = false;
-  $("quit").textContent = tr("Quit TATA");
+  $("quit").textContent = tr("Quit Punch");
   $("shortcut").textContent = prefs.shortcut;
   $("startAtLogin").checked = !!prefs.startAtLogin;
   $("startAtLogin").disabled =
@@ -689,7 +689,7 @@ async function openSettings(saved, reconnect = false) {
   $("loginError").hidden = !prefs.startAtLoginError;
   $("loginError").textContent = prefs.startAtLoginError || "";
   $("pointerMode").value = prefs.pointerMode;
-  $("appVersion").textContent = "TATA " + prefs.version;
+  $("appVersion").textContent = "Punch " + prefs.version;
   $("updateRow").hidden = !prefs.packaged;
   $("automaticUpdates").checked = prefs.automaticUpdates;
   $("provider").value = prefs.provider;

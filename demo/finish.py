@@ -57,15 +57,15 @@ def movie(title, video, audio, out, gain, args):
 
 
 movie(
-    "TATA | Hands full?",
+    "Punch | Hands full?",
     "spot.mp4",
     "mix.wav",
-    "tata.mp4",
+    "punch.mp4",
     2,
     ["-c:v", "libx264", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p"],
 )
 movie(
-    "TATA | Gemini Live at 1× speed",
+    "Punch | Gemini Live at 1× speed",
     "replay.mp4",
     "commands.wav",
     "replay.mp4",
@@ -76,7 +76,7 @@ ffmpeg(
     "-ss",
     "3.42",
     "-i",
-    dest / "tata.mp4",
+    dest / "punch.mp4",
     "-frames:v",
     "1",
     "-vf",
@@ -121,5 +121,5 @@ for cut, following in zip(cuts, cuts[1:]):
         time = row["start"] + delta
         if cut["start"] <= time < following["start"]:
             rows.append((time, row["end"] + delta + 0.5, row["text"]))
-rows.append((cuts[-2]["start"], 30, "TATA. Your desktop, hands free."))
-captions("tata", rows)
+rows.append((cuts[-2]["start"], 30, "Punch. Your desktop, hands free."))
+captions("punch", rows)

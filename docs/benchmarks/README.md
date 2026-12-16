@@ -1,4 +1,4 @@
-# TATA test data
+# Punch test data
 
 [Methods and limits](../latency.md) · [Scoring code](../../scripts/results.js) · [Original screenshots](screenshots/) · [Local setup](../local.md)
 
