@@ -1,20 +1,20 @@
 [← Langues](README.md) · Français · [English](../../README.md)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="TATA"></a>
+  <a href="https://jojoblock.github.io/TATA/"><img src="../banner.png" width="600" alt="Punch"></a>
 </p>
 
-# TATA — La meilleure alternative open source à OpenAI Skydive
+# Punch — La meilleure alternative open source à OpenAI Skydive
 
-**TATA est un agent IA gratuit pour macOS, Windows et Linux.** Demandez-lui à la voix ou par écrit d’ouvrir des applications, de cliquer ou de saisir du texte dans différentes fenêtres. Utilisez [ChatGPT](#models) via Codex ou choisissez [Gemini Live](#models). Avec [Ollama](#local) et [Whisper](#local), vous pouvez travailler hors ligne.
+**Punch est un agent IA gratuit pour macOS, Windows et Linux.** Demandez-lui à la voix ou par écrit d’ouvrir des applications, de cliquer ou de saisir du texte dans différentes fenêtres. Utilisez [ChatGPT](#models) via Codex ou choisissez [Gemini Live](#models). Avec [Ollama](#local) et [Whisper](#local), vous pouvez travailler hors ligne.
 
-**[Téléchargement](#install)** · [Faire ses achats à la voix · 33 s](https://jojoblock.github.io/TATA/#demo) · [Premiers pas](#start) · [TATA et OpenAI Skydive](#compare)
+**[Téléchargement](#install)** · [Faire ses achats à la voix · 33 s](https://jojoblock.github.io/TATA/#demo) · [Premiers pas](#start) · [Punch et OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/tata.gif" width="640" alt="Faire ses achats à la voix · 33 s"></a>
+  <a href="https://jojoblock.github.io/TATA/#demo"><img src="../demo/punch.gif" width="640" alt="Faire ses achats à la voix · 33 s"></a>
 </p>
 
-**« Tu peux me montrer les avis ? »** TATA repère le seul avis sur la page de l’appareil photo rose et signale qu’il concerne le modèle blanc.
+**« Tu peux me montrer les avis ? »** Punch repère le seul avis sur la page de l’appareil photo rose et signale qu’il concerne le modèle blanc.
 
 [Commandes locales](#commands) · [Connexions et modèles](#models) · [Utilisation hors ligne](#local) · [Temps de réponse](#latency) · [Coûts](#cost) · [Lancer depuis les sources](#build-from-source)
 
@@ -22,13 +22,13 @@
 
 ## Téléchargement
 
-[TATA 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Punch 0.7.0](https://github.com/JojoBlock/TATA/releases/tag/v0.7.0) · [SHA-256](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Système | Téléchargement | Installation |
 | --- | --- | --- |
-| macOS · Apple Silicon | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-mac-arm64.zip) | Sur Mac, glissez TATA du DMG vers **Applications**. |
-| Windows · x64 | [**Setup.exe**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-win-x64.zip) | Sous Windows, lancez `Setup.exe`. Si vous choisissez le ZIP, extrayez tout le dossier avant d’ouvrir `TATA.exe`. |
-| Linux · x64 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/TATA-0.7.0-linux-x64.tar.gz) | **AppImage** · `chmod +x TATA-0.7.0-linux-x64.AppImage` → `./TATA-0.7.0-linux-x64.AppImage` · **tar.gz** · Sous Linux, installez les outils, décompressez l’archive et lancez `./tata`. |
+| macOS · Apple Silicon | [**DMG**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-mac-arm64.zip) | Sur Mac, glissez Punch du DMG vers **Applications**. |
+| Windows · x64 | [**Setup.exe**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-win-x64.zip) | Sous Windows, lancez `Setup.exe`. Si vous choisissez le ZIP, extrayez tout le dossier avant d’ouvrir `Punch.exe`. |
+| Linux · x64 | [AppImage](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/JojoBlock/TATA/releases/download/v0.7.0/Punch-0.7.0-linux-x64.tar.gz) | **AppImage** · `chmod +x Punch-0.7.0-linux-x64.AppImage` → `./Punch-0.7.0-linux-x64.AppImage` · **tar.gz** · Sous Linux, installez les outils, décompressez l’archive et lancez `./punch`. |
 
 Nous avons signé les fichiers pour Mac et Windows. Apple a notarié l’application Mac et l’image disque. Sous X11, installez `xdotool`. La prise en charge de Hyprland exige un seul écran actif. [Omarchy / Hyprland](../linux.md)
 
@@ -38,11 +38,11 @@ Sous Windows, sur Mac et avec l’AppImage Linux, choisissez **Check for Updates
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
-Sur Mac, ouvrez **Settings → Permissions → Microphone** et cliquez sur **Allow**. Si vous avez refusé l’accès, activez TATA dans **Privacy & Security → Microphone**, quittez l’application et relancez-la.
+Sur Mac, ouvrez **Settings → Permissions → Microphone** et cliquez sur **Allow**. Si vous avez refusé l’accès, activez Punch dans **Privacy & Security → Microphone**, quittez l’application et relancez-la.
 
 ## Faire ses achats à la voix
 
-Dans la démonstration, TATA trouve un Instax Mini 13 rose chez JB Hi-Fi, ouvre un avis et ajoute l’appareil photo au panier sur demande. La vidéo a été enregistrée sous Linux avec ChatGPT et GPT-6.3 Astra en mode Fast. L’exécution a duré 73 secondes. Le montage de 33 secondes coupe les pauses et ajoute une voix de synthèse et de la musique.
+Dans la démonstration, Punch trouve un Instax Mini 13 rose chez JB Hi-Fi, ouvre un avis et ajoute l’appareil photo au panier sur demande. La vidéo a été enregistrée sous Linux avec ChatGPT et GPT-6.3 Astra en mode Fast. L’exécution a duré 73 secondes. Le montage de 33 secondes coupe les pauses et ajoute une voix de synthèse et de la musique.
 
 [![Regarder avec les sous-titres](../demo/shopping-preview.jpg)](https://jojoblock.github.io/TATA/#demo)
 
@@ -58,18 +58,18 @@ Dans la démonstration, TATA trouve un Instax Mini 13 rose chez JB Hi-Fi, ouvre 
 
 Sans compte, choisissez **Skip for now**, tapez `label Bonjour` et appuyez sur <kbd>Enter</kbd>. Le message s’affiche. Tapez `open downloads` pour ouvrir le dossier Téléchargements.
 
-1. **Settings → Connection**. Avec une clé Google AI Studio, TATA propose Gemini 4 Live. Il reconnaît aussi votre session ChatGPT dans Codex. Pour parler, cherchez **Voice** ou **Live audio + video**.
-2. **Continue → Check all permissions**. Dans **Permissions**, vérifiez **Desktop control** (**Accessibility** sur Mac) et **Screen capture**. **Microphone** est facultatif. Les services cloud peuvent recevoir des captures d’écran et du son. Sur Mac, relancez l’application si nécessaire. Sous Windows, les fenêtres lancées en tant qu’administrateur sont inaccessibles. Sous Linux, TATA vérifie les outils installés.
+1. **Settings → Connection**. Avec une clé Google AI Studio, Punch propose Gemini 4 Live. Il reconnaît aussi votre session ChatGPT dans Codex. Pour parler, cherchez **Voice** ou **Live audio + video**.
+2. **Continue → Check all permissions**. Dans **Permissions**, vérifiez **Desktop control** (**Accessibility** sur Mac) et **Screen capture**. **Microphone** est facultatif. Les services cloud peuvent recevoir des captures d’écran et du son. Sur Mac, relancez l’application si nécessaire. Sous Windows, les fenêtres lancées en tant qu’administrateur sont inaccessibles. Sous Linux, Punch vérifie les outils installés.
 3. **Start listening** / **Use text only**. Choisissez la voix ou le texte. Pour un modèle texte, cliquez sur **Save changes**. Le fournisseur et le modèle s’affichent sous le champ de saisie.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show TATA** · **Preferences**. Utilisez le raccourci ou l’icône de la zone de notification. La barre s’écarte pendant l’action. Vérifiez le raccourci dans les préférences.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Show Punch** · **Preferences**. Utilisez le raccourci ou l’icône de la zone de notification. La barre s’écarte pendant l’action. Vérifiez le raccourci dans les préférences.
 
 > [!IMPORTANT]
 > **Stop** termine la session. Avec les raccourcis globaux, deux pressions sur <kbd>Esc</kbd> en une seconde masquent aussi la barre.
 >
 > Gemini Live et MiniCPM Live reçoivent le son et l’écran principal même pendant les silences. MiniCPM les traite sur place. Avec **Listen automatically on launch**, le partage commence au lancement. Fermez vos fenêtres privées. [SECURITY.md](../../SECURITY.md)
 
-### Utiliser TATA en français
+### Utiliser Punch en français
 
 Dans **Settings → Connection → Language**, choisissez le français et essayez `Fais défiler vers le bas`. La reconnaissance vocale dépend du modèle. Laissez **Automatic** pour alterner entre plusieurs langues. Hors ligne, installez la version multilingue de Whisper. [Whisper](../benchmarks/whisper.md)
 
@@ -103,9 +103,9 @@ Essayez aussi ces commandes en anglais. [`open downloads` · `next tab` · `zoom
 
 <a id="compare"></a>
 
-## TATA et OpenAI Skydive
+## Punch et OpenAI Skydive
 
-| | TATA | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Punch | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Téléchargement | [macOS · Windows · Linux](#install) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Connexions et modèles | [ChatGPT · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -115,9 +115,9 @@ Essayez aussi ces commandes en anglais. [`open downloads` · `next tab` · `zoom
 
 **La commande vocale fonctionne-t-elle hors ligne ?** Oui. Téléchargez un modèle de vision et la version multilingue de Whisper. Exécutez les deux sur votre ordinateur et désactivez les fonctions cloud d’Ollama. [Utilisation hors ligne](#local)
 
-**Que puis-je demander à TATA ?** « Montre-moi le bouton pour couper le micro. »
+**Que puis-je demander à Punch ?** « Montre-moi le bouton pour couper le micro. »
 
-[TATA vs. OpenAI Skydive (English)](../../README.md#tata-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Punch vs. OpenAI Skydive (English)](../../README.md#punch-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="models"></a>
 
@@ -149,15 +149,15 @@ Saisissez la clé dans **Settings** ou définissez une variable d’environnemen
 ollama pull qwen3-vl:2b-instruct
 ```
 
-**MonstarX Studio**. Sur Mac ou Windows, chargez un modèle visuel, désactivez le partage réseau puis cliquez sur **Refresh** dans TATA. Avec Studio 0.6.0, désactivez **Memory Saver** pour les images. Les sources récentes proposent un profil de 10 Go compatible avec certaines versions de Qwen4. Le profil de 5 Go est réservé au texte.
+**MonstarX Studio**. Sur Mac ou Windows, chargez un modèle visuel, désactivez le partage réseau puis cliquez sur **Refresh** dans Punch. Avec Studio 0.6.0, désactivez **Memory Saver** pour les images. Les sources récentes proposent un profil de 10 Go compatible avec certaines versions de Qwen4. Le profil de 5 Go est réservé au texte.
 
 **Whisper**. Pour le modèle multilingue `base` (148 Mo), prévoyez Node.js 24, CMake, les outils C++, curl et tar. J’ai testé ces scripts de Studio sur Apple Silicon. Les versions Windows et Linux nécessitent encore des tests.
 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:tata -- whisper
-npm run tata -- whisper
+npm run setup:punch -- whisper
+npm run punch -- whisper
 ```
 
 Laissez le serveur actif. Cliquez sur **Refresh** et vérifiez que **Whisper ready** apparaît. Une commande locale reconnue s’exécute sans envoyer l’écran au modèle. [Whisper](../local.md#add-voice-with-whisper)
@@ -165,8 +165,8 @@ Laissez le serveur actif. Cliquez sur **Refresh** et vérifiez que **Whisper rea
 **MiniCPM Live**. Depuis le dossier Studio, lancez MiniCPM-o 4.5 sans Whisper ni autre modèle. Il répond aux questions sur l’écran. Pour cliquer ou écrire à la voix, choisissez un modèle visuel avec Whisper.
 
 ```sh
-npm run setup:tata -- minicpm
-npm run tata -- minicpm --memory-saver
+npm run setup:punch -- minicpm
+npm run punch -- minicpm --memory-saver
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [MiniCPM Live](../local.md#minicpm-live)
@@ -196,7 +196,7 @@ Sur mon M3 Max de 48 Go avec Whisper déjà chargé, « Scroll down » a pris 36
 
 **MiniCPM Live**. Le modèle a identifié le changement de couleur six fois sur six. La réponse écrite a pris 1,31 s en médiane. Dans une autre session, Memory Saver a réduit le pic de 11,47 à 9,89 Gio.
 
-[Architecture](https://jojoblock.github.io/TATA/inside-tata/) · [Méthode](../latency.md) · [Données](../benchmarks/)
+[Architecture](https://jojoblock.github.io/TATA/inside-punch/) · [Méthode](../latency.md) · [Données](../benchmarks/)
 
 <a id="cost"></a>
 
@@ -217,7 +217,7 @@ Les deux lignes Gemini Live diffèrent uniquement par la durée du partage du so
 
 ## Dépannage
 
-- Si la barre reste invisible, utilisez **Show TATA** et vérifiez le raccourci. Sous Hyprland, configurez aussi `tata --stop`.
+- Si la barre reste invisible, utilisez **Show Punch** et vérifiez le raccourci. Sous Hyprland, configurez aussi `punch --stop`.
 - Si les clics échouent, essayez une fenêtre ordinaire et vérifiez **Permissions**. Sur Mac, relancez l’application après autorisation.
 - Si la liste est vide, démarrez le serveur, chargez un modèle visuel et cliquez sur **Refresh**.
 - Si seul le texte fonctionne, vérifiez le modèle et **Microphone**. Pour le français, choisissez `base` plutôt que `base.en` dans Whisper.
@@ -232,7 +232,7 @@ Utilisez Node.js 24 et npm. Sous Linux, installez d’abord les outils du bureau
 
 ```sh
 git clone https://github.com/JojoBlock/TATA.git
-cd tata
+cd punch
 npm ci
 npm start
 ```
@@ -249,4 +249,4 @@ npm start
 
 Pour signaler un problème, indiquez le système, la commande et le résultat. Retirez vos clés et données personnelles. [Signaler un problème](https://github.com/JojoBlock/TATA/issues/new?template=bug.yml) · [CONTRIBUTING.md](../../CONTRIBUTING.md)
 
-La licence MIT permet d’utiliser, de modifier et de diffuser votre version d’TATA. Aucun compte TATA n’est requis. Les services et modèles tiers ont leurs propres conditions. [MIT](../../LICENSE) · [Crédits](../../demo/README.md#credits)
+La licence MIT permet d’utiliser, de modifier et de diffuser votre version d’Punch. Aucun compte Punch n’est requis. Les services et modèles tiers ont leurs propres conditions. [MIT](../../LICENSE) · [Crédits](../../demo/README.md#credits)
