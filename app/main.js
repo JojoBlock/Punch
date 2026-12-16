@@ -106,6 +106,7 @@ const {
 } = require("./routines");
 const { playbookForWindow } = require("./playbooks");
 const { quickWebLookup, webLookupQuery } = require("./web-knowledge");
+const { loadRelevantKnowledge } = require("./knowledge-loader");
 const {
   getActiveUiMap,
   createSkillLearner,
@@ -1514,6 +1515,9 @@ ipcMain.handle("chat", async (event, history) => {
     }),
     playbookForWindow(activeWindowTitle()),
     universalContext(),
+    // Built-in Knowledge Pack: only the skill files matching this
+    // question (Python/ML, APIs, Windows UI, JoJo's Blocks) load.
+    last?.role === "user" ? loadRelevantKnowledge(last.content) : "",
     webSummary
       ? `Live web summary for "${lookupQuery}": ${webSummary}`
       : "",
