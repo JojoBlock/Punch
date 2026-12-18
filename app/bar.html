@@ -42,6 +42,11 @@
           </svg>
           <span>Chat</span>
         </button>
+        <select id="agentMode" title="Punch mode" aria-label="Punch mode">
+          <option value="drive">Drive</option>
+          <option value="guide">Guide</option>
+          <option value="dry-run">Dry-run</option>
+        </select>
         <button type="button" id="gear" title="Settings" aria-label="Settings">
           <svg viewBox="0 0 24 24">
             <path d="M4 7h7m4 0h5M4 17h3m4 0h9" />
@@ -374,6 +379,11 @@
             <span id="memoryStatus">No saved memory</span>
             <button type="button" id="clearMemory">Clear memory</button>
           </div>
+          <div class="row">
+            <span>Self-check (Chrome, key, model, local AI)</span>
+            <button type="button" id="runDoctor">Run Doctor</button>
+          </div>
+          <p id="doctorResult" role="status" hidden></p>
           <label class="row"
             >Slower mouse movement <input type="checkbox" id="slow"
           /></label>

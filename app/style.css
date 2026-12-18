@@ -152,6 +152,19 @@ summary:hover {
   filter: brightness(1.12);
   color: #fff;
 }
+/* Compact Drive/Guide/Dry-run mode selector in the bar. */
+#command #agentMode {
+  flex: none;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid #ffffff2e;
+  background: #ffffff14;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 6px;
+  cursor: pointer;
+}
 svg {
   width: 20px;
   height: 20px;

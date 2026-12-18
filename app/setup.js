@@ -713,6 +713,7 @@ async function openSettings(saved, reconnect = false) {
   renderMemoryStatus();
   $("slow").checked = prefs.slow;
   $("reviewMode").value = prefs.reviewMode;
+  if (prefs.agentMode) $("agentMode").value = prefs.agentMode;
   renderAllowedActions();
   $("autoListen").checked = prefs.autoListen;
   tabs("Connection");
@@ -832,6 +833,7 @@ sky
       await openSettings(saved);
       return;
     }
+    if (saved.agentMode) $("agentMode").value = saved.agentMode;
     displayModel(saved.provider, saved.models[saved.provider]);
     // A login launch stays quiet: no microphone, screen or Codex process until
     // the bar is opened and the person asks.
@@ -841,6 +843,34 @@ sky
   })
   .catch(fail);
 
+$("agentMode").onchange = async () => {
+  const select = $("agentMode");
+  try {
+    select.value = await sky.invoke("setAgentMode", select.value);
+    if (prefs) prefs.agentMode = select.value;
+  } catch (e) {
+    warning(message(e));
+  }
+};
+$("runDoctor").onclick = async () => {
+  const btn = $("runDoctor");
+  const out = $("doctorResult");
+  btn.disabled = true;
+  out.hidden = false;
+  out.textContent = "Doctor check chal raha hai…";
+  try {
+    const checks = await sky.invoke("runDoctor");
+    out.textContent = checks
+      .map((c) => `${c.ok ? "✓" : "✗"} ${c.name}: ${c.detail}`)
+      .join("\n");
+    out.style.whiteSpace = "pre-line";
+  } catch (e) {
+    out.textContent = message(e);
+  } finally {
+    btn.disabled = false;
+    resizeBar();
+  }
+};
 $("checkUpdates").onclick = async () => {
   try {
     await sky.invoke("checkUpdates");

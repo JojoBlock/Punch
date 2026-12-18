@@ -107,6 +107,10 @@ const {
 const { playbookForWindow } = require("./playbooks");
 const { quickWebLookup, webLookupQuery } = require("./web-knowledge");
 const { loadRelevantKnowledge } = require("./knowledge-loader");
+const { FrameRing } = require("./frame-ring");
+const { shouldAskUser, DoubleEscGuard } = require("./risk-gate");
+const { LineParser, isCommandBlock } = require("./line-parser");
+const { runDoctor } = require("./doctor");
 const { runPublicTool } = require("./public-tools");
 const { syncPublicApis, searchPublicApis } = require("./public-apis-catalog");
 const {
@@ -372,8 +376,52 @@ const guard = new Guard({
   },
   reviewMode: () => config.reviewMode || "all",
   isAllowed: (step) => !!config.allowedActions?.[actionCategory(step)],
+  // Risk gate: safe clicks/types run directly, risky targets
+  // (send/delete/pay/password…) still ask for confirmation.
+  riskAsk: (step, label) =>
+    shouldAskUser(
+      step,
+      label,
+      agentMode(),
+      config.allowedActions || {},
+      config.reviewMode || "all",
+    ),
   patchMatches,
 });
+// Freefall upgrade state: frame ring, double-Esc kill switch,
+// Drive/Guide/Dry-run mode, stop flag checked before every step.
+const frameRing = new FrameRing(5);
+const doubleEsc = new DoubleEscGuard(1000);
+let stopRequested = false;
+function agentMode() {
+  return ["drive", "guide", "dry-run"].includes(config.agentMode)
+    ? config.agentMode
+    : "drive";
+}
+function describeSteps(steps) {
+  return steps
+    .map(
+      (s) =>
+        s.raw ||
+        [s.action, s.x != null ? `${s.x} ${s.y}` : "", s.text || ""]
+          .filter(Boolean)
+          .join(" "),
+    )
+    .join("\n");
+}
+// Six Clocks latency log: received -> parsed -> guard -> first
+// action -> verified -> finished, one JSON line per batch in
+// userData/runs.jsonl. No keys, no screen text, only timings.
+function logClocks(entry) {
+  try {
+    const file = path.join(app.getPath("userData"), "runs.jsonl");
+    fs.appendFileSync(
+      file,
+      JSON.stringify({ ts: Date.now(), mode: agentMode(), ...entry }) + "\n",
+      { mode: 0o600 },
+    );
+  } catch {}
+}
 const numbers = new Numbers({
   guard,
   size: () => primary().bounds,
@@ -477,6 +525,7 @@ function settings() {
     preferences: config.preferences || "",
     slow: !!config.slow,
     reviewMode: config.reviewMode || "all",
+    agentMode: agentMode(),
     allowedActions: config.allowedActions || {},
     memoryCount: memoryStore ? memoryStore.getNotes().length : 0,
     shareControls: config.shareControls === true,
@@ -622,25 +671,29 @@ async function release() {
   bar.blur();
   if (previous) driver.focus?.(previous);
 }
+function onEscapeKey() {
+  // Double-Esc kill switch: first Esc stops the current work,
+  // second Esc inside 1s also hides the bar.
+  if (doubleEsc.trigger()) {
+    stopRequested = true;
+    stop("Stopped (Esc x2).");
+    bar.hide();
+  } else {
+    stopRequested = true;
+    stop();
+    watchEscape();
+    clearTimeout(escapeTimer);
+    escapeTimer = setTimeout(() => {
+      if (!busy && !voice && !numbers.active)
+        globalShortcut.unregister("Escape");
+    }, 1050);
+    status(tr("Paused · Esc again to close"));
+  }
+  escapeTime = Date.now();
+}
 function watchEscape() {
   if (!globalShortcut.isRegistered("Escape"))
-    globalShortcut.register("Escape", () => {
-      const now = Date.now();
-      if (now - escapeTime < 1000) {
-        stop();
-        bar.hide();
-      } else {
-        stop();
-        watchEscape();
-        clearTimeout(escapeTimer);
-        escapeTimer = setTimeout(() => {
-          if (!busy && !voice && !numbers.active)
-            globalShortcut.unregister("Escape");
-        }, 1050);
-        status(tr("Paused · Esc again to close"));
-      }
-      escapeTime = now;
-    });
+    globalShortcut.register("Escape", onEscapeKey);
 }
 function clearOverlay() {
   clearTimeout(clearMarks);
@@ -706,6 +759,7 @@ function updateTrayMenu() {
   );
 }
 function stop(message = "") {
+  stopRequested = true;
   numbers.clear();
   shortcuts.reset();
   clearTimeout(idleTimer);
@@ -873,9 +927,11 @@ async function captureFallbackFrame() {
       sources.find((s) => s.display_id === String(primary().id)) ||
       sources[0];
     const jpeg = source?.thumbnail?.toJPEG(60);
-    return jpeg?.length
+    const frame = jpeg?.length
       ? "data:image/jpeg;base64," + jpeg.toString("base64")
       : "";
+    if (frame) frameRing.push(frame, { source: "fallback" });
+    return frame;
   } catch {
     return "";
   }
@@ -1051,23 +1107,72 @@ function focusLockCheck(step) {
   }
 }
 async function act(steps, localOnly = false) {
+  const receivedAt = Date.now();
   const clean = sanitizeSteps(steps);
   if (!clean.length) return FRIENDLY_ACTION_ERROR;
-  return runBatch(clean, localOnly);
+  // Guide / Dry-run never touch the desktop: they only describe
+  // exactly what Drive mode would do.
+  if (agentMode() !== "drive") {
+    const list = describeSteps(clean);
+    const msg =
+      agentMode() === "guide"
+        ? `Guide mode — ye steps khud karo:\n${list}`
+        : `Dry-run — kuch chalaya nahi, ye hota:\n${list}`;
+    status(msg.split("\n")[0]);
+    logClocks({
+      steps: clean.length,
+      clocks: { received: 0, parsed: Date.now() - receivedAt, guard: null, firstAction: null, verified: null, finished: Date.now() - receivedAt },
+    });
+    return msg;
+  }
+  stopRequested = false;
+  return runBatch(clean, localOnly, undefined, receivedAt);
+}
+// Line-by-line streaming executor: each finished command line runs
+// as soon as it arrives; the stop flag is checked before every
+// step, so Esc halts the stream mid-way.
+async function executeLineStream(text) {
+  const parser = new LineParser();
+  const steps = [...parser.feed(text), ...parser.flush()];
+  if (!steps.length) return FRIENDLY_ACTION_ERROR;
+  const results = [];
+  for (const step of steps) {
+    if (stopRequested) {
+      results.push("Stopped (Esc).");
+      break;
+    }
+    results.push((await act([step], false)) || "Done.");
+  }
+  return results.join("\n");
 }
 // A workflow resolves names as the desktop changes. Keep ownership of the
 // desktop and the expected pointer for the entire sequence, including waits.
-async function runBatch(steps, localOnly, resolveStep) {
+async function runBatch(steps, localOnly, resolveStep, receivedAt = Date.now()) {
   if (executing === epoch || reviewing())
     throw Error("Paused · Another action is pending.");
   const token = (executing = epoch);
+  const clocks = {
+    received: 0,
+    parsed: Date.now() - receivedAt,
+    guard: null,
+    firstAction: null,
+    verified: null,
+    finished: null,
+  };
   try {
-    return await execute(steps, localOnly, resolveStep);
+    const result = await execute(steps, localOnly, resolveStep, clocks, receivedAt);
+    clocks.finished = Date.now() - receivedAt;
+    logClocks({ steps: steps.length, clocks });
+    return result;
+  } catch (e) {
+    clocks.finished = Date.now() - receivedAt;
+    logClocks({ steps: steps.length, clocks, error: String(e?.message || e).slice(0, 120) });
+    throw e;
   } finally {
     if (executing === token) executing = undefined;
   }
 }
-async function execute(steps, localOnly, resolveStep) {
+async function execute(steps, localOnly, resolveStep, clocks = {}, receivedAt = Date.now()) {
   disarm();
   if (!localOnly) shortcuts.reset();
   const token = epoch;
@@ -1098,6 +1203,8 @@ async function execute(steps, localOnly, resolveStep) {
     return current;
   };
   for (const [index, step] of steps.entries()) {
+    // Stop-check before every step (Esc / double-Esc kill switch).
+    if (stopRequested) throw Error("Cancelled");
     let s = step;
     if (resolveStep) {
       await check();
@@ -1126,11 +1233,14 @@ async function execute(steps, localOnly, resolveStep) {
     const before = localOnly
       ? {}
       : await guard.before(s, check, { requireReview: !!resolveStep });
-    if (token !== epoch) throw Error("Cancelled");
+    if (clocks.guard == null) clocks.guard = Date.now() - receivedAt;
+    if (clocks.firstAction == null) clocks.firstAction = Date.now() - receivedAt;
+    if (token !== epoch || stopRequested) throw Error("Cancelled");
     const verify = async () => {
       if (localOnly) return;
       if (token !== epoch) throw Error("Cancelled");
       const feedback = await guard.after(s, index < steps.length - 1);
+      clocks.verified = Date.now() - receivedAt;
       if (feedback) result = [result, feedback].filter(Boolean).join(" ");
     };
     if (before.pressed) {
@@ -1430,16 +1540,17 @@ function connect() {
           "frame",
           background === true ? "background" : undefined,
         ).catch(() => ""));
-      // A directly requested frame must never come back empty while the
-      // session is alive: one instant local capture fills the gap.
-      // Background dedup ("") stays empty so unchanged screens skip upload.
-      if (
-        background !== true &&
-        !frame &&
-        token === epoch &&
-        !reviewing()
-      )
-        frame = await captureFallbackFrame();
+      // Frame ring: every real frame is timestamped in RAM. A
+      // directly requested frame must never come back empty while
+      // the session is alive — ring first, then one fresh capture.
+      // Background frames pass the change-gate so unchanged screens
+      // skip upload on slow internet (4s keepalive).
+      if (frame) frameRing.push(frame, { background: background === true });
+      if (background === true) {
+        if (!frame || !frameRing.shouldUpload(frame)) return "";
+      } else if (!frame && token === epoch && !reviewing()) {
+        frame = await frameRing.readOrFallback(captureFallbackFrame);
+      }
       return token === epoch && count === reviewCount() && !reviewing()
         ? frame
         : "";
@@ -1484,6 +1595,14 @@ ipcMain.handle("chat", async (event, history) => {
       const quick = "Hello Aarif! Batao kya kaam karna hai?";
       event.sender.send("chat-chunk", quick);
       return saveTurn(quick);
+    }
+    // Command-line block (click 500 500 / type "hi" / press enter,
+    // one per line) executes line by line instantly, no cloud call.
+    if (isCommandBlock(command)) {
+      stopRequested = false;
+      const reply = await executeLineStream(command).catch((e) => e.message);
+      event.sender.send("chat-chunk", reply);
+      return saveTurn(reply);
     }
     // "seekho: <tip>" teaches Punch a skill for the front app.
     const taught = teachSkill(command);
@@ -1640,6 +1759,27 @@ setupHandler("resetAllowedActions", () => {
   writeConfig(next);
   config = next;
   return settings();
+});
+setupHandler("setAgentMode", (_, mode) => {
+  if (!["drive", "guide", "dry-run"].includes(mode)) return agentMode();
+  config = { ...config, agentMode: mode };
+  writeConfig(config);
+  status(
+    mode === "drive"
+      ? "Drive mode — Punch khud karega, risky par puchega."
+      : mode === "guide"
+        ? "Guide mode — Punch sirf steps batayega."
+        : "Dry-run mode — kuch chalega nahi, sirf preview.",
+  );
+  return agentMode();
+});
+setupHandler("runDoctor", async () => {
+  // Key is read only to test it; doctor never returns its value.
+  const key =
+    readKey("gemini", config, safeStorage, providerEnv) ||
+    readKey("routerlive", config, safeStorage, providerEnv) ||
+    "";
+  return runDoctor({ apiKey: key });
 });
 setupHandler("setAutoListen", (_, enabled) => {
   const next = { ...config, autoListen: !!enabled };

@@ -53,6 +53,7 @@ class Guard {
     delay = wait,
     reviewMode = () => "all",
     isAllowed = () => false,
+    riskAsk = null,
   }) {
     Object.assign(this, {
       access,
@@ -64,6 +65,7 @@ class Guard {
       delay,
       reviewMode,
       isAllowed,
+      riskAsk,
     });
     this.reset();
   }
@@ -71,6 +73,9 @@ class Guard {
     // A numbered selection is chosen locally from a badge, so it always gets
     // the preview and one-time approval promised in SECURITY.md.
     if (item?.number != null) return true;
+    // Freefall risk gate: safe actions run, risky ones ask. The
+    // callback already honours allowedActions and reviewMode.
+    if (this.riskAsk) return !!this.riskAsk(step, item?.name || "");
     if (this.isAllowed?.(step)) return false;
     const mode = this.reviewMode();
     if (mode === "never") return false;
