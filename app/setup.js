@@ -871,6 +871,22 @@ $("runDoctor").onclick = async () => {
     resizeBar();
   }
 };
+$("copyReport").onclick = async () => {
+  const btn = $("copyReport");
+  const out = $("reportResult");
+  btn.disabled = true;
+  out.hidden = false;
+  out.textContent = "Report ban rahi hai…";
+  try {
+    await sky.invoke("copyReport");
+    out.textContent = "Copy ho gaya, Pluto ko paste kar do.";
+  } catch (e) {
+    out.textContent = message(e);
+  } finally {
+    btn.disabled = false;
+    resizeBar();
+  }
+};
 $("checkUpdates").onclick = async () => {
   try {
     await sky.invoke("checkUpdates");

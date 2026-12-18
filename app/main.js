@@ -130,8 +130,14 @@ const {
 } = require("./reminders");
 const { LineParser, isCommandBlock } = require("./line-parser");
 const { createRequestCapture } = require("./request-capture");
-const { cleanSearchQuery, pickBrowser, searchUrl } = require("./browser-search");
+const {
+  cleanSearchQuery,
+  pickBrowser,
+  browserFromTitle,
+  searchUrl,
+} = require("./browser-search");
 const { runDoctor } = require("./doctor");
+const { buildReport } = require("./report");
 const { runPublicTool } = require("./public-tools");
 const { syncPublicApis, searchPublicApis } = require("./public-apis-catalog");
 const {
@@ -2066,6 +2072,32 @@ setupHandler("runDoctor", async () => {
     readKey("routerlive", config, safeStorage, providerEnv) ||
     "";
   return runDoctor({ apiKey: key });
+});
+setupHandler("copyReport", async () => {
+  // One-tap masked report for Pluto: version, doctor, mic, live
+  // browser, last commands. Key value and screen never included;
+  // buildReport scrubs every line. Copy-paste only, no upload.
+  const key =
+    readKey("gemini", config, safeStorage, providerEnv) ||
+    readKey("routerlive", config, safeStorage, providerEnv) ||
+    "";
+  let doctor = [];
+  try {
+    doctor = await runDoctor({ apiKey: key });
+  } catch {}
+  const report = buildReport({
+    version: app.getVersion(),
+    platform: process.platform,
+    osRelease: require("node:os").release(),
+    mode: agentMode(),
+    mic: { on: !!voice, reconnects: micReconnectAttempts },
+    browser:
+      browserFromTitle(activeWindowTitle()) || requestedBrowser || "",
+    doctor,
+    requests: requestCapture?.recent(10) || [],
+  });
+  clipboard.writeText(report);
+  return { ok: true, lines: report.split("\n").length };
 });
 setupHandler("setAutoListen", (_, enabled) => {
   const next = { ...config, autoListen: !!enabled };

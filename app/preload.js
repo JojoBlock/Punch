@@ -49,6 +49,7 @@ contextBridge.exposeInMainWorld("sky", {
         "resetAllowedActions",
         "setAgentMode",
         "runDoctor",
+        "copyReport",
         "setAutoListen",
         "chatHistory",
         "clearChatHistory",
