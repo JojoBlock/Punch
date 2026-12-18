@@ -121,6 +121,7 @@ const {
   formatWhen,
 } = require("./reminders");
 const { LineParser, isCommandBlock } = require("./line-parser");
+const { createRequestCapture } = require("./request-capture");
 const { runDoctor } = require("./doctor");
 const { runPublicTool } = require("./public-tools");
 const { syncPublicApis, searchPublicApis } = require("./public-apis-catalog");
@@ -246,6 +247,7 @@ setupHandler("account", (_, login) => account(login));
 let habitML;
 let routineRunner;
 let reminderStore;
+let requestCapture;
 const shortcuts = new LocalCommands(undefined, (text) =>
   habitML?.matchHinglish(text),
 );
@@ -353,6 +355,12 @@ const guard = new Guard({
       },
     });
     const allowed = !!result?.allow;
+    requestCapture?.capture({
+      source: "approval",
+      kind: proposal.step?.action || "action",
+      text: proposal.item?.name || proposal.step?.text || "",
+      outcome: allowed ? "approved" : result?.reason || "cancelled",
+    });
     if (allowed && result.always) {
       const type = actionCategory(proposal.step);
       if (type) {
@@ -1726,12 +1734,24 @@ ipcMain.handle("chat", async (event, history) => {
       event.sender.send("chat-chunk", reply);
       return saveTurn(reply);
     }
+    // Request capture (local file, Twring pattern): nothing Aarif
+    // asks for is lost if chat closes or the app restarts.
+    requestCapture?.capture({ source: "chat", text: command });
+    if (/^(requests?|request file)( dikhao| dikha| batao)?[?.!]*$/i.test(command)) {
+      const rows = requestCapture?.recent(10) || [];
+      const msg = rows.length
+        ? "Last requests (file: requests.jsonl):\n" +
+          rows.map((r) => `- [${r.source}] ${r.text}${r.outcome ? " (" + r.outcome + ")" : ""}`).join("\n")
+        : "Abhi koi request capture nahi hui.";
+      event.sender.send("chat-chunk", msg);
+      return saveTurn(msg);
+    }
     // Reminders (local only): "remind me in 10 minutes to X",
     // "10 minute baad yaad dilana X", "reminders", "reminder cancel".
     const reminder = parseReminder(command);
     if (reminder && reminderStore) {
       const item = reminderStore.add(reminder.delayMs, reminder.text);
-      const msg = `Theek hai Aarif, ${formatWhen(item.at)} yaad dila dunga: ${item.text}`;
+      const msg = `Theek hai Aarif, ${formatWhen(item.at)} ${item.channel === "ring" ? "📞 ring karke" : "💬 message se"} yaad dila dunga: ${item.text}`;
       event.sender.send("chat-chunk", msg);
       return saveTurn(msg);
     }
@@ -1739,7 +1759,7 @@ ipcMain.handle("chat", async (event, history) => {
       const list = reminderStore.list();
       const msg = list.length
         ? list
-            .map((r) => `- ${r.text} (${formatWhen(r.at)})`)
+            .map((r) => `- ${r.channel === "ring" ? "📞" : "💬"} ${r.text} (${formatWhen(r.at)})`)
             .join("\n")
         : "Koi reminder nahi hai. Bolo: remind me in 10 minutes to drink water";
       event.sender.send("chat-chunk", msg);
@@ -2347,13 +2367,19 @@ else
     skillLearner = createSkillLearner(app.getPath("userData"));
     habitML = createHabitML(app.getPath("userData"));
     reminderStore = createReminderStore(app.getPath("userData"));
+    requestCapture = createRequestCapture(app.getPath("userData"));
     // Reminder ticker: due reminders pop a desktop notification and
     // show in the bar, even when Punch is sitting in the tray.
     setInterval(() => {
       for (const item of reminderStore?.due() || []) {
-        status("Reminder: " + item.text);
+        const ring = item.channel === "ring";
+        status((ring ? "📞 Ring reminder: " : "💬 Reminder: ") + item.text);
         try {
-          new Notification({ title: "🐵 Punch reminder", body: item.text }).show();
+          new Notification({
+            title: ring ? "📞 Punch ring reminder" : "🐵 Punch reminder",
+            body: item.text,
+            silent: !ring,
+          }).show();
         } catch {}
       }
     }, 20000);

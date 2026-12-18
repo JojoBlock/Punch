@@ -59,6 +59,9 @@ function patchMatches(old, current, step) {
 
 let pending,
   counter = 0;
+// Approval timeout is NEVER a yes (Twring rule): if Aarif does not
+// answer in time, the action is refused, exactly like pressing Cancel.
+const APPROVAL_TIMEOUT_MS = 24000;
 const shortcut = "CommandOrControl+Shift+Enter";
 function approve(
   { step, item, frame, signal },
@@ -66,7 +69,7 @@ function approve(
   { locale = "en", display, globalKeys = true, onShortcut, onVisible } = {},
 ) {
   if (signal.aborted || pending)
-    return Promise.resolve({ allow: false, always: false });
+    return Promise.resolve({ allow: false, always: false, reason: "cancelled" });
   const click = step.action.includes("click");
   const details = click
     ? (item?.number ? "#" + item.number + " · " : "") +
@@ -161,7 +164,7 @@ function approve(
     };
     let registered = false,
       ready = false;
-    const finish = (answer = false, always = false) => {
+    const finish = (answer = false, always = false, reason = "") => {
       if (pending !== panel) return;
       pending = null;
       clearTimeout(timer);
@@ -172,12 +175,13 @@ function approve(
       if (!panel.isDestroyed()) panel.destroy();
       if (ready) onVisible?.(false);
       const ok = !!(answer && ready && !signal.aborted);
-      resolve({ allow: ok, always: ok && !!always });
+      resolve({ allow: ok, always: ok && !!always, reason: ok ? "approved" : reason || "cancelled" });
     };
-    const cancel = () => finish(false);
+    const cancel = () => finish(false, false, "cancelled");
+    const timedOut = () => finish(false, false, "timeout");
     pending = panel;
     counter++;
-    const timer = setTimeout(cancel, 24000);
+    const timer = setTimeout(timedOut, APPROVAL_TIMEOUT_MS);
     signal.addEventListener("abort", cancel, { once: true });
     ipcMain.on("punch:review", respond);
     ipcMain.on("punch:painted", painted);
@@ -214,6 +218,7 @@ function approve(
 }
 module.exports = {
   approve,
+  APPROVAL_TIMEOUT_MS,
   patchMatches,
   reviewing: () => !!pending,
   reviewCount: () => counter,

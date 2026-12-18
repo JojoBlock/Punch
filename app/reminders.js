@@ -29,6 +29,18 @@ function parseReminder(input) {
   return { delayMs: ms, text: what };
 }
 
+// Message vs ring triage (Twring pattern): urgent or call-related
+// reminders ring (loud notification + call icon); routine ones arrive
+// as a quiet message. Explicit words win: "ring karo ..." forces ring,
+// "message karna ..." forces message.
+const RING_WORDS = /\b(call|phone|ring|urgent|asap|emergency|turant|jaldi|meeting|deadline)\b/i;
+function triageReminder(text) {
+  const t = String(text || "");
+  if (/^\s*(message|msg)\b/i.test(t)) return "message";
+  if (/^\s*(ring|call)\b/i.test(t) || RING_WORDS.test(t)) return "ring";
+  return "message";
+}
+
 function createReminderStore(dir, now = () => Date.now()) {
   const file = path.join(dir, "reminders.json");
   let items = [];
@@ -45,7 +57,7 @@ function createReminderStore(dir, now = () => Date.now()) {
   };
   return {
     add(delayMs, text) {
-      const item = { at: now() + delayMs, text: String(text).slice(0, 200) };
+      const item = { at: now() + delayMs, text: String(text).slice(0, 200), channel: triageReminder(text) };
       items.push(item);
       items.sort((a, b) => a.at - b.at);
       save();
@@ -79,4 +91,4 @@ function formatWhen(at, now = Date.now()) {
   return h === 1 ? "1 ghante me" : `${h} ghante me`;
 }
 
-module.exports = { parseReminder, createReminderStore, formatWhen };
+module.exports = { parseReminder, createReminderStore, formatWhen, triageReminder };
