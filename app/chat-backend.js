@@ -1,5 +1,6 @@
 // Punch Chat backend: plain conversation using the already-configured
 // provider key. No screen, microphone or desktop tools are involved here.
+const { scrubSecrets, scrubHistory } = require("./secret-scrub");
 const SYSTEM =
   "Your name is Punch (with a baby monkey logo). You are Aarif's warm, " +
   "friendly, smart companion. Talk naturally like a helpful friend in " +
@@ -175,7 +176,12 @@ async function listGeminiTextModels(key, request) {
   }
 }
 
-async function chatOnce(history, routeInfo, onChunk, request, extraSystem) {
+async function chatOnce(rawHistory, routeInfo, onChunk, request, rawExtra) {
+  // Secret scrubbing before cloud: keys/passwords/OTP/card numbers in
+  // the conversation or context are masked in the copy that leaves
+  // this laptop. The local chat history keeps the original text.
+  const history = scrubHistory(rawHistory);
+  const extraSystem = rawExtra ? scrubSecrets(rawExtra) : rawExtra;
   const systemText = extraSystem ? `${SYSTEM}\n\n${extraSystem}` : SYSTEM;
   if (!routeInfo) {
     onChunk?.(OFFLINE_MESSAGE);

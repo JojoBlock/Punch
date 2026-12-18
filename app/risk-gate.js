@@ -20,6 +20,47 @@ function isRiskyStep(step = {}, targetLabel = "") {
 // so nothing to ask). reviewMode keeps the user's Settings choice:
 // "never" asks nothing, "clicks" asks clicks + risky, "all" is the
 // risk gate itself (safe runs, risky asks).
+// OpenUltron-style risk tiers: low runs freely, medium asks when the
+// user chose click-review, high always asks (even if the action type
+// was "always allowed" before) so a remembered click can never send,
+// delete or pay silently.
+const MEDIUM_KEYWORDS =
+  /\b(close|quit|exit|install|download|upload|attach|share|invite|archive|rename|move to|sign out|log out|logout)\b/i;
+function riskTier(step = {}, targetLabel = "") {
+  if (isRiskyStep(step, targetLabel)) return "high";
+  const action = String(step.action || "").toLowerCase();
+  const text = `${step.text || ""} ${targetLabel || ""}`;
+  if (action === "offline" && /^close\b/i.test(String(step.text || "")))
+    return "medium";
+  if (MEDIUM_KEYWORDS.test(text)) return "medium";
+  return "low";
+}
+
+// Step budget: one task may run at most 8 desktop steps, then Punch
+// stops and reports instead of looping forever on a stuck screen.
+const STEP_BUDGET = 8;
+class StepBudget {
+  constructor(limit = STEP_BUDGET) {
+    this.limit = limit;
+    this.used = 0;
+  }
+  consume() {
+    this.used += 1;
+    if (this.used > this.limit)
+      throw Error(
+        `Step budget khatam (${this.limit} steps). Screen check karke dobara bolo.`,
+      );
+    return this.used;
+  }
+  remaining() {
+    return Math.max(0, this.limit - this.used);
+  }
+}
+
+// Auto-off: an idle live session closes itself after 90s so the mic
+// and screen share never stay open forgotten in the background.
+const AUTO_OFF_MS = 90000;
+
 function shouldAskUser(
   step,
   targetLabel,
@@ -29,13 +70,16 @@ function shouldAskUser(
 ) {
   if (mode === "guide" || mode === "dry-run") return false;
   if (reviewMode === "never") return false;
-  if (isRiskyStep(step, targetLabel)) return true;
+  if (riskTier(step, targetLabel) === "high") return true;
   const key = String(step?.action || "").includes("click")
     ? "click"
     : step?.action;
   if (key && allowedActions?.[key]) return false;
   if (reviewMode === "clicks")
-    return String(step?.action || "").includes("click");
+    return (
+      String(step?.action || "").includes("click") ||
+      riskTier(step, targetLabel) === "medium"
+    );
   return false;
 }
 
@@ -54,4 +98,13 @@ class DoubleEscGuard {
     this.lastPressAt = 0;
   }
 }
-module.exports = { isRiskyStep, shouldAskUser, DoubleEscGuard, RISKY_KEYWORDS };
+module.exports = {
+  isRiskyStep,
+  riskTier,
+  StepBudget,
+  STEP_BUDGET,
+  AUTO_OFF_MS,
+  shouldAskUser,
+  DoubleEscGuard,
+  RISKY_KEYWORDS,
+};

@@ -72,6 +72,7 @@ Artifacts are named `Punch-<version>-<os>-<arch>`, for example `Punch-0.7.0-win-
 Punch is based on [Opensky](https://github.com/saadkamal/opensky) by Saad Kamal and Opensky contributors, used under the MIT License. The original copyright and licence notice are kept in [LICENSE](LICENSE). Punch is a rebranded fork with a new name, new logo; it is not affiliated with or endorsed by the Opensky project.
 
 - Selected optimization patterns (OCR caching, compact JPEG uploads, local `find then type` shortcuts) inspired by [Valen-Team/open-skydive](https://github.com/Valen-Team/open-skydive) (Apache-2.0 License).
+- Safety and convenience patterns (secret scrubbing before cloud calls, risk tiers with an 8-step budget and idle auto-off, instant local commands, reminders and a weather brief) inspired by OpenUltron (Apache-2.0 License).
 
 ## Contributing
 

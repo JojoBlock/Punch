@@ -107,6 +107,32 @@ function offlineCommand(text, platform = process.platform) {
   }
   if (/^volume (up|down)$/.test(text) || text === "mute" || text === "unmute")
     return { action: "offline", text };
+  // OpenUltron instant commands: answered/run locally, 0 API calls.
+  if (
+    /^(what(?:'s| is) the )?(time|samay|waqt)( kya hai| batao)?$/.test(text) ||
+    /^(aaj )?(date|tarikh|din)( kya hai| batao)?$/.test(text)
+  )
+    return { action: "offline", text: "time" };
+  const volSet = /^volume (\d{1,3})(?: percent|%)?$/.exec(text);
+  if (volSet && Number(volSet[1]) <= 100)
+    return { action: "offline", text: "volume " + Number(volSet[1]) };
+  if (/^(awaz|aawaz|sound) (badhao|badao|tez karo)$/.test(text))
+    return { action: "offline", text: "volume up" };
+  if (/^(awaz|aawaz|sound) (kam karo|ghatao|dhire karo)$/.test(text))
+    return { action: "offline", text: "volume down" };
+  const brightSet = /^brightness (\d{1,3})(?: percent|%)?$/.exec(text);
+  if (brightSet && Number(brightSet[1]) <= 100)
+    return { action: "offline", text: "brightness " + Number(brightSet[1]) };
+  if (/^brightness (up|badhao|tez karo)$/.test(text))
+    return { action: "offline", text: "brightness up" };
+  if (/^brightness (down|kam karo|ghatao)$/.test(text))
+    return { action: "offline", text: "brightness down" };
+  if (
+    /^(lock( the)?( screen| pc| computer|laptop)?|screen lock karo|pc lock karo)$/.test(
+      text,
+    )
+  )
+    return { action: "offline", text: "lock" };
   if (text === "screenshot" || text === "take screenshot")
     return { action: "offline", text: "screenshot" };
   if (text === "copy") return { action: "press", text: "primary+c" };
@@ -432,7 +458,7 @@ function validate(steps, platform = process.platform) {
       throw Error("Invalid text");
     if (
       a === "offline" &&
-      !/^(close [\p{L}\p{N}][\p{L}\p{N} ._-]{0,60}|volume (up|down)|mute|unmute|screenshot|find [\p{L}\p{N}][\p{L}\p{N} ._-]{0,60}|search [^<>]{1,200})$/u.test(
+      !/^(close [\p{L}\p{N}][\p{L}\p{N} ._-]{0,60}|volume (up|down|\d{1,3})|brightness (up|down|\d{1,3})|time|lock|mute|unmute|screenshot|find [\p{L}\p{N}][\p{L}\p{N} ._-]{0,60}|search [^<>]{1,200})$/u.test(
         s.text,
       )
     )

@@ -109,7 +109,17 @@ const { playbookForWindow } = require("./playbooks");
 const { quickWebLookup, webLookupQuery } = require("./web-knowledge");
 const { loadRelevantKnowledge } = require("./knowledge-loader");
 const { FrameRing } = require("./frame-ring");
-const { shouldAskUser, DoubleEscGuard } = require("./risk-gate");
+const {
+  shouldAskUser,
+  DoubleEscGuard,
+  StepBudget,
+  AUTO_OFF_MS,
+} = require("./risk-gate");
+const {
+  parseReminder,
+  createReminderStore,
+  formatWhen,
+} = require("./reminders");
 const { LineParser, isCommandBlock } = require("./line-parser");
 const { runDoctor } = require("./doctor");
 const { runPublicTool } = require("./public-tools");
@@ -235,6 +245,7 @@ setupHandler("account", (_, login) => account(login));
 // whenReady once userData is known. Resolver reads it lazily.
 let habitML;
 let routineRunner;
+let reminderStore;
 const shortcuts = new LocalCommands(undefined, (text) =>
   habitML?.matchHinglish(text),
 );
@@ -815,7 +826,7 @@ function finish(message) {
     idleTimer = setTimeout(() => {
       live?.close();
       live = null;
-    }, 90000);
+    }, AUTO_OFF_MS); // auto-off idle live session
   }
 }
 // A paused action stops only that action. Voice/mic keep running, so
@@ -989,6 +1000,93 @@ async function offlineAction(text) {
       () => false,
     );
   const win = process.platform === "win32";
+  // Instant commands (OpenUltron pattern): time, lock, brightness,
+  // volume set — all local, no API key, no internet.
+  if (text === "time") {
+    const now = new Date();
+    return (
+      now.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }) +
+      ", " +
+      now.toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      })
+    );
+  }
+  if (text === "lock") {
+    const ok = win
+      ? await run("rundll32.exe", ["user32.dll,LockWorkStation"])
+      : mac
+        ? await run("/usr/bin/pmset", ["displaysleepnow"])
+        : await run("loginctl", ["lock-session"]);
+    if (!ok) throw Error("Screen lock nahi ho paya.");
+    return tr("Done");
+  }
+  const bright = /^brightness (up|down|\d{1,3})$/.exec(text);
+  if (bright) {
+    const value = bright[1];
+    let ok = false;
+    if (win) {
+      // WMI brightness (laptop panels); desktop monitors may refuse.
+      const script =
+        value === "up" || value === "down"
+          ? `$m=Get-WmiObject -Namespace root/WMI -Class WmiMonitorBrightness; $c=$m.CurrentBrightness; $n=[Math]::Max(0,[Math]::Min(100,$c ${value === "up" ? "+" : "-"} 10)); (Get-WmiObject -Namespace root/WMI -Class WmiMonitorBrightnessMethods).WmiSetBrightness(1,$n)`
+          : `(Get-WmiObject -Namespace root/WMI -Class WmiMonitorBrightnessMethods).WmiSetBrightness(1,${Number(value)})`;
+      ok = await run("powershell.exe", ["-NoProfile", "-Command", script]);
+    } else if (mac) {
+      // Brightness keys: 144 up, 145 down (set = repeated presses).
+      const code = value === "down" ? 145 : 144;
+      const presses =
+        value === "up" || value === "down"
+          ? 2
+          : Math.max(1, Math.round(Number(value) / 6.25));
+      const script =
+        value === "up" || value === "down"
+          ? `repeat ${presses} times\nkey code ${code}\nend repeat`
+          : `repeat 16 times\nkey code 145\nend repeat\nrepeat ${presses} times\nkey code 144\nend repeat`;
+      ok = await run("/usr/bin/osascript", [
+        "-e",
+        `tell application "System Events" to ${script}`,
+      ]);
+    } else {
+      const arg =
+        value === "up" ? "+10%" : value === "down" ? "10%-" : value + "%";
+      ok = await run("brightnessctl", ["set", arg]);
+    }
+    if (!ok)
+      throw Error(
+        "Brightness change nahi hua. Laptop screen par try karo, external monitor par ye kaam nahi karta.",
+      );
+    return tr("Done");
+  }
+  const volSet = /^volume (\d{1,3})$/.exec(text);
+  if (volSet) {
+    const level = Math.min(100, Number(volSet[1]));
+    let ok = false;
+    if (win) {
+      // No volume API without extra tools: media-key steps (~2% each).
+      const ups = Math.round(level / 2);
+      ok = await run("powershell.exe", [
+        "-NoProfile",
+        "-Command",
+        `$s=New-Object -ComObject WScript.Shell; 1..50 | ForEach-Object { $s.SendKeys([char]174) }; 1..${Math.max(1, ups)} | ForEach-Object { $s.SendKeys([char]175) }`,
+      ]);
+    } else if (mac) {
+      ok = await run("/usr/bin/osascript", [
+        "-e",
+        `set volume output volume ${level}`,
+      ]);
+    } else {
+      ok = await run("pactl", [
+        "set-sink-volume",
+        "@DEFAULT_SINK@",
+        level + "%",
+      ]);
+    }
+    if (!ok) throw Error("Could not change the volume.");
+    return tr("Done");
+  }
   if (text === "volume up" || text === "volume down" || text === "mute" || text === "unmute") {
     if (win) {
       // WScript.Shell media keys: 175 up, 174 down, 173 mute toggle.
@@ -1205,7 +1303,11 @@ async function execute(steps, localOnly, resolveStep, clocks = {}, receivedAt = 
       throw Error("Paused · You took control");
     return current;
   };
+  // Step budget: max 8 desktop steps per task, then stop and report
+  // instead of looping on a stuck screen (OpenUltron pattern).
+  const budget = new StepBudget();
   for (const [index, step] of steps.entries()) {
+    budget.consume();
     // Stop-check before every step (Esc / double-Esc kill switch).
     if (stopRequested) throw Error("Cancelled");
     let s = step;
@@ -1624,6 +1726,61 @@ ipcMain.handle("chat", async (event, history) => {
       event.sender.send("chat-chunk", reply);
       return saveTurn(reply);
     }
+    // Reminders (local only): "remind me in 10 minutes to X",
+    // "10 minute baad yaad dilana X", "reminders", "reminder cancel".
+    const reminder = parseReminder(command);
+    if (reminder && reminderStore) {
+      const item = reminderStore.add(reminder.delayMs, reminder.text);
+      const msg = `Theek hai Aarif, ${formatWhen(item.at)} yaad dila dunga: ${item.text}`;
+      event.sender.send("chat-chunk", msg);
+      return saveTurn(msg);
+    }
+    if (/^reminders?[?.!]*$/i.test(command) && reminderStore) {
+      const list = reminderStore.list();
+      const msg = list.length
+        ? list
+            .map((r) => `- ${r.text} (${formatWhen(r.at)})`)
+            .join("\n")
+        : "Koi reminder nahi hai. Bolo: remind me in 10 minutes to drink water";
+      event.sender.send("chat-chunk", msg);
+      return saveTurn(msg);
+    }
+    if (/^reminders?\s+(cancel|clear|hatao)[!. ]*$/i.test(command) && reminderStore) {
+      const n = reminderStore.clear();
+      const msg = n ? `${n} reminder cancel kar diye.` : "Koi reminder tha hi nahi.";
+      event.sender.send("chat-chunk", msg);
+      return saveTurn(msg);
+    }
+    // Morning/weather brief: "aaj ka brief", "brief do", "weather brief"
+    // = time + Jalore weather (zero-key) + pending reminders, one reply.
+    if (/^(aaj ka |morning |weather )?brief( do| batao)?[?.!]*$/i.test(command)) {
+      const now = new Date();
+      const lines = [
+        "Namaste Aarif! " +
+          now.toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          }) +
+          ", " +
+          now.toLocaleTimeString("en-IN", {
+            hour: "numeric",
+            minute: "2-digit",
+          }),
+      ];
+      const weather = await runPublicTool("weather jalore").catch(() => null);
+      if (weather) lines.push("Mausam: " + weather);
+      const pending = reminderStore?.list() || [];
+      lines.push(
+        pending.length
+          ? "Reminders: " +
+              pending.map((r) => `${r.text} (${formatWhen(r.at)})`).join(", ")
+          : "Aaj koi reminder nahi hai.",
+      );
+      const msg = lines.join("\n");
+      event.sender.send("chat-chunk", msg);
+      return saveTurn(msg);
+    }
     // Routines, paste vault and Downloads helpers run offline, before
     // any local shortcut or cloud/API model is consulted.
     const routine = matchRoutineCommand(command);
@@ -1928,7 +2085,7 @@ ipcMain.on("warm", () => {
         candidate.close();
         live = null;
       }
-    }, 90000);
+    }, AUTO_OFF_MS); // auto-off idle live session
   } catch (e) {
     if (/Codex CLI/.test(e.message)) ui("reconnect");
   }
@@ -2189,6 +2346,17 @@ else
     memoryStore = createMemoryStore(app.getPath("userData"));
     skillLearner = createSkillLearner(app.getPath("userData"));
     habitML = createHabitML(app.getPath("userData"));
+    reminderStore = createReminderStore(app.getPath("userData"));
+    // Reminder ticker: due reminders pop a desktop notification and
+    // show in the bar, even when Punch is sitting in the tray.
+    setInterval(() => {
+      for (const item of reminderStore?.due() || []) {
+        status("Reminder: " + item.text);
+        try {
+          new Notification({ title: "🐵 Punch reminder", body: item.text }).show();
+        } catch {}
+      }
+    }, 20000);
     routineRunner = createRoutineRunner({
       openExternal: (url) => shell.openExternal(url),
       openPath: (file) => shell.openPath(file),
