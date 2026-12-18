@@ -15,7 +15,10 @@ const SYSTEM =
   "(menu, poster, logo, thumbnail) instead of guessing a blank " +
   "design; if a topic was named (like pizza menu), that exact " +
   "phrase is what gets searched. While anything loads, mention " +
-  "waiting at most once, in one short line.";
+  "waiting at most once, in one short line. NEVER open, read or " +
+  "repeat secret/API-key files (google api txt, .env, credentials); " +
+  "refuse in one line. Brave profile picker: Jojos Blocks is chosen " +
+  "by its avatar below the name, never the rename name text.";
 
 // Fast Gemini chat models first: hydrogen/flash answer quickly, while
 // carbon/neon are heavy thinking models that can hang a simple "hello"

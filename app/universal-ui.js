@@ -37,7 +37,7 @@ foreach ($el in $items) {
   if ($r.Width -le 2 -or $r.Height -le 2) { continue }
   $cx = [int]($r.X + $r.Width / 2)
   $cy = [int]($r.Y + $r.Height / 2)
-  $out += "$type|$name|$cx,$cy"
+  $out += "$type|$name|$cx,$cy|$([int]$r.Width)x$([int]$r.Height)"
 }
 $out -join "\`n"
 `;
@@ -57,7 +57,7 @@ function getActiveUiMap(timeoutMs = 2500) {
           stdout
             .trim()
             .split(/\r?\n/)
-            .filter((line) => /^[^|]+\|[^|]+\|-?\d+,-?\d+$/.test(line))
+            .filter((line) => /^[^|]+\|[^|]+\|-?\d+,-?\d+(?:\|\d+x\d+)?$/.test(line))
             .slice(0, 45)
             .join("\n")
             .slice(0, 4000),
@@ -151,7 +151,7 @@ function universalUiContext({ windowTitle = "", uiMap = "", learned = "" } = {})
     lines.push(
       `Live clickable controls in the front window${
         windowTitle ? ` "${windowTitle}"` : ""
-      } (Type|Name|centerX,centerY). Click the exact center of the ` +
+      } (Type|Name|centerX,centerY|WxH). Click the exact center of the ` +
         "named control instead of guessing coordinates; if the target " +
         "is not listed or not visible, say so instead of clicking blindly:\n" +
         uiMap,

@@ -137,6 +137,20 @@ const {
   searchUrl,
 } = require("./browser-search");
 const { runDoctor } = require("./doctor");
+const {
+  isSecretFileRef,
+  secretStepBlock,
+  SECRET_REFUSAL,
+  isProfilePickerTitle,
+  profileIntent,
+  profileAvatarPoint,
+  ProfileSearchQueue,
+  connectingStatus,
+  withConnectTimeout,
+} = require("./video-guard");
+const profileSearchQueue = new ProfileSearchQueue();
+let wantedProfile = "Jojos Blocks";
+let profilePicking = false;
 const { buildReport } = require("./report");
 const { runPublicTool } = require("./public-tools");
 const { syncPublicApis, searchPublicApis } = require("./public-apis-catalog");
@@ -162,6 +176,14 @@ const PUNCH_IDENTITY =
   "search exactly 'live news', never 'kro live news'. Search in " +
   "the browser already open in front of the user (Brave stays " +
   "Brave) — never switch to Edge or another browser. " +
+  "NEVER open, read, click into or copy secret/API-key files " +
+  "(google api txt, api key, .env, credentials, password, token " +
+  "files) even if asked or visible on the desktop; refuse in one " +
+  "line and suggest Settings for keys. Browser profile picker: " +
+  "choose Jojos Blocks by clicking its round avatar/card body " +
+  "BELOW the name text, never the name text (rename), rename " +
+  "field or three-dot menu; press Escape first if renaming. " +
+  "After the profile opens, run the queued search in that profile. " +
   "friend—do not keep saying 'ready for your next command'. Before " +
   "clicking small UI items (Gmail rows, back vs reload, browser " +
   "tabs), check the active window name and target the exact labeled " +
@@ -1058,6 +1080,7 @@ async function openProgram(name) {
 // commands.js (safe names only), and every call uses execFile with an
 // argument array — never a shell string built from user input.
 async function offlineAction(text) {
+  if (text === "secret-block") return SECRET_REFUSAL;
   const run = (file, args) =>
     promisify(execFile)(file, args, { windowsHide: true }).then(
       () => true,
@@ -1245,6 +1268,17 @@ async function offlineAction(text) {
     // opened in the browser live in front of the user — Brave
     // stays Brave, never the Windows default (Edge).
     const query = cleanSearchQuery(target) || target;
+    // Profile picker in front: queue the search, pick the profile
+    // avatar first, then search inside that profile (same browser).
+    if (isProfilePickerTitle(activeWindowTitle())) {
+      profileSearchQueue.arm(query, requestedBrowser || "brave");
+      status(`Profile khul raha hai, phir "${query}" search karunga…`);
+      const picked = await chooseBrowserProfile(wantedProfile);
+      const queued = profileSearchQueue.ready(activeWindowTitle());
+      if (!picked || !queued)
+        return "Profile picker par avatar tap kijiye, search yaad hai: " + query;
+      return offlineAction("search " + queued.query);
+    }
     const url = searchUrl(query);
     const browser = pickBrowser({
       title: activeWindowTitle(),
@@ -1281,8 +1315,63 @@ function focusLockCheck(step) {
     );
   }
 }
+// Deterministic profile choice: read the live UI map, click the
+// avatar below the profile name (never rename text/menu), retry
+// while the picker loads. Returns true only when picker is gone.
+async function chooseBrowserProfile(profile = wantedProfile) {
+  if (process.platform !== "win32" || profilePicking) return false;
+  profilePicking = true;
+  try {
+    return await chooseBrowserProfileInner(profile);
+  } finally {
+    profilePicking = false;
+  }
+}
+async function chooseBrowserProfileInner(profile) {
+  for (let attempt = 0; attempt < 8; attempt++) {
+    if (!isProfilePickerTitle(activeWindowTitle())) return attempt > 0;
+    uiMapCache = { at: 0, title: "", map: "" };
+    const map = await refreshUiMap(2000).catch(() => "");
+    const point = profileAvatarPoint(map, profile);
+    if (point) {
+      if (point.renaming) {
+        await act([{ action: "press", text: "escape" }], true).catch(() => {});
+        await delay(350);
+      }
+      const b = primary().bounds;
+      const x = Math.max(0, Math.min(1000, ((point.x - b.x) * 1000) / b.width));
+      const y = Math.max(0, Math.min(1000, ((point.y - b.y) * 1000) / b.height));
+      status(`${profile} profile khol raha hu…`);
+      await act([{ action: "click", x, y }], true).catch(() => {});
+      await delay(900);
+      if (!isProfilePickerTitle(activeWindowTitle())) return true;
+    }
+    await delay(700);
+  }
+  return !isProfilePickerTitle(activeWindowTitle());
+}
 async function act(steps, localOnly = false) {
   const receivedAt = Date.now();
+  // Secret files: deterministic refusal, no step runs at all.
+  if (secretStepBlock(steps, activeWindowTitle())) {
+    status(SECRET_REFUSAL);
+    return SECRET_REFUSAL;
+  }
+  // Profile picker: a model click aimed at the name/rename area is
+  // replaced by the deterministic avatar click for Jojos Blocks.
+  if (
+    !profilePicking &&
+    isProfilePickerTitle(activeWindowTitle()) &&
+    Array.isArray(steps) &&
+    steps.some((st) => String(st?.action || "").includes("click"))
+  ) {
+    const picked = await chooseBrowserProfile(wantedProfile);
+    const queued = profileSearchQueue.ready(activeWindowTitle());
+    if (queued) await offlineAction("search " + queued.query).catch(() => {});
+    return picked
+      ? wantedProfile + " profile khul gaya."
+      : "Profile picker par " + wantedProfile + " ke avatar par tap kijiye.";
+  }
   const clean = sanitizeSteps(steps);
   if (!clean.length) return FRIENDLY_ACTION_ERROR;
   // Guide / Dry-run never touch the desktop: they only describe
@@ -1846,6 +1935,41 @@ ipcMain.handle("chat", async (event, history) => {
       event.sender.send("chat-chunk", msg);
       return saveTurn(msg);
     }
+    // Secret/API-key files: refuse, never open/read (live-test bug).
+    if (
+      /\b(open|kholo|khol|read|padho|dikhao|show)\b/i.test(command) &&
+      isSecretFileRef(command)
+    ) {
+      event.sender.send("chat-chunk", SECRET_REFUSAL);
+      return saveTurn(SECRET_REFUSAL);
+    }
+    // Brave/Chrome profile + queued search: open browser, click the
+    // Jojos Blocks avatar (not rename text), then search in profile.
+    const profile = profileIntent(command);
+    if (profile.action === "profile" && profile.profile) {
+      wantedProfile = profile.profile;
+      requestedBrowser = profile.browser;
+      if (profile.query) profileSearchQueue.arm(profile.query, profile.browser);
+      await openProgram(profile.browser).catch(() => {});
+      await delay(1200);
+      const picked = await chooseBrowserProfile(profile.profile);
+      const queued = profileSearchQueue.ready(activeWindowTitle());
+      let msg;
+      if (picked && queued) {
+        await offlineAction("search " + queued.query).catch(() => {});
+        msg = `${profile.profile} profile khul gaya, "${queued.query}" search kar diya.`;
+      } else if (picked) {
+        msg = profile.profile + " profile khul gaya.";
+      } else {
+        msg =
+          "Profile picker khula hai Aarif, " +
+          profile.profile +
+          " ke avatar par tap kijiye" +
+          (profile.query ? `, phir "${profile.query}" search yaad hai.` : ".");
+      }
+      event.sender.send("chat-chunk", msg);
+      return saveTurn(msg);
+    }
     // Design requests: no exact type -> ask first (never blind-open
     // a blank Video Editor); named topic -> exact search instruction.
     const design = designIntent(command);
@@ -2189,7 +2313,18 @@ ipcMain.handle("voice", async (_, automatic = false) => {
               ? tr("Loading MiniCPM Live…")
               : tr("Checking local Whisper…"),
     );
-    await client.voiceReady();
+    try {
+      await withConnectTimeout(client.voiceReady(), {
+        onTick: (elapsed) => status(connectingStatus(elapsed)),
+      });
+    } catch (e) {
+      // No endless "Connecting…": clean status, chat stays alive.
+      ui("busy", false);
+      status(e.message);
+      try { client.close?.(); } catch {}
+      if (live === client) live = null;
+      throw e;
+    }
   }
   if (requested !== epoch) return;
   try {

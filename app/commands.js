@@ -5,6 +5,7 @@ const { quickCommand } = require("./languages");
 const { shortcut } = require("./shortcuts");
 const { matchHinglish } = require("./habit-ml");
 const { cleanSearchQuery } = require("./browser-search");
+const { isSecretFileRef } = require("./video-guard");
 const folders = ["desktop", "downloads", "documents", "pictures", "videos"];
 const programs = {
   calendar: ["Calendar", "outlookcal:"],
@@ -184,6 +185,13 @@ function local(input, language, platform = process.platform, hinglish) {
     if (arrow) return { action: "press", text: arrows[arrow[1]] };
   }
   const text = spoken(input);
+  // Secret/API-key files are never opened or found, even when asked
+  // by name ("open google api txt" opened a key file in live test).
+  if (
+    /^(?:open|find|kholo|khol)\b/.test(text) &&
+    isSecretFileRef(text)
+  )
+    return { action: "offline", text: "secret-block" };
   const open = /^open (?:(?:my|the) )?(.+?)( folder)?$/.exec(text);
   if (open) {
     const name = appName(open[1]);
@@ -484,7 +492,7 @@ function validate(steps, platform = process.platform) {
       throw Error("Invalid text");
     if (
       a === "offline" &&
-      !/^(close [\p{L}\p{N}][\p{L}\p{N} ._-]{0,60}|volume (up|down|\d{1,3})|brightness (up|down|\d{1,3})|time|lock|mute|unmute|screenshot|find [\p{L}\p{N}][\p{L}\p{N} ._-]{0,60}|search [^<>]{1,200})$/u.test(
+      !/^(close [\p{L}\p{N}][\p{L}\p{N} ._-]{0,60}|volume (up|down|\d{1,3})|brightness (up|down|\d{1,3})|time|lock|mute|unmute|screenshot|find [\p{L}\p{N}][\p{L}\p{N} ._-]{0,60}|search [^<>]{1,200}|secret-block)$/u.test(
         s.text,
       )
     )
