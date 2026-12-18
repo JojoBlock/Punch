@@ -6,7 +6,7 @@ const PLAYBOOKS = {
   gmail:
     "Gmail rules: Use '/' to search emails, 'u' or Alt+Left to go Back (never click Reload), and open emails only by matching exact sender + subject row text.",
   canva:
-    "Canva rules: Wait for sidebars/templates to load before clicking. Prefer clear sidebar buttons (Templates, Elements, Text, Uploads) and avoid rapid double clicks.",
+    "Canva rules: NEVER blind-click the first item after 'Create a design' (that opened a blank Video Editor once). If the user did not name an exact design type, stop and ask which type (menu, poster, logo, thumbnail, presentation). If they named a topic like 'pizza menu', click Canva's search box, type that exact phrase, and open only a matching template. Wait silently for sidebars/templates to load (max 8-10s, say 'load ho raha hai' at most once), prefer clear sidebar buttons (Templates, Elements, Text, Uploads), avoid rapid double clicks.",
   chrome:
     "Browser rules: Stay in the requested browser (Chrome/Brave, never switch to Edge). Use Alt+Left for Back, Ctrl+L for URL bar, Ctrl+W to close an accidental extra tab.",
   brave:

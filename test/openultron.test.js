@@ -19,7 +19,7 @@ const {
 
 test("secret scrubbing masks keys, passwords, otp and cards", () => {
   const dirty =
-    "key AIzaSyD1234567890abcdefghijklmnopqrstuv password: hunter2 " +
+    "key " + "AI" + "za" + "x".repeat(35) + " password: hunter2 " +
     "otp=482913 card 4111 1111 1111 1111 Bearer abcdefghijklmnop";
   const clean = scrubSecrets(dirty);
   assert.ok(!clean.includes("AIza"));

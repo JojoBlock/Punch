@@ -6,6 +6,7 @@ const { matchLabel, readWords } = require("./pointing");
 const { isLoud } = require("./speech");
 const { google, router } = require("./gemini-wire");
 const { liveModels, fallbackLiveModels } = require("./providers");
+const { isTransientSessionError } = require("./session-guard");
 
 const jpeg = "data:image/jpeg;base64,";
 // 2.5s between background screen frames: on slow internet, one heavy
@@ -76,8 +77,10 @@ class ScreenStream {
     } finally {
       this.reading = null;
       if (!signal.aborted && this.continuous)
+        // A capture hiccup keeps the last valid frame and retries on
+        // the next tick; it must never end chat/voice mid-command.
         this.timer = setTimeout(
-          () => this.update().catch(this.error),
+          () => this.update().catch(() => {}),
           frameInterval,
         );
     }
@@ -269,6 +272,7 @@ class Gemini {
         if (event.ready && !this.ready) {
           clearTimeout(this.timeout);
           this.ready = true;
+          if (this.reconnectAttempt > 0) this.onReconnect?.();
           this.reconnectAttempt = 0;
           this.stalledSince = null;
           this.finishConnect = null;
@@ -301,8 +305,10 @@ class Gemini {
   startVideo() {
     const screen = this.screen;
     screen.continuous = true;
-    screen.update().catch((e) => {
-      if (screen === this.screen) this.fail(e.message);
+    screen.update().catch(() => {
+      // Screen-share hiccup: last valid frame stays, voice/chat live.
+      if (screen === this.screen)
+        this.status?.("Screen ruk gaya, main sun raha hu…");
     });
   }
   audio(bytes) {
@@ -708,11 +714,11 @@ class Gemini {
     if (this.closed) return;
     if (isPausedError(message)) return this.recover(message);
     if (isActionValidationError(message)) return this.recover();
+    // Screen/frame/socket/503 hiccups reconnect (last frame kept in
+    // FrameRing); only real auth/quota errors end the session.
     if (
-      this.streaming &&
-      /disconnected|connection was reset|upload stalled|connection failed|temporarily unavailable/i.test(
-        message,
-      ) &&
+      (this.streaming || this.ready) &&
+      isTransientSessionError(message) &&
       this.scheduleReconnect()
     )
       return;

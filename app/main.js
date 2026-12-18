@@ -110,6 +110,13 @@ const { quickWebLookup, webLookupQuery } = require("./web-knowledge");
 const { loadRelevantKnowledge } = require("./knowledge-loader");
 const { FrameRing } = require("./frame-ring");
 const {
+  StatusGate,
+  PendingVoiceQueue,
+  isTransientSessionError,
+  designIntent,
+  DESIGN_ASK,
+} = require("./session-guard");
+const {
   shouldAskUser,
   DoubleEscGuard,
   StepBudget,
@@ -136,7 +143,13 @@ const {
 // repeating "ready for your next command". It also targets exact
 // labeled controls instead of blind-clicking small UI items.
 const PUNCH_IDENTITY =
-  "Your name is Punch. Be warm, natural, and conversational like a " +
+  "Your name is Punch, with a baby monkey logo. Be warm, natural, " +
+  "and conversational like a friend in Hinglish/English, matching " +
+  "the user's language. Never blind-click the first design item: " +
+  "if no exact design type was named, ask which type first; if a " +
+  "topic was named (like pizza menu), search that exact phrase " +
+  "and open only a match. While a page loads wait silently up to " +
+  "8-10 seconds and say load ho raha hai at most once. " +
   "friend—do not keep saying 'ready for your next command'. Before " +
   "clicking small UI items (Gmail rows, back vs reload, browser " +
   "tabs), check the active window name and target the exact labeled " +
@@ -309,7 +322,13 @@ function readConfigFile(file) {
 }
 const ui = (name, data) =>
   bar && !bar.isDestroyed() && bar.webContents.send("ui", name, data);
-const status = (text) => ui("status", text);
+// One clean pill line; loading spam collapses to once per wait.
+const statusGate = new StatusGate();
+const pendingVoice = new PendingVoiceQueue();
+const status = (text) => {
+  const line = statusGate.accept(text);
+  if (line !== null) ui("status", line);
+};
 const primary = () => screen.getPrimaryDisplay();
 // On GNOME the person picks which display to share.
 const shared = () => {
@@ -816,6 +835,7 @@ function voiceLog(role, text) {
     bar.webContents.send("voice-log", role, clean);
 }
 function finish(message) {
+  pendingVoice.take(); // command completed, nothing left pending
   if (lastVoicePartial) { voiceLog("user", lastVoicePartial); lastVoicePartial = ""; }
   if (message) voiceLog("assistant", message);
   if (guard.unverified)
@@ -1612,7 +1632,23 @@ function connect() {
     observe: (frame, share = true) =>
       guard.observe(frame, share && config.shareControls === true),
     point: (text) => guard.point(text, config.language),
-    partial: (text) => { if (text?.trim()) lastVoicePartial = text.trim(); ui("partial", text); },
+    partial: (text) => {
+      if (text?.trim()) {
+        lastVoicePartial = text.trim();
+        pendingVoice.push(lastVoicePartial);
+      }
+      ui("partial", text);
+    },
+    // Reconnected after a hiccup: confirm the interrupted command
+    // instead of dropping it or running it blindly.
+    onReconnect: () => {
+      const [pending] = pendingVoice.take();
+      status(
+        pending
+          ? `Dobara jud gaya. Aapne kaha tha: "${pending}" — boliye, karu?`
+          : "Dobara jud gaya, sun raha hu…",
+      );
+    },
     numbers: (text) => {
       const command = numberCommand(text, numbers.active);
       if (command !== undefined) return navigate(command);
@@ -1624,6 +1660,20 @@ function connect() {
     preview: () => visibility?.restore(),
     error: (message) => {
       if (isPausedError(message)) return pauseAction(message);
+      if (isTransientSessionError(message)) {
+        // Screen/connection hiccup: chat stays open, voice command
+        // is kept for confirmation, session is NOT torn down.
+        busy = false;
+        ui("busy", false);
+        live = null;
+        const [pending] = pendingVoice.take();
+        status(
+          pending
+            ? `Connection ruk gaya, chat chal rahi hai. Aapka command yaad hai: "${pending}" — mic dabakar dobara boliye.`
+            : "Connection ruk gaya, chat chal rahi hai. Mic dabakar dobara boliye.",
+        );
+        return;
+      }
       stop(message);
       if (
         mode === "chatgpt" &&
@@ -1746,6 +1796,15 @@ ipcMain.handle("chat", async (event, history) => {
       event.sender.send("chat-chunk", msg);
       return saveTurn(msg);
     }
+    // Design requests: no exact type -> ask first (never blind-open
+    // a blank Video Editor); named topic -> exact search instruction.
+    const design = designIntent(command);
+    if (design.action === "ask") {
+      event.sender.send("chat-chunk", DESIGN_ASK);
+      return saveTurn(DESIGN_ASK);
+    }
+    if (design.action === "search")
+      status(`Searching "${design.query}"…`);
     // Reminders (local only): "remind me in 10 minutes to X",
     // "10 minute baad yaad dilana X", "reminders", "reminder cancel".
     const reminder = parseReminder(command);
@@ -1883,6 +1942,9 @@ ipcMain.handle("chat", async (event, history) => {
       includeRecentChat: false,
     }),
     playbookForWindow(activeWindowTitle()),
+    designIntent(last?.content || "").action === "search"
+      ? `Design search: type exactly "${designIntent(last.content).query}" into the design app's search box and open only a matching template. Never blind-click the first item.`
+      : "",
     universalContext(),
     // Built-in Knowledge Pack: only the skill files matching this
     // question (Python/ML, APIs, Windows UI, JoJo's Blocks) load.

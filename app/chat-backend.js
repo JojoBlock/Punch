@@ -10,7 +10,12 @@ const SYSTEM =
   "Only run desktop actions when asked; otherwise chat normally and " +
   "warmly. Never refuse a normal question or conversation. Desktop " +
   "commands typed in chat (like open chrome) are run by Punch itself " +
-  "before reaching you, so just help with everything else.";
+  "before reaching you, so just help with everything else. " +
+  "Design requests: if no exact type was named, ask which type " +
+  "(menu, poster, logo, thumbnail) instead of guessing a blank " +
+  "design; if a topic was named (like pizza menu), that exact " +
+  "phrase is what gets searched. While anything loads, mention " +
+  "waiting at most once, in one short line.";
 
 // Fast Gemini chat models first: hydrogen/flash answer quickly, while
 // carbon/neon are heavy thinking models that can hang a simple "hello"
