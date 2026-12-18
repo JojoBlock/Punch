@@ -149,10 +149,17 @@ async function startVoice(automatic) {
     return;
   }
   stream = mic;
+  // Mic keep-alive: if the mic track ends by itself (device switch,
+  // Windows audio hiccup), reacquire it and keep listening — never
+  // turn the whole session off. Only the Stop button stops voice.
   stream.getAudioTracks()[0].onended = () => {
-    if (stream === mic) sky.send("stop");
+    if (stream === mic && voice) restartVoice();
   };
   context = new AudioContext({ sampleRate: session.rate || 24000 });
+  context.onstatechange = () => {
+    if (voice && context?.state === "suspended")
+      context.resume().catch(() => {});
+  };
   await context.audioWorklet.addModule("audio.js");
   if (v !== version) return;
   const processor = new AudioWorkletNode(context, "pcm");
@@ -181,6 +188,29 @@ $("command").onsubmit = async (e) => {
   }
   else await beginVoice();
 };
+// Restart voice/mic after a hiccup without user action. Retries with
+// backoff; a hard permission denial still surfaces as an error.
+let voiceRestartAttempts = 0;
+async function restartVoice() {
+  if (!voice && voiceRestartAttempts === 0) return;
+  reset();
+  voice = true; // keep-alive intent: we are coming back, not stopping
+  try {
+    await startVoice(true);
+    voiceRestartAttempts = 0;
+  } catch (e) {
+    voiceRestartAttempts++;
+    if (voiceRestartAttempts <= 5) {
+      status(tr("Mic dobara jod raha hu…"));
+      setTimeout(restartVoice, Math.min(1500 * voiceRestartAttempts, 6000));
+    } else {
+      voiceRestartAttempts = 0;
+      voice = false;
+      sky.send("stop");
+      fail(e);
+    }
+  }
+}
 async function beginVoice(automatic = false) {
   const requested = version;
   try {
@@ -198,6 +228,8 @@ async function beginVoice(automatic = false) {
   }
 }
 $("stop").onclick = () => {
+  voiceRestartAttempts = 0;
+  voice = false;
   sky.invoke("setAutoListen", false).catch(() => {});
   sky.send("stop");
 };
@@ -222,8 +254,12 @@ function capture() {
       throw Error("Cancelled");
     }
     display = s;
+    // Screen share hiccup must never kill mic/chat: drop the dead
+    // display and recapture; main keeps the last valid frame meanwhile.
     s.getVideoTracks()[0].onended = () => {
-      if (s === display) sky.send("stop");
+      if (s !== display) return;
+      releaseDisplay();
+      if (voice) capture().catch(() => {});
     };
     video.srcObject = s;
     await video.play();
@@ -354,6 +390,9 @@ sky.on("ui", async (name, data) => {
     }
     case "startVoice":
       if (!voice) beginVoice();
+      break;
+    case "restartVoice":
+      restartVoice();
       break;
     case "setup":
       input.value = data;

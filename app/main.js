@@ -52,6 +52,7 @@ const {
   FRIENDLY_ACTION_ERROR,
   wakeWord,
   openWindowsApp,
+  openUrlInBrowser,
   asSteps,
 } = require("./commands");
 const Live = require("./realtime");
@@ -129,6 +130,7 @@ const {
 } = require("./reminders");
 const { LineParser, isCommandBlock } = require("./line-parser");
 const { createRequestCapture } = require("./request-capture");
+const { cleanSearchQuery, pickBrowser, searchUrl } = require("./browser-search");
 const { runDoctor } = require("./doctor");
 const { runPublicTool } = require("./public-tools");
 const { syncPublicApis, searchPublicApis } = require("./public-apis-catalog");
@@ -150,6 +152,10 @@ const PUNCH_IDENTITY =
   "topic was named (like pizza menu), search that exact phrase " +
   "and open only a match. While a page loads wait silently up to " +
   "8-10 seconds and say load ho raha hai at most once. " +
+  "For web search, strip Hindi verbs: 'search kro live news' means " +
+  "search exactly 'live news', never 'kro live news'. Search in " +
+  "the browser already open in front of the user (Brave stays " +
+  "Brave) — never switch to Edge or another browser. " +
   "friend—do not keep saying 'ready for your next command'. Before " +
   "clicking small UI items (Gmail rows, back vs reload, browser " +
   "tabs), check the active window name and target the exact labeled " +
@@ -799,6 +805,8 @@ function updateTrayMenu() {
 }
 function stop(message = "") {
   stopRequested = true;
+  clearTimeout(micReconnectTimer);
+  micReconnectAttempts = 0;
   numbers.clear();
   shortcuts.reset();
   clearTimeout(idleTimer);
@@ -834,6 +842,23 @@ function voiceLog(role, text) {
   if (bar && !bar.isDestroyed())
     bar.webContents.send("voice-log", role, clean);
 }
+// Mic keep-alive reconnect: after a transient session drop, restart
+// voice automatically with backoff (max 5 tries, reset whenever the
+// user is heard speaking). Only an explicit Stop turns the mic off.
+let micReconnectAttempts = 0;
+let micReconnectTimer;
+function scheduleMicReconnect() {
+  if (!voice) return;
+  clearTimeout(micReconnectTimer);
+  if (micReconnectAttempts >= 5) {
+    status("Mic jud nahi paya. Ek baar mic dabaiye, chat chal rahi hai.");
+    return;
+  }
+  micReconnectAttempts++;
+  micReconnectTimer = setTimeout(() => {
+    if (voice && !live) ui("restartVoice");
+  }, Math.min(1500 * micReconnectAttempts, 6000));
+}
 function finish(message) {
   pendingVoice.take(); // command completed, nothing left pending
   if (lastVoicePartial) { voiceLog("user", lastVoicePartial); lastVoicePartial = ""; }
@@ -847,14 +872,19 @@ function finish(message) {
   busy = false;
   status(message);
   ui("busy", false);
+  // Mic keep-alive: while voice is on there is NO idle auto-off —
+  // the mic must never turn itself off while the user is speaking
+  // or about to speak. Auto-off only closes a leftover session
+  // after voice was explicitly stopped.
+  clearTimeout(idleTimer);
   if (!voice) {
     if (!numbers.active) globalShortcut.unregister("Escape");
     ui("release");
-    clearTimeout(idleTimer);
     idleTimer = setTimeout(() => {
+      if (voice) return; // voice restarted meanwhile: stay alive
       live?.close();
       live = null;
-    }, AUTO_OFF_MS); // auto-off idle live session
+    }, AUTO_OFF_MS); // auto-off idle live session (voice off only)
   }
 }
 // A paused action stops only that action. Voice/mic keep running, so
@@ -1205,9 +1235,19 @@ async function offlineAction(text) {
     return tr("Done");
   }
   if (verb === "search") {
-    await shell.openExternal(
-      "https://www.google.com/search?q=" + encodeURIComponent(target),
-    );
+    // Exact query only ("search kro live news" -> "live news"),
+    // opened in the browser live in front of the user — Brave
+    // stays Brave, never the Windows default (Edge).
+    const query = cleanSearchQuery(target) || target;
+    const url = searchUrl(query);
+    const browser = pickBrowser({
+      title: activeWindowTitle(),
+      requested: requestedBrowser,
+    });
+    if (browser) requestedBrowser = browser;
+    const opened =
+      win && browser ? await openUrlInBrowser(browser, url) : false;
+    if (!opened) await shell.openExternal(url);
     return tr("Done");
   }
   throw Error("Unsupported offline command");
@@ -1633,6 +1673,7 @@ function connect() {
       guard.observe(frame, share && config.shareControls === true),
     point: (text) => guard.point(text, config.language),
     partial: (text) => {
+      micReconnectAttempts = 0; // user speaking: session is healthy
       if (text?.trim()) {
         lastVoicePartial = text.trim();
         pendingVoice.push(lastVoicePartial);
@@ -1669,9 +1710,12 @@ function connect() {
         const [pending] = pendingVoice.take();
         status(
           pending
-            ? `Connection ruk gaya, chat chal rahi hai. Aapka command yaad hai: "${pending}" — mic dabakar dobara boliye.`
-            : "Connection ruk gaya, chat chal rahi hai. Mic dabakar dobara boliye.",
+            ? `Connection ruk gaya, chat chal rahi hai. Aapka command yaad hai: "${pending}" — mic dobara jod raha hu…`
+            : "Connection ruk gaya, chat chal rahi hai. Mic dobara jod raha hu…",
         );
+        // Mic keep-alive: reconnect by itself, the user never has
+        // to press the mic again after a hiccup.
+        scheduleMicReconnect();
         return;
       }
       stop(message);
@@ -2124,6 +2168,7 @@ ipcMain.handle("voice", async (_, automatic = false) => {
   }
   if (requested !== epoch) return;
   voice = true;
+  clearTimeout(idleTimer); // no auto-off while mic is on
   if (!automatic && !config.autoListen) {
     config = { ...config, autoListen: true };
     if (configPath)

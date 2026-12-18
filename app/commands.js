@@ -4,6 +4,7 @@ const { spawn, execFile } = require("node:child_process");
 const { quickCommand } = require("./languages");
 const { shortcut } = require("./shortcuts");
 const { matchHinglish } = require("./habit-ml");
+const { cleanSearchQuery } = require("./browser-search");
 const folders = ["desktop", "downloads", "documents", "pictures", "videos"];
 const programs = {
   calendar: ["Calendar", "outlookcal:"],
@@ -140,9 +141,18 @@ function offlineCommand(text, platform = process.platform) {
   const find = /^find (.+)$/.exec(text);
   if (find && safeAppName(find[1]))
     return { action: "offline", text: "find " + find[1] };
-  const search = /^search (.+)$/.exec(text);
-  if (search && search[1].length <= 200 && !/[<>]/.test(search[1]))
-    return { action: "offline", text: "search " + search[1] };
+  // Hinglish search: "search kro live news", "live news search karo",
+  // "google kar do pizza menu" — the verb (kro/karo) is the command,
+  // never part of the query.
+  if (
+    /^(?:search|google)\b/.test(text) ||
+    /\b(?:search|google)\s+(?:kro|karo|kar do|karna)$/.test(text)
+  ) {
+    const query = cleanSearchQuery(text);
+    if (query && query.length <= 200 && !/[<>]/.test(query))
+      return { action: "offline", text: "search " + query };
+    return null;
+  }
   return null;
 }
 
@@ -264,6 +274,10 @@ function windowsAppPaths(env = process.env) {
       path.win32.join(pf86, "Microsoft\\Edge\\Application\\msedge.exe"),
       path.win32.join(pf, "Microsoft\\Edge\\Application\\msedge.exe"),
     ],
+    firefox: [
+      path.win32.join(pf, "Mozilla Firefox\\firefox.exe"),
+      path.win32.join(pf86, "Mozilla Firefox\\firefox.exe"),
+    ],
     cursor: [path.win32.join(local, "Programs\\cursor\\Cursor.exe")],
     vscode: [
       path.win32.join(local, "Programs\\Microsoft VS Code\\Code.exe"),
@@ -313,10 +327,10 @@ function findWindowsShortcut(rawName, env = process.env) {
     null
   );
 }
-function spawnDetached(file) {
+function spawnDetached(file, args = []) {
   return new Promise((resolve) => {
     try {
-      const child = spawn(file, [], { detached: true, stdio: "ignore" });
+      const child = spawn(file, args, { detached: true, stdio: "ignore" });
       child.once("error", () => resolve(false));
       child.once("spawn", () => {
         child.unref();
@@ -365,6 +379,18 @@ async function launchWindowsApp(rawName) {
       (err) => resolve(!err),
     ),
   );
+}
+
+// Open a URL in a specific browser (the one the user is live in),
+// never the Windows default — shell.openExternal would open Edge
+// even while the user is working in Brave. Returns false when the
+// browser exe is not found, so the caller can fall back honestly.
+async function openUrlInBrowser(browser, url) {
+  const paths = windowsAppPaths()[browser];
+  if (!paths) return false;
+  const exe = paths.find((p) => fs.existsSync(p));
+  if (!exe) return false;
+  return spawnDetached(exe, [url]);
 }
 
 // Verified Windows launch: ok:true only when the real .exe was found
@@ -548,6 +574,7 @@ module.exports = {
   findWindowsShortcut,
   launchWindowsApp,
   openWindowsApp,
+  openUrlInBrowser,
   validate,
   sanitizeSteps,
   isPausedError,

@@ -105,7 +105,9 @@ function matchHinglish(input, aliases = {}) {
   const findMatch = clean.match(/^(.+?)\s+(?:dhundho|khojo|find karo)$/);
   if (findMatch) return `find ${findMatch[1].trim()}`;
 
-  const searchMatch = clean.match(/^(.+?)\s+(?:search karo|google karo)$/);
+  const searchMatch =
+    clean.match(/^(.+?)\s+(?:search|google)\s+(?:kro|karo|kar do|karna)$/) ||
+    clean.match(/^(?:search|google)\s+(?:kro|karo|kar do|karna)\s+(.+)$/);
   if (searchMatch) return `search ${searchMatch[1].trim()}`;
 
   // 3. Similarity match against known Hinglish/English phrases.
