@@ -4,7 +4,7 @@ const { createInterface } = require("node:readline");
 const { homedir, tmpdir } = require("node:os");
 const { join, dirname, delimiter } = require("node:path");
 const { existsSync, realpathSync } = require("node:fs");
-const { tool, validate, maxSteps, LocalCommands } = require("./commands");
+const { tool, validate, maxSteps, LocalCommands, asSteps } = require("./commands");
 const { ready, transcribe } = require("./local-services");
 const { instructions } = require("./realtime");
 const { Speech } = require("./speech");
@@ -152,6 +152,7 @@ class Server {
 
 // Only exact, single navigation commands can bypass a ChatGPT turn.
 function navigation(step) {
+  if (Array.isArray(step)) return true; // e.g. find then type batch
   return (
     step?.action === "scroll" ||
     step?.action === "open" ||
@@ -300,7 +301,7 @@ class Subscription {
         return;
       }
       if (navigation(step)) {
-        const result = await this.act(validate([step]), true);
+        const result = await this.act(validate(asSteps(step)), true);
         if (this.closed || g !== this.generation) return;
         this.shortcuts.completed(step);
         return this.done(result || "Done · " + text);

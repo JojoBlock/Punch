@@ -1,5 +1,5 @@
 const { conversation } = require("./conversation");
-const { LocalCommands, validate, tool } = require("./commands");
+const { LocalCommands, validate, tool, asSteps } = require("./commands");
 const { pointTarget } = require("./controls/map");
 const { instructions } = require("./realtime");
 
@@ -151,7 +151,7 @@ class LocalVision {
           return;
         }
         if (step) {
-          const result = await this.act(validate([step]), true);
+          const result = await this.act(validate(asSteps(step)), true);
           if (signal.aborted) return;
           this.shortcuts.completed(step);
           this.done(result || "Done · " + text);

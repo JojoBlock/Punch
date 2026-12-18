@@ -120,7 +120,25 @@ function offlineCommand(text, platform = process.platform) {
   return null;
 }
 
+// A local command is usually one step; a few (find then type) are a
+// short ordered batch. Callers normalise with asSteps().
+function asSteps(step) {
+  return Array.isArray(step) ? step : [step];
+}
 function local(input, language, platform = process.platform, hinglish) {
+  // Open Skydive pattern: "find then type \"Sunset Ridge\"" (quotes
+  // optional, voice has none) = Ctrl/Cmd+F + type, zero API calls.
+  const findThenType = withoutCommandPrefix(String(input ?? "").trim()).match(
+    /^find\s+(?:then\s+)?type\s+(?:"([^"]+)"|(.+?))\.?$/i,
+  );
+  if (findThenType) {
+    const text = (findThenType[1] || findThenType[2] || "").trim();
+    if (text)
+      return [
+        { action: "press", text: "primary+f" },
+        { action: "type", text },
+      ];
+  }
   const typed = /^type ([\s\S]+)$/i.exec(input.trimStart());
   if (typed && typed[1].trim()) return { action: "type", text: typed[1] };
   const label = /^label ([\s\S]+)$/i.exec(input.trim());
@@ -192,6 +210,7 @@ class LocalCommands {
     return local(input, language, process.platform, this.hinglish);
   }
   completed(step) {
+    if (Array.isArray(step)) return;
     if (step.action === "scroll" && step.dy)
       this.previous = { at: this.now(), direction: Math.sign(step.dy) };
   }
@@ -489,6 +508,7 @@ function isActionValidationError(message) {
 }
 module.exports = {
   spoken,
+  asSteps,
   withoutCommandPrefix,
   wakeWord,
   local,

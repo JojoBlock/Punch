@@ -52,6 +52,7 @@ const {
   FRIENDLY_ACTION_ERROR,
   wakeWord,
   openWindowsApp,
+  asSteps,
 } = require("./commands");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
@@ -918,15 +919,17 @@ async function captureFallbackFrame() {
     const { size } = screen.getPrimaryDisplay();
     const sources = await desktopCapturer.getSources({
       types: ["screen"],
+      // Open Skydive pattern: compact JPEG (~34% fewer bytes) so
+      // fallback frames upload fast on slow Wi-Fi.
       thumbnailSize: {
-        width: Math.min(size.width, 1280),
-        height: Math.min(size.height, 720),
+        width: Math.min(size.width, 1024),
+        height: Math.min(size.height, 576),
       },
     });
     const source =
       sources.find((s) => s.display_id === String(primary().id)) ||
       sources[0];
-    const jpeg = source?.thumbnail?.toJPEG(60);
+    const jpeg = source?.thumbnail?.toJPEG(45);
     const frame = jpeg?.length
       ? "data:image/jpeg;base64," + jpeg.toString("base64")
       : "";
@@ -2075,12 +2078,13 @@ ipcMain.on("command", async (event, input) => {
       const result = await runWorkflow(input, false);
       if (token === epoch && !signal.aborted) finish(result);
     } else if (step) {
-      if (!["label", "open", "record"].includes(step.action)) await delay(35);
+      if (!["label", "open", "record"].includes(asSteps(step)[0]?.action))
+        await delay(35);
       if (token !== epoch) return;
       const result =
         step.action === "numbers"
           ? await navigate(step.command)
-          : await act([step], true);
+          : await act(asSteps(step), true);
       if (token === epoch) {
         shortcuts.completed(step);
         finish(result || tr("Done"));

@@ -28,7 +28,7 @@ function compile(lines) {
   if (!Array.isArray(lines) || !lines.length || lines.length > maxSteps)
     throw Error("Expected 1–" + maxSteps + " workflow steps.");
   const fields = new Set();
-  const steps = lines.map((line) => {
+  const steps = lines.flatMap((line) => {
     if (typeof line !== "string" || line.length > 5000)
       throw Error("Expected a local command.");
     const command = line.trim();
@@ -38,15 +38,18 @@ function compile(lines) {
       ? { action: target[1].toLowerCase(), text: target[2].trim() }
       : local(command, "auto");
     if (!step) throw Error("Unknown workflow step.");
-    const field = /^\{\{([a-z][a-z0-9_]{0,31})\}\}$/i.exec(step.text || "");
-    if (field && (target || step.action === "type")) {
-      fields.add(field[1]);
-      step.field = field[1];
-    } else if (step.action === "type" || /[{}]/.test(line)) {
-      throw Error("Use a separate input such as type {{query}}.");
+    const batch = Array.isArray(step) ? step : [step];
+    for (const one of batch) {
+      const field = /^\{\{([a-z][a-z0-9_]{0,31})\}\}$/i.exec(one.text || "");
+      if (field && (target || one.action === "type")) {
+        fields.add(field[1]);
+        one.field = field[1];
+      } else if (one.action === "type" || /[{}]/.test(line)) {
+        throw Error("Use a separate input such as type {{query}}.");
+      }
     }
-    if (!target) validate([step]);
-    return step;
+    if (!target) validate(batch);
+    return batch;
   });
   return { steps, fields: [...fields] };
 }

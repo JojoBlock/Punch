@@ -8,6 +8,9 @@ class FrameRing {
     this.frames = [];
     this.lastUploadedSig = "";
     this.lastUploadedAt = 0;
+    // Open Skydive pattern: OCR result cache keyed by frame signature,
+    // so the same screen is never OCR'd twice (~278ms -> ~0.09ms hit).
+    this.ocrCache = new Map(); // sig -> OCR result
   }
   static signature(base64) {
     if (!base64 || typeof base64 !== "string") return "";
@@ -55,10 +58,22 @@ class FrameRing {
     }
     return "";
   }
+  getCachedOcr(base64) {
+    const sig = FrameRing.signature(base64);
+    return sig ? this.ocrCache.get(sig) || null : null;
+  }
+  setCachedOcr(base64, ocrResult) {
+    const sig = FrameRing.signature(base64);
+    if (!sig || !ocrResult) return;
+    this.ocrCache.set(sig, ocrResult);
+    while (this.ocrCache.size > this.maxSize)
+      this.ocrCache.delete(this.ocrCache.keys().next().value);
+  }
   clear() {
     this.frames = [];
     this.lastUploadedSig = "";
     this.lastUploadedAt = 0;
+    this.ocrCache.clear();
   }
 }
 module.exports = { FrameRing };

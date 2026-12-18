@@ -1,4 +1,8 @@
 const { Worker } = require("node:worker_threads");
+const { FrameRing } = require("./frame-ring");
+// Shared OCR cache (Open Skydive pattern): identical screen frames
+// reuse the last OCR words instead of re-running tesseract-wasm.
+const ocrCacheRing = new FrameRing(5);
 
 // Accept only an unambiguous, complete label. Never turn a match into input.
 function matchLabel(words, target, width, height) {
@@ -47,6 +51,8 @@ function matchLabel(words, target, width, height) {
 // Resolve the OCR words of one frame, or null.
 function readWords(frame, signal) {
   if (!frame || signal?.aborted) return Promise.resolve(null);
+  const cached = ocrCacheRing.getCachedOcr(frame);
+  if (cached) return Promise.resolve(cached);
   return new Promise((resolve) => {
     let worker, timer;
     const finish = (point = null) => {
@@ -70,7 +76,11 @@ function readWords(frame, signal) {
       });
       timer = setTimeout(cancel, 700);
       signal?.addEventListener("abort", cancel, { once: true });
-      worker.once("message", (words) => finish({ words, width, height }));
+      worker.once("message", (words) => {
+        const result = { words, width, height };
+        ocrCacheRing.setCachedOcr(frame, result);
+        finish(result);
+      });
       worker.once("error", cancel);
       worker.once("exit", cancel);
     } catch {
@@ -84,4 +94,4 @@ function readLabel(frame, target, signal, read = readWords) {
     (r) => r && matchLabel(r.words, target, r.width, r.height),
   );
 }
-module.exports = { matchLabel, readWords, readLabel };
+module.exports = { matchLabel, readWords, readLabel, ocrCacheRing };

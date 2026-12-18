@@ -2,7 +2,7 @@ const { conversation } = require("./conversation");
 const { Speech } = require("./speech");
 const { readMessage } = require("./chat-stream");
 const { instructions } = require("./realtime");
-const { tool, validate, sanitizeSteps, isPausedError, isActionValidationError, FRIENDLY_ACTION_ERROR, LocalCommands } = require("./commands");
+const { tool, validate, sanitizeSteps, isPausedError, isActionValidationError, FRIENDLY_ACTION_ERROR, LocalCommands, asSteps } = require("./commands");
 
 // This check only adds a hint to the displayed answer. Some gateways leave
 // a closing tool tag and an extra brace after the JSON. Never dispatch it.
@@ -71,7 +71,7 @@ class ChatCompletions {
           return;
         }
         if (step) {
-          const result = await this.act(validate([step]), true);
+          const result = await this.act(validate(asSteps(step)), true);
           if (turn.signal.aborted) return;
           this.shortcuts.completed(step);
           this.done(result || "Done · " + text);

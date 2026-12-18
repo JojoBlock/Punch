@@ -1,7 +1,7 @@
 const WebSocket = require("ws");
 const { isDeepStrictEqual } = require("node:util");
 const { setTimeout: delay } = require("node:timers/promises");
-const { validate, sanitizeSteps, isPausedError, isActionValidationError, FRIENDLY_ACTION_ERROR, local } = require("./commands");
+const { validate, sanitizeSteps, isPausedError, isActionValidationError, FRIENDLY_ACTION_ERROR, local, asSteps } = require("./commands");
 const { matchLabel, readWords } = require("./pointing");
 const { isLoud } = require("./speech");
 const { google, router } = require("./gemini-wire");
@@ -384,7 +384,8 @@ class Gemini {
     // a result like "Chrome has been opened" without a real launch.
     turn.builtin =
       step &&
-      (["scroll", "open", "offline", "press"].includes(step.action) ||
+      (Array.isArray(step) ||
+        ["scroll", "open", "offline", "press"].includes(step.action) ||
         /^press space$/i.test(text))
         ? step
         : null;
@@ -470,7 +471,7 @@ class Gemini {
         let message;
         try {
           message =
-            (await this.act(validate([builtin]), true)) || "Done";
+            (await this.act(validate(asSteps(builtin)), true)) || "Done";
         } catch (err) {
           message = err.message;
         }
@@ -522,7 +523,7 @@ class Gemini {
     if (single) {
       const first = batches[0][0];
       if (turn.builtin) {
-        batches[0] = validate([turn.builtin]);
+        batches[0] = validate(asSteps(turn.builtin));
       } else if (!first || !["label", "box"].includes(first.action)) {
         batches[0] = [];
       } else batches[0] = [first];
